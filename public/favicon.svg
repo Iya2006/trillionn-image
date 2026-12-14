@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -27 228 228">
+  <style>
+    .x { fill: #0f1c27; }
+    @media (prefers-color-scheme: dark) { .x { fill: #1b2f40; stroke: #8ccdf0; stroke-width: 4; } }
+  </style>
+  <defs>
+    <radialGradient id="c">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.25" stop-color="#ffe3a3"/>
+      <stop offset="0.55" stop-color="#f5b443" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#f5b443" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <polygon class="x" points="0,0 65,0 104,46 143,0 208,0 139,87 208,174 143,174 104,128 65,174 0,174 69,87"/>
+  <circle cx="104" cy="87" r="34" fill="url(#c)"/>
+</svg>

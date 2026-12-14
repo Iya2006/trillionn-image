@@ -1,0 +1,119 @@
+---
+/** Les 4 étapes d'un projet, posées sur une diagonale qui monte vers l'étincelle. */
+interface Props {
+  steps?: { title: string; text: string }[];
+}
+const {
+  steps = [
+    { title: 'Écouter', text: 'Un premier échange pour comprendre votre activité, vos utilisateurs et vos priorités.' },
+    { title: 'Concevoir', text: 'Maquettes, parcours ou storyboard. Vous validez la direction avant la réalisation.' },
+    { title: 'Réaliser', text: 'Développement ou animation par étapes, avec des points réguliers pour vos retours.' },
+    { title: 'Lancer', text: 'Mise en ligne, formation et suivi. Nous restons disponibles pour la suite.' },
+  ],
+} = Astro.props;
+---
+
+<div class="proc">
+  <svg class="proc-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="0" y1="100" x2="100" y2="0"></line>
+  </svg>
+  <ol class="proc-list">
+    {
+      steps.map((s, i) => (
+        <li class="proc-step" style={`--i:${i}`}>
+          <span class:list={['proc-mark', { 'proc-mark--spark': i === steps.length - 1 }]} aria-hidden="true">
+            {i + 1}
+          </span>
+          <h3 class="title-sm">{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .proc {
+    --gap: clamp(1.25rem, 3vw, 2.5rem);
+    --rise: 3.25rem;
+    --mark: 2.5rem;
+    position: relative;
+    padding-top: calc(var(--rise) * 3);
+  }
+  .proc-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* la diagonale relie le centre du premier repère à celui du dernier */
+  .proc-line {
+    position: absolute;
+    left: calc(var(--mark) / 2);
+    top: calc(var(--mark) / 2);
+    width: calc(75% + 0.75 * var(--gap));
+    height: calc(var(--rise) * 3);
+    overflow: visible;
+  }
+  .proc-line line {
+    stroke: var(--line);
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+  }
+  .proc-step {
+    position: relative;
+    transform: translateY(calc(var(--i) * var(--rise) * -1));
+  }
+  .proc-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--mark);
+    height: var(--mark);
+    margin-bottom: 1.25rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--bg);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+  }
+  .proc-mark--spark {
+    border-color: var(--etincelle);
+    background: var(--etincelle);
+    color: var(--nuit);
+    box-shadow:
+      0 0 0 6px color-mix(in srgb, var(--etincelle) 22%, transparent),
+      0 0 40px 6px color-mix(in srgb, var(--etincelle) 45%, transparent);
+  }
+  .proc-step p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    max-width: 30ch;
+  }
+  @media (max-width: 860px) {
+    .proc {
+      padding-top: 0;
+    }
+    .proc-list {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .proc-step {
+      transform: none;
+      padding-left: calc(var(--mark) + 1.25rem);
+    }
+    .proc-mark {
+      position: absolute;
+      left: 0;
+      top: -0.35rem;
+      margin: 0;
+    }
+    .proc-line {
+      top: 1rem;
+      width: 1px;
+      height: calc(100% - 2rem);
+    }
+  }
+</style>

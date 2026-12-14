@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config/site';
+---
+
+<Base title="Confidentialité" description={`Comment ${site.name} utilise les informations envoyées par ses formulaires.`} hideCta>
+  <PageHero
+    title="Confidentialité."
+    lead="Ce que nous faisons des informations que vous nous confiez, et comment exercer vos droits."
+    crumbs={[{ label: 'Confidentialité' }]}
+  />
+  <section class="band band--tight">
+    <div class="wrap prose">
+      <h2>Les informations collectées</h2>
+      <p>
+        Quand vous utilisez le formulaire de contact ou le questionnaire de projet, nous recevons les informations que vous
+        saisissez : votre nom, votre adresse e-mail, et, si vous les indiquez, votre téléphone, votre entreprise et la description de
+        votre projet.
+      </p>
+
+      <h2>Pourquoi nous les utilisons</h2>
+      <p>
+        Uniquement pour répondre à votre demande, préparer une estimation et assurer le suivi de nos échanges. Elles ne sont ni
+        vendues, ni cédées, ni utilisées pour de la publicité.
+      </p>
+
+      <h2>Combien de temps nous les gardons</h2>
+      <p>
+        À COMPLÉTER : durée de conservation (par exemple, le temps de traiter la demande puis une durée limitée si aucun projet
+        n’est engagé).
+      </p>
+
+      <h2>Cookies et mesure d’audience</h2>
+      <p>
+        Ce site n’utilise pas de cookie publicitaire ni d’outil de suivi. Seul votre choix de thème clair ou sombre est enregistré
+        dans votre navigateur.
+      </p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Vous pouvez demander à consulter, corriger ou supprimer vos informations à tout moment en écrivant
+        à <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <p>À COMPLÉTER : autorité de protection des données compétente selon le pays de l’entreprise.</p>
+    </div>
+  </section>
+</Base>

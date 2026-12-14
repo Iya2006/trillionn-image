@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base title="Page introuvable" noindex hideCta>
+  <PageHero
+    title="Cette page n’existe pas, ou plus."
+    lead="Le lien est peut-être ancien ou mal recopié. Voici quelques chemins pour repartir."
+  >
+    <div class="btn-row">
+      <a class="btn btn--spark" href="/">Revenir à l’accueil</a>
+      <a class="btn btn--line" href="/realisations/">Voir les réalisations</a>
+      <a class="btn btn--quiet" href="/contact/">Nous écrire</a>
+    </div>
+  </PageHero>
+</Base>

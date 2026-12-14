@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import XMark from '../components/XMark.astro';
+import Process from '../components/Process.astro';
+import { site } from '../config/site';
+
+const principles = [
+  {
+    title: 'Clair',
+    text: 'Des écrans que l’on comprend sans manuel, des devis que l’on lit sans traducteur, des choix expliqués.',
+  },
+  {
+    title: 'Exigeant',
+    text: 'Le détail d’une animation, la vitesse d’un écran, la justesse d’un mot : tout compte dans l’impression finale.',
+  },
+  {
+    title: 'Proche',
+    text: 'Un interlocuteur qui connaît votre projet, des points réguliers et des réponses rapides, avant comme après la livraison.',
+  },
+];
+---
+
+<Base
+  title="Le studio"
+  description={`${site.name} réunit développement et création visuelle : sites web, applications, logiciels de gestion et motion design, dans une même équipe.`}
+>
+  <PageHero
+    title="Le studio."
+    lead={`${site.name} réunit développement et création visuelle dans une même équipe. Nous construisons des outils qui servent, et des images qui les font comprendre.`}
+    crumbs={[{ label: 'Studio' }]}
+  />
+
+  <section class="band band--night sign" aria-labelledby="sign-title">
+    <div class="wrap sign-grid">
+      <div class="sign-art" aria-hidden="true">
+        <XMark detail="full" />
+      </div>
+      <div class="sign-copy">
+        <h2 id="sign-title" class="title-lg stretch-in">Un croisement, une lumière.</h2>
+        <p class="lead">
+          Le X de notre logo, ce sont deux traits qui se rencontrent et une lumière qui naît à leur croisement. C’est notre
+          façon de travailler : votre métier rencontre notre technique, et quelque chose de nouveau apparaît.
+        </p>
+        <p class="muted">
+          D’un côté, le développement : des sites, des applications et des logiciels de gestion solides. De l’autre, la création :
+          l’identité, l’interface et le mouvement. Nous les faisons avancer ensemble, du premier échange à la mise en ligne.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="principles-title">
+    <div class="wrap">
+      <h2 id="principles-title" class="title-lg stretch-in sec-title">Ce qui guide notre travail</h2>
+      <ul class="principles">
+        {
+          principles.map((p) => (
+            <li>
+              <h3 class="title-md">{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    site.team.length > 0 && (
+      <section class="band band--soft" aria-labelledby="team-title">
+        <div class="wrap">
+          <h2 id="team-title" class="title-lg stretch-in sec-title">
+            L’équipe
+          </h2>
+          <ul class="team">
+            {site.team.map((m) => (
+              <li>
+                {m.photo ? (
+                  <img src={m.photo} alt="" width="320" height="400" loading="lazy" />
+                ) : (
+                  <span class="team-initials" aria-hidden="true">
+                    {m.name
+                      .split(' ')
+                      .map((w) => w[0])
+                      .join('')
+                      .slice(0, 2)}
+                  </span>
+                )}
+                <p class="team-name">{m.name}</p>
+                <p class="muted">{m.role}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class:list={['band', { 'band--soft': site.team.length === 0 }]} aria-labelledby="method-title">
+    <div class="wrap">
+      <h2 id="method-title" class="title-lg stretch-in sec-title">Comment nous travaillons</h2>
+      <Process />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sign-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .sign-art {
+    max-width: 26rem;
+  }
+  .sign-art :global(.xmark) {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 60px rgba(245, 180, 67, 0.18));
+  }
+  .sign-art :global(.xmark-core) {
+    animation: sign-breathe 4.5s ease-in-out infinite;
+  }
+  @keyframes sign-breathe {
+    50% {
+      transform: scale(1.12);
+      opacity: 0.85;
+    }
+  }
+  .sign-copy {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .sign-copy .muted {
+    max-width: 58ch;
+  }
+  .sec-title {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .principles li {
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--ink);
+  }
+  .principles h3 {
+    font-stretch: 120%;
+  }
+  .principles p {
+    margin-top: 0.75rem;
+    color: var(--muted);
+  }
+  .team {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .team img,
+  .team-initials {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--r-md);
+    margin-bottom: 1rem;
+  }
+  .team-initials {
+    display: grid;
+    place-items: center;
+    background: var(--nuit);
+    color: var(--etincelle);
+    font-size: var(--fs-2xl);
+    font-weight: 780;
+    font-stretch: 125%;
+  }
+  .team-name {
+    font-weight: 700;
+  }
+  @media (max-width: 860px) {
+    .sign-grid,
+    .principles {
+      grid-template-columns: 1fr;
+    }
+    .sign-art {
+      max-width: 15rem;
+    }
+  }
+</style>

@@ -1,0 +1,465 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceGlyph from '../components/ServiceGlyph.astro';
+import { site } from '../config/site';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const stepNames = ['Le projet', 'Le contexte', 'Vos coordonnées'];
+---
+
+<Base
+  title="Démarrer un projet"
+  description={`Présentez votre projet à ${site.name} en trois étapes : le service, le contexte, vos coordonnées. Nous vous répondons avec des questions précises et une estimation.`}
+  hideCta
+>
+  <PageHero
+    title="Démarrer un projet."
+    lead="Trois étapes pour nous présenter votre besoin. Nous vous répondons avec des questions précises et une estimation."
+    crumbs={[{ label: 'Démarrer un projet' }]}
+  />
+
+  <section class="band band--tight">
+    <div class="wrap devis-grid">
+      <div>
+        <form class="devis" data-devis action={`mailto:${site.email}`} method="post" enctype="text/plain">
+          <div class="honey" aria-hidden="true">
+            <label for="d-website">Ne pas remplir ce champ</label>
+            <input id="d-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="progress" data-progress hidden>
+            <p class="progress-count" aria-live="polite">Étape <span data-step-num>1</span> sur 3 : <span data-step-name>{stepNames[0]}</span></p>
+            <ol class="progress-bar" aria-hidden="true">
+              {stepNames.map((_, i) => <li data-dot={i} />)}
+            </ol>
+          </div>
+
+          <fieldset class="step" data-step="0">
+            <legend class="title-md" tabindex="-1">Que voulez-vous construire&nbsp;?</legend>
+            <p class="muted step-hint">Plusieurs choix possibles.</p>
+            <div class="tiles" data-required-group="services" data-message="Choisissez au moins un service." data-label-for="services" data-label-text="Services">
+              {
+                services.map((s) => (
+                  <label class="tile glyph-host">
+                    <input class="sr-only" type="checkbox" name="services" value={s.data.title} data-slug={s.id} />
+                    <span class="tile-glyph">
+                      <ServiceGlyph kind={s.data.glyph} />
+                    </span>
+                    <span class="tile-title">{s.data.title}</span>
+                    <span class="tile-short">{s.data.short}</span>
+                    <span class="tile-check" aria-hidden="true" />
+                  </label>
+                ))
+              }
+            </div>
+            <p class="field-error" data-error-for="services" hidden></p>
+          </fieldset>
+
+          <fieldset class="step" data-step="1">
+            <legend class="title-md" tabindex="-1">Parlez-nous du contexte.</legend>
+
+            <fieldset class="field radios" data-label-for="objectif" data-label-text="Objectif">
+              <legend>Votre objectif</legend>
+              {
+                ['Lancer un nouveau projet', 'Refaire un projet existant', 'Faire évoluer un outil existant'].map((o, i) => (
+                  <label class="check">
+                    <input type="radio" name="objectif" value={o} checked={i === 0} />
+                    <span>{o}</span>
+                  </label>
+                ))
+              }
+            </fieldset>
+
+            <div class="row2">
+              <div class="field">
+                <label for="d-deadline">Échéance souhaitée</label>
+                <select class="input" id="d-deadline" name="echeance">
+                  <option>Pas de date précise</option>
+                  <option>Dès que possible</option>
+                  <option>Dans 1 à 3 mois</option>
+                  <option>Dans plus de 3 mois</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="d-budget">Budget envisagé</label>
+                <select class="input" id="d-budget" name="budget">
+                  {site.budgets.map((b) => <option>{b}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="d-description">Décrivez votre projet *</label>
+              <textarea class="input" id="d-description" name="description" required aria-describedby="d-description-hint err-description"></textarea>
+              <p class="hint" id="d-description-hint">Votre activité, vos utilisateurs, ce que l’outil doit permettre, un site ou une application qui vous inspire…</p>
+              <p class="field-error" id="err-description" data-error-for="description" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend class="title-md" tabindex="-1">Comment vous joindre&nbsp;?</legend>
+            <div class="row2">
+              <div class="field">
+                <label for="d-name">Votre nom *</label>
+                <input class="input" id="d-name" name="nom" type="text" autocomplete="name" required aria-describedby="err-nom" />
+                <p class="field-error" id="err-nom" data-error-for="nom" hidden></p>
+              </div>
+              <div class="field">
+                <label for="d-email">Votre e-mail *</label>
+                <input class="input" id="d-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email" />
+                <p class="field-error" id="err-email" data-error-for="email" hidden></p>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="d-phone">Téléphone</label>
+                <input class="input" id="d-phone" name="telephone" type="tel" autocomplete="tel" />
+              </div>
+              <div class="field">
+                <label for="d-company">Entreprise ou organisation</label>
+                <input class="input" id="d-company" name="entreprise" type="text" autocomplete="organization" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="check" for="d-consent">
+                <input id="d-consent" name="consent" type="checkbox" value="oui" required aria-describedby="err-consent" />
+                <span>J’accepte que ces informations soient utilisées pour répondre à ma demande (<a class="link" href="/confidentialite/">confidentialité</a>).</span>
+              </label>
+              <p class="field-error" id="err-consent" data-error-for="consent" hidden></p>
+            </div>
+          </fieldset>
+
+          <div class="step-nav">
+            <button class="btn btn--line" type="button" data-prev hidden>Précédent</button>
+            <button class="btn btn--spark" type="button" data-next hidden>Continuer</button>
+            <button class="btn btn--spark" type="submit" data-submit>Envoyer ma demande</button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+
+        <div class="done" data-done hidden tabindex="-1">
+          <h2 class="title-lg">Merci, votre demande est prête.</h2>
+          <p class="lead" data-done-text></p>
+          <div class="btn-row">
+            <a class="btn btn--line" href="/realisations/">Voir nos réalisations</a>
+            <a class="btn btn--quiet" href="/">Retour à l’accueil</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="recap" aria-label="Récapitulatif de votre demande" data-recap-box hidden>
+        <p class="recap-title">Votre demande</p>
+        <dl>
+          <dt>Services</dt>
+          <dd data-recap="services">À choisir</dd>
+          <dt>Objectif</dt>
+          <dd data-recap="objectif">Lancer un nouveau projet</dd>
+          <dt>Échéance</dt>
+          <dd data-recap="echeance">Pas de date précise</dd>
+          <dt>Budget</dt>
+          <dd data-recap="budget">{site.budgets[0]}</dd>
+        </dl>
+        <p class="recap-note">Votre demande ne vous engage à rien. Nous revenons vers vous pour préciser le besoin avant toute estimation.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { setupForm, validate } from '../scripts/forms';
+  import { site } from '../config/site';
+
+  const form = document.querySelector<HTMLFormElement>('[data-devis]');
+  const done = document.querySelector<HTMLElement>('[data-done]');
+  if (form && done) {
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+    const prev = form.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const num = form.querySelector('[data-step-num]')!;
+    const name = form.querySelector('[data-step-name]')!;
+    const names = ['Le projet', 'Le contexte', 'Vos coordonnées'];
+    const recapBox = document.querySelector<HTMLElement>('[data-recap-box]');
+    let current = 0;
+
+    form.querySelector<HTMLElement>('[data-progress]')!.hidden = false;
+    if (recapBox) recapBox.hidden = false;
+
+    const show = (i: number, focus = true) => {
+      current = i;
+      steps.forEach((s, k) => (s.hidden = k !== i));
+      prev.hidden = i === 0;
+      next.hidden = i === steps.length - 1;
+      submit.hidden = i !== steps.length - 1;
+      num.textContent = String(i + 1);
+      name.textContent = names[i];
+      form.querySelectorAll<HTMLElement>('[data-dot]').forEach((d, k) => d.classList.toggle('is-done', k <= i));
+      if (focus) {
+        steps[i].querySelector<HTMLElement>('legend')?.focus({ preventScroll: true });
+        form.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    };
+
+    next.addEventListener('click', () => {
+      const bad = validate(form, steps[current]);
+      if (bad) {
+        bad.focus();
+        return;
+      }
+      show(current + 1);
+    });
+    prev.addEventListener('click', () => show(current - 1));
+
+    // « Entrée » avant la dernière étape : passer à l'étape suivante au lieu d'envoyer.
+    form.addEventListener('submit', (e) => {
+      if (current < steps.length - 1) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        next.click();
+      }
+    });
+
+    // Service présélectionné depuis une page service : /devis/?service=sites-web
+    const pre = new URLSearchParams(location.search).get('service');
+    if (pre) {
+      const box = form.querySelector<HTMLInputElement>(`input[data-slug="${CSS.escape(pre)}"]`);
+      if (box) box.checked = true;
+    }
+
+    // Récapitulatif en direct
+    const updateRecap = () => {
+      const fd = new FormData(form);
+      const set = (key: string, fallback: string) => {
+        const el = document.querySelector(`[data-recap="${key}"]`);
+        const v = fd.getAll(key).map(String).filter(Boolean).join(', ');
+        if (el) el.textContent = v || fallback;
+      };
+      set('services', 'À choisir');
+      set('objectif', '');
+      set('echeance', '');
+      set('budget', '');
+    };
+    form.addEventListener('change', updateRecap);
+    updateRecap();
+    show(0, false);
+
+    setupForm(form, {
+      subject: () => {
+        const fd = new FormData(form);
+        const who = String(fd.get('nom') || '').trim();
+        const what = fd.getAll('services').map(String).join(', ');
+        return `Demande de projet (${what}) de ${who}`;
+      },
+      onSuccess: (mode) => {
+        done.querySelector('[data-done-text]')!.textContent =
+          mode === 'sent'
+            ? 'Nous l’avons bien reçue et revenons vers vous rapidement avec nos questions.'
+            : `Votre messagerie s’est ouverte avec votre demande préremplie : il ne reste qu’à l’envoyer. Rien ne s’est ouvert ? Écrivez-nous à ${site.email}.`;
+        form.hidden = true;
+        if (recapBox) recapBox.hidden = true;
+        done.hidden = false;
+        done.focus();
+      },
+    });
+  }
+</script>
+
+<style>
+  .devis-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .devis {
+    display: grid;
+    gap: 2rem;
+    scroll-margin-top: 6rem;
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .step {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .step > legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 0.25rem;
+  }
+  .step > legend:focus {
+    outline: none;
+  }
+  .step-hint {
+    margin-top: -1rem;
+  }
+  .progress-count {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .progress-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .progress-bar li {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line);
+    transition: background-color var(--t-med) var(--ease-out);
+  }
+  .progress-bar li:global(.is-done) {
+    background: linear-gradient(90deg, var(--glacier), var(--etincelle));
+  }
+
+  /* Tuiles de services */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+    gap: 0.9rem;
+  }
+  .tile {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 1.2rem 1.2rem 1.3rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color var(--t-fast), background-color var(--t-fast);
+  }
+  .tile:hover {
+    border-color: var(--muted);
+  }
+  .tile:has(input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .tile:has(input:checked) {
+    border-color: var(--ink);
+    background: color-mix(in srgb, var(--etincelle) 9%, var(--surface));
+  }
+  .tile-glyph {
+    width: 2.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .tile-title {
+    font-weight: 700;
+    font-stretch: 108%;
+  }
+  .tile-short {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .tile-check {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-sm);
+  }
+  .tile:has(input:checked) .tile-check {
+    border-color: var(--etincelle);
+    background: var(--etincelle)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%230f1c27' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 80% no-repeat;
+  }
+  .tiles[data-invalid] .tile {
+    border-color: #c2413b;
+  }
+
+  .radios {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .radios > legend {
+    margin-bottom: 0.4rem;
+  }
+  .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+  }
+  .step-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .form-status {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+
+  .recap {
+    position: sticky;
+    top: 6rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+  .recap-title {
+    font-weight: 700;
+    font-stretch: 110%;
+    margin-bottom: 1rem;
+  }
+  .recap dl {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+  }
+  .recap dt {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .recap dd {
+    margin: 0;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+  .recap-note {
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .done {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .done:focus {
+    outline: none;
+  }
+  @media (max-width: 900px) {
+    .devis-grid {
+      grid-template-columns: 1fr;
+    }
+    .recap {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    .row2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

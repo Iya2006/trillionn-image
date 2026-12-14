@@ -1,0 +1,127 @@
+---
+/** En-tête des pages intérieures : fil d'Ariane, titre, introduction, actions. */
+interface Props {
+  title: string;
+  lead?: string;
+  crumbs?: { label: string; href?: string }[];
+  kicker?: string;
+}
+const { title, lead, crumbs = [], kicker } = Astro.props;
+const trail = [{ label: 'Accueil', href: '/' }, ...crumbs];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(c.href, Astro.site).href } : {}),
+  })),
+};
+---
+
+<section class="phero">
+  <svg class="phero-rays" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <g fill="none">
+      <path pathLength="1" d="M560 600L1040 150" stroke="var(--glacier)" stroke-opacity="0.35" />
+      <path pathLength="1" d="M820 600L1040 150" stroke="var(--etincelle)" stroke-opacity="0.5" />
+      <path pathLength="1" d="M1200 420L1040 150" stroke="var(--glacier)" stroke-opacity="0.35" />
+      <path pathLength="1" d="M700 0L1040 150" stroke="var(--glacier)" stroke-opacity="0.25" />
+      <path pathLength="1" d="M1200 0L1040 150" stroke="var(--etincelle)" stroke-opacity="0.4" />
+    </g>
+    <circle cx="1040" cy="150" r="70" fill="url(#phero-glow)" />
+    <defs>
+      <radialGradient id="phero-glow">
+        <stop offset="0" stop-color="#fffaf0" />
+        <stop offset="0.12" stop-color="#ffe3a3" />
+        <stop offset="0.4" stop-color="#f5b443" stop-opacity="0.35" />
+        <stop offset="1" stop-color="#f5b443" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+  </svg>
+  <div class="wrap phero-in">
+    {
+      crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Fil d’Ariane">
+          <ol>
+            {trail.map((c, i) =>
+              c.href && i < trail.length - 1 ? (
+                <li>
+                  <a href={c.href}>{c.label}</a>
+                </li>
+              ) : (
+                <li aria-current="page">{c.label}</li>
+              ),
+            )}
+          </ol>
+        </nav>
+      )
+    }
+    {kicker && <span class="kicker">{kicker}</span>}
+    <h1 class="title-xl stretch-in">{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+{crumbs.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+
+<style>
+  .phero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
+  }
+  .phero-rays {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .phero-rays path {
+    stroke-width: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: phero-draw 1.4s var(--ease-out) forwards 0.2s;
+  }
+  @keyframes phero-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .phero-in {
+    position: relative;
+    display: grid;
+    gap: 1.4rem;
+    justify-items: start;
+  }
+  .phero-in h1 {
+    max-width: 16ch;
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 0.4rem;
+    opacity: 0.5;
+  }
+  .crumbs a {
+    color: var(--muted);
+  }
+  .crumbs a:hover {
+    color: var(--ink);
+  }
+  @media (max-width: 720px) {
+    .phero-rays {
+      opacity: 0.5;
+    }
+  }
+</style>

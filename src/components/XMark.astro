@@ -1,0 +1,116 @@
+---
+/**
+ * Le X de TrillionX en vectoriel, redessiné d'après le logo (silhouette mesurée).
+ * detail="full"   : filaments dorés, étincelles bleues et éclat central (grands formats)
+ * detail="simple" : silhouette et point lumineux (en-tête, favicon, petits formats)
+ */
+interface Props {
+  detail?: 'full' | 'simple';
+  class?: string;
+  title?: string;
+}
+const { detail = 'full', class: className, title } = Astro.props;
+const uid = 'x' + Math.random().toString(36).slice(2, 8);
+const X = '0,0 65,0 104,46 143,0 208,0 139,87 208,174 143,174 104,128 65,174 0,174 69,87';
+---
+
+<svg
+  class:list={['xmark', className]}
+  viewBox="0 0 208 174"
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+  data-detail={detail}
+>
+  <defs>
+    <linearGradient id={`${uid}-fill`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--x-fill-a)" />
+      <stop offset="0.55" stop-color="var(--x-fill-b)" />
+      <stop offset="1" stop-color="var(--x-fill-a)" />
+    </linearGradient>
+    <radialGradient id={`${uid}-core`}>
+      <stop offset="0" stop-color="#fffaf0" />
+      <stop offset="0.18" stop-color="#ffe3a3" />
+      <stop offset="0.45" stop-color="#f5b443" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#f5b443" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id={`${uid}-ice`}>
+      <stop offset="0" stop-color="#d8f1ff" />
+      <stop offset="0.35" stop-color="#6fb8e0" stop-opacity="0.7" />
+      <stop offset="1" stop-color="#6fb8e0" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id={`${uid}-clip`}>
+      <polygon points={X} />
+    </clipPath>
+  </defs>
+
+  <polygon
+    class="xmark-shape"
+    points={X}
+    fill={`url(#${uid}-fill)`}
+    stroke="var(--x-edge)"
+    stroke-width="1"
+    vector-effect="non-scaling-stroke"
+  />
+
+  {
+    detail === 'full' && (
+      <g clip-path={`url(#${uid}-clip)`}>
+        <g class="xmark-filaments" stroke="#f5b443" stroke-linecap="round" fill="none">
+          <path pathLength="1" d="M-6 -6 L214 180" stroke-width="0.9" stroke-opacity="0.9" />
+          <path pathLength="1" d="M214 -6 L-6 180" stroke-width="0.9" stroke-opacity="0.9" />
+          <path pathLength="1" d="M18 -4 L104 87 L190 178" stroke-width="0.5" stroke-opacity="0.55" />
+          <path pathLength="1" d="M190 -4 L104 87 L18 178" stroke-width="0.5" stroke-opacity="0.55" />
+          <path pathLength="1" d="M40 2 L118 92" stroke-width="0.4" stroke-opacity="0.4" />
+          <path pathLength="1" d="M168 172 L90 82" stroke-width="0.4" stroke-opacity="0.4" />
+        </g>
+        <g class="xmark-ice" stroke="#6fb8e0" fill="none" stroke-width="0.6" stroke-opacity="0.75">
+          <path pathLength="1" d="M75 50 Q104 62 133 50" />
+          <path pathLength="1" d="M75 124 Q104 112 133 124" />
+          <path pathLength="1" d="M75 50 L104 87 L75 124" stroke-opacity="0.35" />
+          <path pathLength="1" d="M133 50 L104 87 L133 124" stroke-opacity="0.35" />
+        </g>
+        <g class="xmark-sparks">
+          <circle cx="75" cy="50" r="5" fill={`url(#${uid}-ice)`} />
+          <circle cx="133" cy="50" r="5" fill={`url(#${uid}-ice)`} />
+          <circle cx="75" cy="124" r="5" fill={`url(#${uid}-ice)`} />
+          <circle cx="133" cy="124" r="5" fill={`url(#${uid}-ice)`} />
+          <ellipse cx="66" cy="87" rx="12" ry="6" fill={`url(#${uid}-ice)`} />
+          <ellipse cx="142" cy="87" rx="12" ry="6" fill={`url(#${uid}-ice)`} />
+          <circle cx="34" cy="28" r="4" fill={`url(#${uid}-core)`} />
+          <circle cx="174" cy="28" r="4" fill={`url(#${uid}-core)`} />
+          <circle cx="34" cy="146" r="4" fill={`url(#${uid}-core)`} />
+          <circle cx="174" cy="146" r="4" fill={`url(#${uid}-core)`} />
+        </g>
+      </g>
+    )
+  }
+
+  <g class="xmark-core">
+    {
+      detail === 'full' ? (
+        <>
+          <circle cx="104" cy="87" r="30" fill={`url(#${uid}-core)`} />
+          <ellipse cx="104" cy="87" rx="46" ry="1.1" fill="#fff3d3" opacity="0.9" />
+          <ellipse cx="104" cy="87" rx="1.1" ry="26" fill="#fff3d3" opacity="0.75" />
+          <circle cx="104" cy="87" r="2.6" fill="#fffdf7" />
+        </>
+      ) : (
+        <>
+          <circle cx="104" cy="87" r="22" fill={`url(#${uid}-core)`} />
+          <circle cx="104" cy="87" r="4" fill="#fffaf0" />
+        </>
+      )
+    }
+  </g>
+</svg>
+
+<style>
+  .xmark {
+    overflow: visible;
+  }
+  .xmark-core {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+</style>

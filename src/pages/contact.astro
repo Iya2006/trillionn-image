@@ -1,0 +1,239 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config/site';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Contact"
+  description={`Un site, une application, un logiciel de gestion ou une vidéo ? Écrivez à ${site.name} : nous répondons avec des questions précises et une première piste.`}
+  hideCta
+>
+  <PageHero
+    title="Parlons de votre projet."
+    lead="Dites-nous ce que vous voulez créer ou améliorer. Nous revenons vers vous avec des questions précises et une première piste."
+    crumbs={[{ label: 'Contact' }]}
+  />
+
+  <section class="band band--tight">
+    <div class="wrap contact-grid">
+      <aside class="channels" aria-label="Nous joindre directement">
+        <div class="channel">
+          <p class="channel-label">Par e-mail</p>
+          <a class="channel-value" href={`mailto:${site.email}`}>{site.email}</a>
+          <button class="btn btn--quiet channel-copy" type="button" data-copy={site.email}>Copier l’adresse</button>
+        </div>
+        <div class="channel">
+          <p class="channel-label">Par téléphone</p>
+          <a class="channel-value" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
+        </div>
+        {
+          site.whatsapp && (
+            <div class="channel">
+              <p class="channel-label">Sur WhatsApp</p>
+              <a class="channel-value" href={`https://wa.me/${site.whatsapp}`} rel="noopener">
+                Ouvrir la conversation
+              </a>
+            </div>
+          )
+        }
+        {
+          site.area && (
+            <div class="channel">
+              <p class="channel-label">Où nous trouver</p>
+              <p class="channel-value">{site.area}</p>
+            </div>
+          )
+        }
+        <div class="channel channel--guide">
+          <p class="title-sm">Vous préférez être guidé&nbsp;?</p>
+          <p class="muted">Le questionnaire de projet vous pose les bonnes questions en trois étapes.</p>
+          <a class="link" href="/devis/">Démarrer un projet</a>
+        </div>
+      </aside>
+
+      <div class="form-wrap">
+        <form class="cform" data-contact-form action={`mailto:${site.email}`} method="post" enctype="text/plain">
+          <div class="honey" aria-hidden="true">
+            <label for="c-website">Ne pas remplir ce champ</label>
+            <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="c-name">Votre nom *</label>
+              <input class="input" id="c-name" name="nom" type="text" autocomplete="name" required aria-describedby="err-nom" />
+              <p class="field-error" id="err-nom" data-error-for="nom" hidden></p>
+            </div>
+            <div class="field">
+              <label for="c-email">Votre e-mail *</label>
+              <input class="input" id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email" />
+              <p class="field-error" id="err-email" data-error-for="email" hidden></p>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="c-company">Entreprise ou organisation</label>
+              <input class="input" id="c-company" name="entreprise" type="text" autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="c-phone">Téléphone</label>
+              <input class="input" id="c-phone" name="telephone" type="tel" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="c-service">Votre besoin</label>
+            <select class="input" id="c-service" name="besoin">
+              <option value="">Choisir un service</option>
+              {services.map((s) => <option value={s.data.title}>{s.data.title}</option>)}
+              <option value="Plusieurs services">Plusieurs services</option>
+              <option value="Je ne sais pas encore">Je ne sais pas encore</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="c-message">Votre message *</label>
+            <textarea class="input" id="c-message" name="message" required aria-describedby="c-message-hint err-message"></textarea>
+            <p class="hint" id="c-message-hint">Votre activité, ce que vous voulez construire, un lien vers votre site actuel…</p>
+            <p class="field-error" id="err-message" data-error-for="message" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="check" for="c-consent">
+              <input id="c-consent" name="consent" type="checkbox" value="oui" required aria-describedby="err-consent" />
+              <span>J’accepte que ces informations soient utilisées pour répondre à ma demande (<a class="link" href="/confidentialite/">confidentialité</a>).</span>
+            </label>
+            <p class="field-error" id="err-consent" data-error-for="consent" hidden></p>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn--spark" type="submit">Envoyer le message</button>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          </div>
+        </form>
+
+        <div class="done" data-done hidden tabindex="-1">
+          <h2 class="title-md">Merci, votre message est prêt.</h2>
+          <p class="muted" data-done-text></p>
+          <a class="link" href="/realisations/">Voir nos réalisations en attendant</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { setupForm } from '../scripts/forms';
+  import { site } from '../config/site';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const done = document.querySelector<HTMLElement>('[data-done]');
+  if (form && done) {
+    setupForm(form, {
+      subject: () => {
+        const name = (form.querySelector<HTMLInputElement>('[name="nom"]')?.value || '').trim();
+        return `Nouveau message de ${name} via le site ${site.name}`;
+      },
+      onSuccess: (mode) => {
+        const text = done.querySelector('[data-done-text]')!;
+        text.textContent =
+          mode === 'sent'
+            ? 'Nous l’avons bien reçu et revenons vers vous rapidement.'
+            : `Votre messagerie s’est ouverte avec le message prérempli : il ne reste qu’à l’envoyer. Rien ne s’est ouvert ? Écrivez-nous à ${site.email}.`;
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      },
+    });
+  }
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .channels {
+    display: grid;
+    gap: 2rem;
+  }
+  .channel {
+    display: grid;
+    gap: 0.25rem;
+    justify-items: start;
+  }
+  .channel-label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .channel-value {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    font-stretch: 108%;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  a.channel-value:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .channel-copy {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .channel--guide {
+    gap: 0.6rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .form-wrap {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+  }
+  .cform {
+    display: grid;
+    gap: 1.4rem;
+  }
+  .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+  }
+  .form-foot {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .form-status {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .done {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .done:focus {
+    outline: none;
+  }
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .row2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCover from './ProjectCover.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  size?: 'large' | 'normal';
+  headingLevel?: 'h2' | 'h3';
+}
+const { project, size = 'normal', headingLevel = 'h3' } = Astro.props;
+const p = project.data;
+const H = headingLevel;
+---
+
+<article class:list={['pcard', `pcard--${size}`]} data-tags={p.services.join(' ')}>
+  <a class="pcard-link cover-host" href={`/realisations/${project.id}/`}>
+    <ProjectCover cover={p.cover} image={p.image} alt={p.imageAlt ?? `Aperçu du projet ${p.title}`} />
+    <div class="pcard-body">
+      <p class="pcard-cat">{p.category}{p.client && <span> pour {p.client}</span>}</p>
+      <H class="pcard-title">{p.title}</H>
+      <p class="pcard-headline">{p.headline}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .pcard-link {
+    display: grid;
+    gap: 1.1rem;
+    text-decoration: none;
+  }
+  .pcard-cat {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .pcard-title {
+    margin-top: 0.35rem;
+    font-size: var(--fs-lg);
+    font-weight: 720;
+    font-stretch: 110%;
+    transition: font-stretch 600ms var(--ease-out);
+  }
+  .pcard--large .pcard-title {
+    font-size: var(--fs-xl);
+  }
+  .pcard-link:is(:hover, :focus-visible) .pcard-title {
+    font-stretch: 122%;
+  }
+  .pcard-headline {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+</style>

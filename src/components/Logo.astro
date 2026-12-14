@@ -1,0 +1,50 @@
+---
+/** Logo horizontal : le X vectoriel + le mot TRILLIONX (images tirées du logo officiel). */
+import XMark from './XMark.astro';
+
+interface Props {
+  /** auto : suit le thème. onDark : toujours en blanc (pied de page, sections sombres). */
+  tone?: 'auto' | 'onDark';
+  class?: string;
+}
+const { tone = 'auto', class: className } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${tone}`, className]}>
+  <XMark detail="simple" class="logo-mark" />
+  <img class="logo-word logo-word--navy" src="/brand/wordmark-navy.png" alt="TrillionX" width="362" height="57" />
+  <img class="logo-word logo-word--white" src="/brand/wordmark-white.png" alt="TrillionX" width="362" height="57" />
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    line-height: 0;
+  }
+  .logo :global(.logo-mark) {
+    width: 2.1rem;
+    height: auto;
+  }
+  .logo-word {
+    width: auto;
+    height: 1.05rem;
+  }
+  .logo-word--white {
+    display: none;
+  }
+  :global([data-theme='dark']) .logo--auto .logo-word--navy,
+  .logo--onDark .logo-word--navy {
+    display: none;
+  }
+  :global([data-theme='dark']) .logo--auto .logo-word--white,
+  .logo--onDark .logo-word--white {
+    display: block;
+  }
+  .logo--onDark :global(.xmark) {
+    --x-fill-a: #243c52;
+    --x-fill-b: #15293a;
+    --x-edge: rgba(140, 205, 240, 0.55);
+  }
+</style>

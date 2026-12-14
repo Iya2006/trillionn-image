@@ -1,0 +1,303 @@
+---
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Process from '../../components/Process.astro';
+import Faq from '../../components/Faq.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ServiceGlyph from '../../components/ServiceGlyph.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+const { service } = Astro.props;
+const s = service.data;
+
+const others = (await getCollection('services')).filter((o) => o.id !== service.id).sort((a, b) => a.data.order - b.data.order);
+const related = (await getCollection('projects'))
+  .filter((p) => p.data.services.includes(service.id))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.title,
+  serviceType: s.title,
+  description: s.seoDescription,
+  url: new URL(`/services/${service.id}/`, Astro.site).href,
+  provider: { '@id': new URL('/#organisation', Astro.site).href },
+};
+---
+
+<Base title={s.seoTitle} description={s.seoDescription} jsonLd={ld}>
+  <PageHero title={s.title} lead={s.tagline} crumbs={[{ label: 'Services', href: '/services/' }, { label: s.title }]}>
+    <p class="intro">{s.intro}</p>
+    <div class="btn-row">
+      <a class="btn btn--spark" href={`/devis/?service=${service.id}`}>Démarrer un projet</a>
+      {related.length > 0 && <a class="btn btn--line" href="#realisations">Voir des réalisations</a>}
+    </div>
+    {
+      (s.priceFrom || s.duration) && (
+        <dl class="facts">
+          {s.priceFrom && (
+            <div>
+              <dt>À partir de</dt>
+              <dd>{s.priceFrom}</dd>
+            </div>
+          )}
+          {s.duration && (
+            <div>
+              <dt>Délai indicatif</dt>
+              <dd>{s.duration}</dd>
+            </div>
+          )}
+        </dl>
+      )
+    }
+  </PageHero>
+
+  <section class="band band--tight" aria-labelledby="for-title">
+    <div class="wrap">
+      <h2 id="for-title" class="title-lg stretch-in sec-title">Pour vous si…</h2>
+      <ul class="situations">
+        {
+          s.situations.map((it) => (
+            <li>
+              <h3 class="title-sm">{it.title}</h3>
+              <p>{it.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--soft" aria-labelledby="deliv-title">
+    <div class="wrap deliv">
+      <div class="deliv-head glyph-host">
+        <span class="deliv-glyph"><ServiceGlyph kind={s.glyph} /></span>
+        <h2 id="deliv-title" class="title-lg stretch-in">Ce que vous recevez</h2>
+        <p class="muted">Le périmètre exact est fixé ensemble dans le devis, selon votre projet.</p>
+      </div>
+      <ul class="deliv-list">
+        {s.deliverables.map((d) => <li>{d}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="steps-title">
+    <div class="wrap">
+      <h2 id="steps-title" class="title-lg stretch-in sec-title">Comment ça se passe</h2>
+      <Process steps={s.steps} />
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="band band--soft" id="realisations" aria-labelledby="rel-title">
+        <div class="wrap">
+          <div class="split-head">
+            <h2 id="rel-title" class="title-lg stretch-in">
+              Réalisations
+            </h2>
+            <a class="link" href="/realisations/">
+              Toutes les réalisations
+            </a>
+          </div>
+          <div class="rel-grid">
+            {related.map((p) => (
+              <ProjectCard project={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    s.faq.length > 0 && (
+      <section class="band" aria-labelledby="sfaq-title">
+        <div class="wrap faq-grid">
+          <div>
+            <h2 id="sfaq-title" class="title-lg stretch-in">
+              Vos questions
+            </h2>
+            <p class="muted faq-more">
+              Une autre question ? <a class="link" href="/contact/">Écrivez-nous</a>.
+            </p>
+          </div>
+          <Faq items={s.faq} structured />
+        </div>
+      </section>
+    )
+  }
+
+  <nav class="band band--tight others" aria-labelledby="others-title">
+    <div class="wrap">
+      <h2 id="others-title" class="title-sm others-title">Nos autres services</h2>
+      <ul>
+        {
+          others.map((o) => (
+            <li>
+              <a class="glyph-host" href={`/services/${o.id}/`}>
+                <span class="others-glyph">
+                  <ServiceGlyph kind={o.data.glyph} />
+                </span>
+                <span>{o.data.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</Base>
+
+<style>
+  .intro {
+    max-width: 62ch;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    margin: 0.5rem 0 0;
+  }
+  .facts dt {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 0;
+    font-size: var(--fs-lg);
+    font-weight: 720;
+    font-stretch: 110%;
+  }
+  .sec-title {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+  .situations {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .situations li {
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--ink);
+  }
+  .situations p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+  .deliv {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .deliv-head {
+    display: grid;
+    gap: 1rem;
+  }
+  .deliv-glyph {
+    width: 4.5rem;
+  }
+  .deliv-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .deliv-list li {
+    position: relative;
+    padding: 1.05rem 0 1.05rem 2.2rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 560;
+  }
+  /* un petit X doré en guise de puce */
+  .deliv-list li::before {
+    content: '';
+    position: absolute;
+    left: 0.2rem;
+    top: 1.35rem;
+    width: 0.95rem;
+    height: 0.8rem;
+    background: var(--etincelle);
+    clip-path: polygon(0 0, 31% 0, 50% 26%, 69% 0, 100% 0, 67% 50%, 100% 100%, 69% 100%, 50% 74%, 31% 100%, 0 100%, 33% 50%);
+  }
+  .split-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+  .rel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .faq-more {
+    margin-top: 1rem;
+  }
+  .others {
+    border-top: 1px solid var(--line);
+  }
+  .others-title {
+    margin-bottom: 1.25rem;
+  }
+  .others ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .others a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 1rem 0.6rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    font-weight: 620;
+    text-decoration: none;
+    transition: border-color var(--t-fast), font-stretch var(--t-med) var(--ease-out);
+  }
+  .others a:hover {
+    border-color: var(--ink);
+    font-stretch: 112%;
+  }
+  .others-glyph {
+    width: 1.8rem;
+  }
+  @media (max-width: 860px) {
+    .situations,
+    .deliv,
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+    .rel-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
