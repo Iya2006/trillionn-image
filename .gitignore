@@ -13,3 +13,5 @@ Thumbs.db
 *.log
 # Vidéos et captures de référence (Andromis, films des projets) : trop lourdes pour Git, gardées sur l'ordinateur.
 reference-andromis/
+# Lien local vers le projet Vercel (créé par « vercel link »).
+.vercel/

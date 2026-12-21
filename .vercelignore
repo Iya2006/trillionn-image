@@ -1,0 +1,15 @@
+# Fichiers que la commande « vercel deploy » n'envoie pas (elle ne lit pas .gitignore).
+# Secrets : le mot de passe Gmail reste sur l'ordinateur.
+.env
+.env.*
+!.env.example
+# Reconstruits par Vercel.
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+# Trop lourds et inutiles au site.
+reference-andromis/
+*.log
+.vercel/

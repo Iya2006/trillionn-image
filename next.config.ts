@@ -20,7 +20,16 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Adresse provisoire de Vercel (….vercel.app) : visible par l'équipe, mais pas par les moteurs de recherche,
+      // pour que seul le vrai domaine (trillionx.com) soit référencé.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".+\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
   },
 };
 

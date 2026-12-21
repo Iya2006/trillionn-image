@@ -6,6 +6,7 @@ import { BrochureLink } from "@/components/detail/brochure-link";
 import { ProductDetails } from "@/components/detail/product-details";
 import { ProjectTiles } from "@/components/detail/project-tiles";
 import { ServiceLinks } from "@/components/detail/service-links";
+import { ProductPartners } from "@/components/partners/partners";
 import { ProjectProof } from "@/components/projects/project-proof";
 import { ProjectVisual } from "@/components/projects/projects";
 import { ArrowUpRightIcon, CheckIcon } from "@/components/ui/icons";
@@ -42,7 +43,8 @@ export async function generateMetadata({ params }: PageProps<"/realisations/[slu
 
 /**
  * La page d'une réalisation, aux couleurs du produit : sa promesse, sa capture et son film,
- * ce qu'il fait, les métiers qu'il a mobilisés, puis les autres réalisations et le contact.
+ * ce qu'il fait, ceux qui l'utilisent, les métiers qu'il a mobilisés, puis les autres réalisations
+ * et le contact.
  * Quand le produit a sa fiche détaillée (src/content/details/), « Ce que fait … » laisse la place
  * au détail de sa brochure. Tout le contenu vient des fiches : rien n'est ajouté ici.
  */
@@ -134,6 +136,8 @@ export default async function ProjectPage({ params }: PageProps<"/realisations/[
           </div>
         </section>
       )}
+
+      <ProductPartners project={project} />
 
       <section className="dt-sec" aria-labelledby="dt-metiers">
         <div className="wrap">

@@ -1,5 +1,6 @@
 import { ContactBlock } from "@/components/contact/contact-block";
 import { StudioHero } from "@/components/hero/studio-hero";
+import { Partners } from "@/components/partners/partners";
 import { Process } from "@/components/process/process";
 import { Projects } from "@/components/projects/projects";
 import { Services } from "@/components/services/services";
@@ -49,6 +50,7 @@ export default function HomePage() {
       <StudioHero />
       <Services />
       <Projects />
+      <Partners />
       <Process />
       <ContactBlock
         id="contact"

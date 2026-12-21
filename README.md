@@ -36,6 +36,17 @@ Le formulaire de contact envoie chaque demande par e-mail, dans la boîte Gmail 
 
 Pour Gmail, `SMTP_PASS` est un mot de passe d'application Google (16 lettres), créé une fois la validation en deux étapes activée sur le compte. Après l'avoir collé, relancez le serveur. Sans ces réglages, aucun e-mail ne part : le formulaire propose alors d'envoyer la demande sur WhatsApp, déjà rédigée.
 
+### Montrer le site à l'équipe (Vercel)
+
+Le site peut être publié sur Vercel, à une adresse en `….vercel.app`. Cette adresse n'est pas référencée par les moteurs de recherche (`next.config.ts`) : seul le vrai domaine le sera.
+
+```bash
+npx vercel login         # une fois, connexion au compte Vercel
+npx vercel deploy --prod # publie la version de l'ordinateur
+```
+
+Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses secrets, `node_modules/` et les vidéos de référence. Pour que le formulaire envoie aussi ses e-mails depuis Vercel, les variables `SMTP_*` et `CONTACT_TO` se saisissent dans le tableau de bord Vercel (Settings, Environment Variables), jamais dans le code.
+
 ## Technologies
 
 - [Next.js 16](https://nextjs.org) (React 19, TypeScript)
@@ -53,6 +64,7 @@ Pour Gmail, `SMTP_PASS` est un mot de passe d'application Google (16 lettres), c
 | Le détail d'une réalisation, d'après sa brochure (BoutikFlow, OrdiveX, SmartSchool) | `src/content/details/` (un fichier par logiciel), captures dans `public/realisations/<logiciel>/` |
 | La fiche PDF qu'on télécharge depuis la page d'un logiciel | dossier `public/fiches/` ; son nom et son poids affiché se règlent dans `brochure` du fichier de détail |
 | Les captures principales d'une réalisation (grande capture, téléphone, film) | `src/content/projects.ts`, images dans `public/realisations/` |
+| Les partenaires qui utilisent nos logiciels, et leurs témoignages | `src/content/partners.ts`, logos dans `public/partenaires/`. La section reste cachée tant que la liste est vide ; aperçu avec des exemples sur http://localhost:3000/apercu/temoignages (en local seulement) |
 | Les étapes de la méthode | `src/content/process.ts` |
 | Les questions fréquentes | `src/content/faq.ts` |
 | Les outils sous le film de l'accueil | `src/content/tools.ts` |

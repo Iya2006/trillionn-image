@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
+import { Partners } from "@/components/partners/partners";
 import { WorkGallery } from "@/components/work/work-gallery";
 import { WorkStack } from "@/components/work/work-stack";
 
@@ -41,6 +42,8 @@ export default function RealisationsPage() {
       </section>
 
       <WorkGallery />
+
+      <Partners />
 
       <CtaBand
         title={["Votre activité mérite", "son propre logiciel."]}
