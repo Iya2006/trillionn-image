@@ -1,0 +1,897 @@
+/* ==========================================================================
+   Pages détaillées : un métier (/services/…) et une réalisation (/realisations/…).
+   Une page de métier prend la couleur du métier (--u…), une page de réalisation celles
+   du produit (--p…). Les sections alternent blanc et porcelaine, quel que soit leur nombre.
+   ========================================================================== */
+
+@layer components {
+  /* ---------- Sections communes ---------- */
+
+  .dt-sec {
+    padding-block: clamp(3.5rem, 2.25rem + 4.5vw, 6.5rem);
+    background: var(--porcelaine);
+  }
+
+  .dt-sec:nth-child(odd of .dt-sec) {
+    background: var(--blanc);
+  }
+
+  /* Dernière section sur porcelaine, comme le bandeau de fin : un seul espace entre les deux. */
+  .dt-sec:nth-child(even of .dt-sec) + .cb {
+    padding-top: 0;
+  }
+
+  .dt-title {
+    margin-bottom: clamp(1.75rem, 1.25rem + 1.6vw, 2.75rem);
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem);
+    line-height: 1.08;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+  }
+
+  .dt-head {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: clamp(1.75rem, 1.25rem + 1.6vw, 2.75rem);
+  }
+
+  .dt-head .dt-title {
+    margin-bottom: 0;
+  }
+
+  .dt-lead {
+    max-width: 34rem;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ardoise);
+    text-wrap: pretty;
+  }
+
+  .dt-lead a {
+    color: var(--nuit);
+    font-weight: 600;
+    text-decoration-color: var(--u, var(--or));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Titre à gauche, chapeau ou lien à droite. */
+  @media (width >= 48rem) {
+    .dt-head--row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 0.75rem 3rem;
+    }
+  }
+
+  /* Titre et chapeau à gauche (ils restent en vue), contenu à droite. */
+  @media (width >= 64rem) {
+    .dt-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(3rem, 1rem + 4vw, 6rem);
+      align-items: start;
+    }
+
+    .dt-split > .dt-head {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      margin-bottom: 0;
+    }
+  }
+
+  /* ---------- Métier : l'en-tête ---------- */
+
+  .svc-hero {
+    background:
+      radial-gradient(56rem 30rem at 88% 0%, color-mix(in srgb, var(--u) 16%, transparent), transparent 70%),
+      var(--porcelaine);
+  }
+
+  .svc-hero-grid {
+    display: grid;
+    gap: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  }
+
+  @media (width >= 64rem) {
+    .svc-hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+      align-items: center;
+    }
+  }
+
+  .svc-title {
+    max-width: 14ch;
+    margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    font-size: clamp(2.6rem, 1.4rem + 4.4vw, 4.75rem);
+    line-height: 1;
+    font-weight: 650;
+    letter-spacing: -0.045em;
+  }
+
+  /* L'icône du métier, sur sa couleur, posée devant le nom comme une initiale. */
+  .svc-ico {
+    display: inline-grid;
+    place-items: center;
+    width: 0.92em;
+    height: 0.92em;
+    margin-right: 0.2em;
+    border-radius: 0.24em;
+    background: var(--u);
+    color: var(--u-fg);
+    vertical-align: -0.1em;
+  }
+
+  .svc-ico svg {
+    width: 0.5em;
+    height: 0.5em;
+  }
+
+  .svc-tagline {
+    max-width: 30ch;
+    margin-top: 1.25rem;
+    font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--u-ink);
+    text-wrap: balance;
+  }
+
+  .svc-intro {
+    max-width: 38rem;
+    margin-top: 1rem;
+    line-height: 1.6;
+    color: var(--ardoise);
+    text-wrap: pretty;
+  }
+
+  .svc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc-tags li {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--u-soft);
+    color: var(--u-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .svc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  /* Le plan de travail pointillé de la carte du métier, en grand. */
+  .svc-stage {
+    display: grid;
+    place-items: center;
+    padding: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+    border-radius: clamp(1.25rem, 1rem + 1vw, 2rem);
+    background:
+      radial-gradient(circle, color-mix(in oklab, var(--u) 30%, transparent) 0.08rem, transparent 0.1rem) 0 0 /
+        1.25rem 1.25rem,
+      var(--u-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--u) 18%, transparent);
+  }
+
+  .svc-stage .svc-art {
+    max-width: 32rem;
+  }
+
+  /* Un seul moment d'entrée : le texte monte ligne à ligne, le plan arrive juste après. */
+  @media (prefers-reduced-motion: no-preference) {
+    .svc-title,
+    .svc-tagline,
+    .svc-intro,
+    .svc-tags,
+    .svc-actions,
+    .svc-stage {
+      animation: pg-rise 0.9s var(--ease-out-expo) both;
+    }
+
+    .svc-tagline {
+      animation-delay: 0.08s;
+    }
+
+    .svc-intro {
+      animation-delay: 0.14s;
+    }
+
+    .svc-tags,
+    .svc-actions {
+      animation-delay: 0.2s;
+    }
+
+    .svc-stage {
+      animation-delay: 0.12s;
+    }
+  }
+
+  /* ---------- Métier : les situations ---------- */
+
+  .svc-situations {
+    display: grid;
+    gap: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem) clamp(1.5rem, 1rem + 2vw, 3rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width >= 48rem) {
+    .svc-situations {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .svc-situations li {
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--u);
+  }
+
+  .svc-situation-title {
+    font-size: clamp(1.2rem, 1.1rem + 0.35vw, 1.375rem);
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .svc-situations p {
+    max-width: 36ch;
+    margin-top: 0.6rem;
+    line-height: 1.55;
+    color: var(--ardoise);
+  }
+
+  /* ---------- Métier : ce que nous livrons ---------- */
+
+  .svc-deliverables {
+    display: grid;
+    column-gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--filet);
+  }
+
+  @media (width >= 40rem) {
+    .svc-deliverables {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .svc-deliverables li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--filet);
+    font-weight: 550;
+    line-height: 1.45;
+  }
+
+  .svc-deliverables svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+    color: var(--u-ink);
+  }
+
+  /* ---------- Métier : les quatre étapes, dans l'ordre ---------- */
+
+  .svc-steps {
+    counter-reset: step;
+    display: grid;
+    gap: 2rem clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width >= 40rem) {
+    .svc-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .svc-steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .svc-steps li {
+    counter-increment: step;
+    position: relative;
+    padding-top: 4rem;
+  }
+
+  /* Le numéro de l'étape, sur la couleur du métier. */
+  .svc-steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--u);
+    color: var(--u-fg);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Grand écran : un trait relie chaque étape à la suivante. */
+  @media (width >= 64rem) {
+    .svc-steps li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: calc(1.375rem - 1px);
+      left: 3.5rem;
+      right: -0.75rem;
+      height: 2px;
+      border-radius: 1px;
+      background: color-mix(in srgb, var(--u) 35%, transparent);
+    }
+  }
+
+  .svc-step-title {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .svc-steps p {
+    margin-top: 0.55rem;
+    line-height: 1.55;
+    color: var(--ardoise);
+  }
+
+  /* ---------- Questions fréquentes (details / summary) ---------- */
+
+  .faq {
+    border-top: 1px solid var(--filet);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--filet);
+  }
+
+  .faq-q {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+    border-radius: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Le chevron, juste avant la question : vers la droite fermé, vers le bas ouvert. */
+  .faq-q::before {
+    content: "";
+    flex-shrink: 0;
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    translate: 0 0.2em;
+    background-color: var(--u-ink, var(--nuit));
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+    rotate: -90deg;
+  }
+
+  .faq-q:dir(rtl)::before {
+    rotate: 90deg;
+  }
+
+  .faq-item[open] > .faq-q::before {
+    rotate: 0deg;
+  }
+
+  .faq-q:hover {
+    color: var(--u-ink, var(--accent));
+  }
+
+  .faq-a {
+    max-width: 60ch;
+    padding: 0 0 1.4rem calc(1.1em + 0.75rem);
+    line-height: 1.6;
+    color: var(--ardoise);
+  }
+
+  /* Ouverture et fermeture en douceur, là où le navigateur sait animer vers « auto ». */
+  .faq-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .faq-item:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-q::before {
+      transition: rotate 0.2s var(--ease-out);
+    }
+
+    .faq-item::details-content {
+      transition:
+        block-size 0.3s var(--ease-in-out),
+        content-visibility 0.3s var(--ease-in-out);
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  /* ---------- Tuiles de réalisations ---------- */
+
+  .pt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: clamp(2rem, 1.5rem + 1.5vw, 2.5rem) clamp(1.25rem, 0.75rem + 1.5vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pt-card {
+    position: relative;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .pt-visual {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 0.9rem;
+    overflow: clip;
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(28rem 18rem at 0% 0%, var(--p-glow), transparent 64%),
+      var(--p-bg);
+    color: var(--p-text);
+    box-shadow: 0 0 0 1px rgb(15 28 39 / 0.08);
+  }
+
+  .pt-sector {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.8rem 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--p-accent) 20%, transparent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .pt-sector::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--p-accent);
+  }
+
+  /* L'écran, incliné comme posé sur un bureau, comme dans la galerie des réalisations. */
+  .pt-screen {
+    width: 76%;
+    overflow: clip;
+    border-radius: 0.6rem;
+    background: var(--blanc);
+    box-shadow:
+      0 0 0 1px rgb(15 28 39 / 0.1),
+      0 30px 50px -24px rgb(0 0 0 / 0.6);
+    transform: perspective(1200px) rotateX(8deg) rotateY(-13deg) rotateZ(2deg);
+    translate: 4% 12%;
+  }
+
+  .pt-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pt-name {
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+
+  /* Le nom est le lien ; il s'étend sur toute la tuile. */
+  .pt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 0.2s var(--ease-out);
+  }
+
+  .pt-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1.25rem;
+  }
+
+  .pt-link svg {
+    width: 0.7em;
+    height: 0.7em;
+    transition: translate 0.25s var(--ease-out);
+  }
+
+  .pt-card:hover .pt-link {
+    text-decoration-color: currentColor;
+  }
+
+  .pt-card:hover .pt-link svg {
+    translate: 3px 0;
+  }
+
+  .pt-link:focus-visible {
+    outline: none;
+  }
+
+  .pt-link:focus-visible::after {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  .pt-kind {
+    font-size: 0.9375rem;
+    color: var(--ardoise);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pt-screen {
+      transition:
+        transform 0.7s var(--ease-out-expo),
+        translate 0.7s var(--ease-out-expo);
+    }
+
+    .pt-card:hover .pt-screen {
+      transform: perspective(1200px) rotateX(4deg) rotateY(-6deg) rotateZ(1deg);
+      translate: 2% 8%;
+    }
+  }
+
+  /* ---------- Liens vers les métiers ---------- */
+
+  .sl-grid {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width >= 40rem) {
+    .sl-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .sl-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .sl-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border-radius: 1.1rem;
+    background: var(--blanc);
+    box-shadow: 0 0 0 1px var(--filet);
+    color: var(--nuit);
+    text-decoration: none;
+    transition: box-shadow 0.25s var(--ease-out);
+  }
+
+  .sl-link:hover {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--u) 50%, transparent),
+      0 16px 32px -22px rgb(15 28 39 / 0.4);
+  }
+
+  .sl-ico {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 0.8rem;
+    background: var(--u-soft);
+    color: var(--u-ink);
+    transition:
+      background-color 0.25s var(--ease-out),
+      color 0.25s var(--ease-out);
+  }
+
+  .sl-link:hover .sl-ico {
+    background: var(--u);
+    color: var(--u-fg);
+  }
+
+  .sl-ico svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .sl-text {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .sl-name {
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .sl-line {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--ardoise);
+  }
+
+  .sl-link > svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    color: var(--ardoise-clair);
+    transition:
+      color 0.25s var(--ease-out),
+      translate 0.25s var(--ease-out);
+  }
+
+  .sl-link:hover > svg {
+    color: var(--u-ink);
+    translate: 3px 0;
+  }
+
+  /* ---------- Réalisation : l'en-tête aux couleurs du produit ---------- */
+
+  .pj-hero {
+    background:
+      radial-gradient(64rem 40rem at 0% 0%, var(--p-glow), transparent 62%),
+      var(--p-bg);
+    color: var(--p-text);
+  }
+
+  .pj-hero .crumbs ol {
+    color: var(--p-muted);
+  }
+
+  .pj-hero .crumbs a:hover,
+  .pj-hero .crumbs [aria-current="page"] {
+    color: var(--p-text);
+  }
+
+  .pj-hero-grid {
+    display: grid;
+    gap: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  }
+
+  @media (width >= 64rem) {
+    .pj-hero-grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      align-items: center;
+    }
+  }
+
+  .pj-sector {
+    margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+
+  .pj-title {
+    margin-top: 1rem;
+    font-size: clamp(3rem, 1.6rem + 5vw, 6rem);
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+
+  .pj-kind {
+    margin-top: 0.75rem;
+    font-weight: 550;
+    color: var(--p-muted);
+  }
+
+  .pj-promise {
+    max-width: 32ch;
+    margin-top: 1.25rem;
+    font-size: var(--text-lead);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .pj-hero .rl-proof {
+    margin-top: 1.25rem;
+  }
+
+  .pj-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pj-title,
+    .pj-kind,
+    .pj-promise,
+    .pj-hero .rl-proof,
+    .pj-actions,
+    .pj-hero .rl-visual {
+      animation: pg-rise 0.9s var(--ease-out-expo) both;
+    }
+
+    .pj-kind {
+      animation-delay: 0.06s;
+    }
+
+    .pj-promise {
+      animation-delay: 0.12s;
+    }
+
+    .pj-hero .rl-proof,
+    .pj-actions {
+      animation-delay: 0.18s;
+    }
+
+    .pj-hero .rl-visual {
+      animation-delay: 0.1s;
+    }
+  }
+
+  /* ---------- Réalisation : ce que fait le logiciel ---------- */
+
+  .pj-features {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width >= 48rem) {
+    .pj-features {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pj-features li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+    border-radius: 1.25rem;
+    background: var(--blanc);
+    box-shadow: 0 0 0 1px var(--filet);
+  }
+
+  .pj-features p {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--nuit);
+  }
+
+  /* La coche, sur la couleur du produit. */
+  .pj-check {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--p-accent);
+    color: var(--p-on-accent);
+  }
+
+  .pj-check svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  /* ---------- Liens « Découvrir » des cartes de l'accueil et de la galerie ---------- */
+
+  /* Carte d'un métier : le lien s'étend sur toute la carte. */
+  .xp-card {
+    position: relative;
+  }
+
+  .xp-more {
+    margin-top: 0.5rem;
+  }
+
+  .xp-more::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1.5rem;
+  }
+
+  .xp-card:hover .xp-more {
+    color: var(--u-ink);
+    text-decoration-color: currentColor;
+  }
+
+  .xp-more:focus-visible {
+    outline: none;
+  }
+
+  .xp-more:focus-visible::after {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  /* Carte d'une réalisation (accueil) : le lien suit la preuve, sur la même ligne,
+     et garde la couleur du texte de la carte. */
+  .rl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    margin-top: 1.1rem;
+  }
+
+  .rl-meta .rl-proof {
+    margin-top: 0;
+  }
+
+  .rl-more {
+    min-height: 1.75rem;
+    font-size: 0.9375rem;
+    color: inherit;
+  }
+
+  .rl-more:hover {
+    color: inherit;
+  }
+
+  .rl-more:focus-visible {
+    outline-color: var(--p-accent);
+  }
+
+  .wk-more {
+    margin-top: 0.15rem;
+  }
+}

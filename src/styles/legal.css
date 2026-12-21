@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Pages légales (mentions légales, confidentialité) : une colonne de lecture,
+   la fiche de l'éditeur en carte blanche, des liens soulignés d'or.
+   ========================================================================== */
+
+@layer components {
+  .pg-hero--legal .pg-title {
+    max-width: none;
+    font-size: clamp(2.4rem, 1.2rem + 3.6vw, 4.25rem);
+  }
+
+  .lg {
+    display: grid;
+    gap: clamp(2.25rem, 1.75rem + 1.5vw, 3rem);
+    max-width: 46rem;
+    padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) clamp(4rem, 2rem + 5vw, 7rem);
+  }
+
+  .lg-title {
+    font-size: var(--text-title);
+    line-height: 1.2;
+  }
+
+  .lg-section > * + * {
+    margin-top: 0.9rem;
+  }
+
+  .lg p,
+  .lg li,
+  .lg dd {
+    line-height: 1.65;
+    color: var(--ardoise);
+    text-wrap: pretty;
+  }
+
+  .lg ul {
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1.15rem;
+    list-style: disc;
+  }
+
+  .lg li::marker {
+    color: var(--or);
+  }
+
+  .lg a {
+    color: var(--nuit);
+    text-decoration: underline;
+    text-decoration-color: var(--or);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) {
+    .lg a:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* La fiche de l'éditeur : une ligne par information, intitulé à gauche dès qu'il y a la place. */
+  .lg-facts {
+    border-radius: 1.25rem;
+    background: var(--blanc);
+    box-shadow: 0 0 0 1px var(--filet);
+  }
+
+  .lg-facts > div {
+    display: grid;
+    gap: 0.15rem 1.5rem;
+    padding: 0.95rem 1.25rem;
+  }
+
+  .lg-facts > div + div {
+    border-top: 1px solid var(--filet);
+  }
+
+  @media (width >= 36rem) {
+    .lg-facts > div {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+    }
+  }
+
+  .lg-facts dt {
+    font-weight: 600;
+    color: var(--nuit);
+  }
+
+  .lg-lines {
+    display: grid;
+    justify-items: start;
+    font-style: normal;
+  }
+
+  .lg-updated {
+    font-size: 0.875rem;
+  }
+}

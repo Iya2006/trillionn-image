@@ -1,0 +1,628 @@
+/* ==========================================================================
+   Contact : un panneau sombre posé sur le fond clair. À gauche le titre et les autres
+   moyens de nous joindre ; à droite le formulaire, sur une carte blanche bordée du
+   spectre des six métiers. Aucun mouvement automatique : ici, tout répond au visiteur.
+   ========================================================================== */
+
+@layer components {
+  .ct {
+    padding-block: clamp(1rem, 0.5rem + 2vw, 2rem) var(--section-y);
+    background: var(--porcelaine);
+  }
+
+  /* Le bloc qui suit un en-tête de page reste collé à lui ; sur l'accueil il garde son souffle. */
+  #contact.ct {
+    padding-top: var(--section-y);
+  }
+
+  .ct-panel {
+    --focus: var(--or);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    /* Une colonne qui ne s'élargit jamais au-delà du panneau, même sur un écran de 320 px. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+    padding: clamp(1.25rem, 0.25rem + 4vw, 4rem);
+    overflow: clip;
+    border-radius: var(--radius-panel);
+    background:
+      radial-gradient(42rem 30rem at 78% 30%, rgb(245 180 67 / 0.16), transparent 65%),
+      radial-gradient(36rem 26rem at 0% 0%, rgb(47 91 255 / 0.2), transparent 70%),
+      var(--abysse);
+    color: var(--blanc);
+  }
+
+  /* Trame de points : le plan de travail du studio, comme dans le film. */
+  .ct-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.07) 0.08rem, transparent 0.1rem);
+    background-size: 1.4rem 1.4rem;
+    mask-image: linear-gradient(120deg, #000 10%, transparent 60%);
+    pointer-events: none;
+  }
+
+  @media (width >= 64rem) {
+    .ct-panel {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      align-items: start;
+    }
+  }
+
+  .ct-side {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    padding-block: 0.5rem;
+  }
+
+  .ct-title {
+    font-size: var(--text-display);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .ct-title > span {
+    display: block;
+  }
+
+  .ct-title > span + span {
+    color: var(--or);
+  }
+
+  .ct-lead {
+    max-width: 32rem;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    color: var(--ardoise-clair);
+    text-wrap: pretty;
+  }
+
+  /* Les étapes après l'envoi : une vraie suite, donc numérotée. */
+  .ct-steps {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ct-steps li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+  }
+
+  .ct-step-num {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+    font-weight: 650;
+    color: var(--or);
+  }
+
+  .ct-step-title {
+    display: block;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .ct-step-text {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ardoise-clair);
+  }
+
+  /* Les autres moyens de nous joindre. */
+  .ct-channels {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ct-channel {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem 0.75rem;
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+
+  .ct-channel-ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: rgb(255 255 255 / 0.08);
+    color: var(--or);
+  }
+
+  .ct-channel-ico svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .ct-channel-text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ct-channel-label {
+    font-size: 0.8125rem;
+    color: var(--ardoise-clair);
+  }
+
+  .ct-channel-value {
+    overflow: hidden;
+    font-weight: 600;
+    color: var(--blanc);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  a.ct-channel-value:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Trois numéros, l'un sous l'autre : chacun s'appelle d'un toucher. */
+  .ct-phones {
+    display: grid;
+    justify-items: start;
+    gap: 0.15rem;
+  }
+
+  .ct-social {
+    margin-top: 1.5rem;
+  }
+
+  .ct-copy {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0 0.85rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--blanc);
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out);
+  }
+
+  .ct-copy:hover {
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+  }
+
+  .ct-copy svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  /* Colonne étroite (mobile) : le bouton Copier ne garde que son icône, son nom reste lu par les
+     lecteurs d'écran, et l'adresse e-mail s'affiche en entier au lieu d'être coupée. */
+  .ct-channels {
+    container-type: inline-size;
+  }
+
+  @container (width < 24rem) {
+    .ct-copy {
+      justify-content: center;
+      width: 2.5rem;
+      padding: 0;
+    }
+
+    .ct-copy svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .ct-copy span {
+      display: none;
+    }
+  }
+
+  a.ct-channel-value[href^="mailto:"] {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* La carte du formulaire, bordée en haut du spectre des métiers. */
+  .ct-card {
+    --focus: var(--web);
+    position: relative;
+    padding: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+    border-radius: 1.5rem;
+    background: var(--blanc);
+    color: var(--nuit);
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.7);
+  }
+
+  .ct-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+    background: var(--spectrum);
+  }
+
+  /* ---------- Le formulaire ---------- */
+
+  .cf {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .cf-note {
+    font-size: 0.875rem;
+    color: var(--ardoise);
+  }
+
+  .cf-grid {
+    display: grid;
+    /* minmax(0, …) : un champ ne force jamais la carte à s'élargir (écran de 320 px). */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem 1rem;
+  }
+
+  @media (width >= 40rem) {
+    .cf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cf-field--wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .cf-field {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+  }
+
+  .cf-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .cf-optional {
+    font-weight: 400;
+    color: var(--ardoise);
+  }
+
+  .cf-hint {
+    margin-top: -0.1rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--ardoise);
+  }
+
+  /* 1rem au moins : les téléphones ne zooment pas sur le champ. */
+  .cf-input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.95rem;
+    border: 0;
+    border-radius: 0.85rem;
+    background: var(--porcelaine);
+    box-shadow: inset 0 0 0 1px var(--ligne);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--nuit);
+    transition:
+      box-shadow 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out);
+  }
+
+  .cf-input:hover {
+    box-shadow: inset 0 0 0 1px var(--ardoise-clair);
+  }
+
+  .cf-input:focus {
+    outline: none;
+  }
+
+  .cf-input:focus-visible {
+    background: var(--blanc);
+    box-shadow:
+      inset 0 0 0 2px var(--web),
+      0 0 0 4px var(--web-soft);
+  }
+
+  .cf-input[aria-invalid="true"] {
+    background: #fff6f5;
+    box-shadow: inset 0 0 0 2px var(--erreur);
+  }
+
+  .cf-input[aria-invalid="true"]:focus-visible {
+    box-shadow:
+      inset 0 0 0 2px var(--erreur),
+      0 0 0 4px rgb(200 40 40 / 0.15);
+  }
+
+  .cf-select {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23586675' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem;
+    cursor: pointer;
+  }
+
+  .cf-textarea {
+    min-height: 8.5rem;
+    resize: vertical;
+  }
+
+  .cf-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--erreur);
+  }
+
+  .cf-error svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.1rem;
+  }
+
+  .cf-check {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  /* Case de 24 px, dans une zone de clic qui inclut son texte. */
+  .cf-checkbox {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--nuit);
+    cursor: pointer;
+  }
+
+  .cf-check label {
+    padding-top: 0.1rem;
+    cursor: pointer;
+  }
+
+  /* Sous la case d'accord, aligné sur son libellé. */
+  .cf-privacy {
+    margin-top: 0.5rem;
+    padding-left: 2.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ardoise);
+  }
+
+  .cf-privacy a {
+    color: var(--nuit);
+    text-decoration: underline;
+    text-decoration-color: var(--or);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .cf-checkbox[aria-invalid="true"] {
+    outline: 2px solid var(--erreur);
+    outline-offset: 2px;
+  }
+
+  .cf-trap {
+    position: absolute;
+    left: -100vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .cf-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0.9rem;
+    background: #fff6f5;
+    box-shadow: inset 0 0 0 1px #f3c4c0;
+    color: var(--erreur);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .cf-alert svg {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+  }
+
+  .cf-alert:focus {
+    outline: none;
+  }
+
+  .cf-alert:focus-visible {
+    outline: 3px solid var(--erreur);
+    outline-offset: 3px;
+  }
+
+  .cf-alert-body {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+  }
+
+  /* Le secours : la demande, déjà rédigée, part sur WhatsApp. Vert WhatsApp, texte bleu nuit (8,7:1). */
+  .cf-alert-action {
+    --focus: var(--nuit);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: #25d366;
+    color: var(--nuit);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      translate 0.3s var(--ease-out),
+      box-shadow 0.3s var(--ease-out);
+  }
+
+  .cf-alert .cf-alert-action svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0;
+  }
+
+  @media (hover: hover) {
+    .cf-alert-action:hover {
+      translate: 0 -2px;
+      box-shadow: 0 12px 22px -14px rgb(15 28 39 / 0.5);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-alert-action {
+      transition: none;
+    }
+  }
+
+  .cf-submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cf-submit {
+    min-height: 3.25rem;
+  }
+
+  /* Très petit téléphone (320 px) : le bouton prend toute la largeur et laisse tomber sa flèche,
+     pour que « Envoyer ma demande » tienne sur une ligne. Pendant l'envoi, son texte change. */
+  @media (width < 22.5rem) {
+    .cf-submit {
+      width: 100%;
+      padding-inline: 1rem;
+    }
+
+    .cf-submit .btn-arrow {
+      display: none;
+    }
+  }
+
+  .cf-submit:disabled {
+    cursor: progress;
+    opacity: 0.85;
+  }
+
+  .spinner {
+    animation: spin 0.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner {
+      animation-duration: 2.4s;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  /* ---------- Message envoyé ---------- */
+
+  .cf-done {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    padding-block: clamp(1rem, 0.5rem + 3vw, 3rem);
+  }
+
+  .cf-done-icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--gestion-soft);
+    color: var(--gestion-ink);
+  }
+
+  .cf-done-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .cf-done-title {
+    font-size: var(--text-title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .cf-done-title:focus {
+    outline: none;
+  }
+
+  .cf-done-text {
+    max-width: 34rem;
+    line-height: 1.55;
+    color: var(--ardoise);
+  }
+
+  .cf-done-dev {
+    max-width: 34rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.8rem;
+    background: var(--givre);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--ardoise);
+  }
+}

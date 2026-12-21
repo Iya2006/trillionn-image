@@ -1,0 +1,668 @@
+/* ==========================================================================
+   Pages intérieures : leur en-tête (fil d'Ariane, titre, chapeau), la galerie des
+   réalisations et le bandeau de fin de page.
+   ========================================================================== */
+
+@layer components {
+  /* ---------- En-tête de page ---------- */
+
+  /* Comme l'accueil, l'en-tête remonte sous la barre flottante pour que son fond l'entoure. */
+  .pg-hero {
+    margin-top: calc(-1 * var(--header-h));
+    padding-block: calc(var(--header-h) + clamp(1.5rem, 0.75rem + 3vw, 3.5rem)) clamp(2.5rem, 1.5rem + 4vw, 5rem);
+    background:
+      radial-gradient(60rem 28rem at 15% -8rem, rgb(47 91 255 / 0.08), transparent 70%),
+      var(--porcelaine);
+  }
+
+  .pg-title {
+    max-width: 18ch;
+    margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    font-size: clamp(2.6rem, 1.1rem + 5vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .pg-title > span {
+    display: block;
+  }
+
+  .pg-title > span + span {
+    color: var(--accent);
+  }
+
+  .pg-lead {
+    max-width: 40rem;
+    margin-top: 1.5rem;
+    font-size: var(--text-lead);
+    line-height: 1.55;
+    color: var(--ardoise);
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pg-title > span {
+      animation: pg-rise 0.9s var(--ease-out-expo) both;
+    }
+
+    .pg-title > span + span {
+      animation-delay: 0.08s;
+    }
+
+    .pg-lead {
+      animation: pg-rise 0.9s 0.16s var(--ease-out-expo) both;
+    }
+  }
+
+  @keyframes pg-rise {
+    from {
+      opacity: 0;
+      translate: 0 0.6em;
+    }
+  }
+
+  /* ---------- Contact : le formulaire arrive vite à l'écran ---------- */
+
+  .pg-hero--contact {
+    padding-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+
+  /* Grand écran : le chapeau passe à droite du titre, aligné sur sa dernière ligne. */
+  @media (width >= 80rem) {
+    .pg-hero--contact .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+      align-items: end;
+    }
+
+    .pg-hero--contact .crumbs {
+      grid-column: 1 / -1;
+    }
+
+    .pg-hero--contact .pg-title {
+      max-width: none;
+      font-size: clamp(3.5rem, 2rem + 2.4vw, 4rem);
+    }
+
+    .pg-hero--contact .pg-lead {
+      margin: 0 0 0.35rem;
+    }
+  }
+
+  /* ---------- Réalisations : les écrans posés à côté du titre ---------- */
+
+  .pg-split {
+    display: grid;
+    gap: clamp(2.5rem, 1rem + 4vw, 4rem);
+  }
+
+  @media (width >= 64rem) {
+    .pg-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+      align-items: center;
+    }
+  }
+
+  /* Trois écrans en éventail, inclinés comme sur un bureau ; le premier projet de la galerie devant. */
+  .ws {
+    position: relative;
+    display: none;
+    width: min(100%, 36rem);
+    aspect-ratio: 6 / 5;
+    justify-self: center;
+    transform: perspective(1800px) rotateX(7deg) rotateY(-12deg);
+  }
+
+  @media (width >= 48rem) {
+    .ws {
+      display: block;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .ws {
+      width: 100%;
+    }
+  }
+
+  .ws::before {
+    content: "";
+    position: absolute;
+    inset: 12% 8%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(47 91 255 / 0.16), transparent);
+    filter: blur(12px);
+  }
+
+  .ws-win {
+    position: absolute;
+    width: 72%;
+    overflow: clip;
+    border-radius: 0.75rem;
+    background: var(--blanc);
+    box-shadow:
+      0 0 0 1px rgb(15 28 39 / 0.08),
+      0 34px 60px -28px rgb(15 28 39 / 0.55);
+    rotate: var(--r, 0deg);
+  }
+
+  .ws-win img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .ws-win--1 {
+    --r: 5deg;
+    top: 1%;
+    right: 0;
+  }
+
+  .ws-win--2 {
+    --r: -4deg;
+    top: 23%;
+    left: 0;
+  }
+
+  .ws-win--3 {
+    --r: 1.5deg;
+    right: 7%;
+    bottom: 3%;
+    width: 78%;
+  }
+
+  /* Le nom de chaque logiciel, sur une pastille à sa couleur, comme les métiers de l'accueil. */
+  .ws-tag {
+    position: absolute;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.6rem;
+    border-radius: 999px;
+    background: var(--blanc);
+    box-shadow:
+      0 0 0 1px rgb(15 28 39 / 0.06),
+      0 14px 30px -16px rgb(15 28 39 / 0.45);
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .ws-tag::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--p-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--p-accent) 22%, transparent);
+  }
+
+  .ws-tag--1 {
+    top: -2%;
+    right: 10%;
+  }
+
+  .ws-tag--2 {
+    top: 19%;
+    left: -4%;
+  }
+
+  .ws-tag--3 {
+    bottom: -1%;
+    left: 4%;
+  }
+
+  /* Les écrans sont distribués un à un, puis leurs noms se posent. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ws-win,
+    .ws-tag {
+      animation: ws-deal 1s var(--ease-out-expo) both;
+      animation-delay: calc(0.2s + var(--i) * 0.12s);
+    }
+  }
+
+  @keyframes ws-deal {
+    from {
+      opacity: 0;
+      translate: 0 2.5rem;
+      rotate: 0deg;
+    }
+  }
+
+  /* ---------- Galerie des réalisations ---------- */
+
+  .wk {
+    padding-block: clamp(1rem, 0.5rem + 2vw, 2rem) var(--section-y);
+    background: var(--porcelaine);
+  }
+
+  .wk-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+
+  .wk-title {
+    font-size: var(--text-title);
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+
+  .wk-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .wk-chip {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--blanc);
+    box-shadow: inset 0 0 0 1px var(--filet);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--nuit);
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out);
+  }
+
+  .wk-chip:hover {
+    box-shadow: inset 0 0 0 1px var(--ardoise-clair);
+  }
+
+  /* Le filtre actif : plein, comme l'action principale. */
+  .wk-chip[aria-pressed="true"] {
+    background: var(--nuit);
+    box-shadow: none;
+    color: var(--blanc);
+  }
+
+  .wk-grid {
+    display: grid;
+    gap: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1.25rem, 0.75rem + 1.5vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width >= 48rem) {
+    .wk-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wk-item--featured {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .wk-card {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  /* Le plan aux couleurs du produit, son secteur, l'écran en perspective et le bouton du film. */
+  .wk-visual {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: clip;
+    border-radius: clamp(1.25rem, 0.9rem + 1vw, 1.75rem);
+    background:
+      radial-gradient(40rem 26rem at 0% 0%, var(--p-glow), transparent 64%),
+      var(--p-bg);
+    color: var(--p-text);
+    box-shadow: 0 0 0 1px rgb(15 28 39 / 0.08);
+  }
+
+  .wk-sector {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--p-accent) 20%, transparent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .wk-sector::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--p-accent);
+  }
+
+  /* L'écran du logiciel, incliné comme posé sur un bureau ; il se redresse quand on s'y intéresse. */
+  .wk-screen {
+    width: 80%;
+    overflow: clip;
+    border-radius: 0.8rem;
+    background: var(--blanc);
+    box-shadow:
+      0 0 0 1px rgb(15 28 39 / 0.1),
+      0 40px 70px -30px rgb(0 0 0 / 0.6);
+    transform: perspective(1400px) rotateX(9deg) rotateY(-15deg) rotateZ(2.5deg);
+    translate: 5% 9%;
+  }
+
+  .wk-screen-bar {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.5rem 0.7rem;
+    background: #f2f5f8;
+    border-bottom: 1px solid #e3e8ee;
+  }
+
+  .wk-screen-bar i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #d2dae3;
+  }
+
+  .wk-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Le bouton du film : la pastille « Voir le film » des cartes de l'accueil, en bas à gauche. */
+  .wk-film {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--blanc);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .wk-film .rl-film-label {
+    position: static;
+    max-width: none;
+  }
+
+  .wk-film:focus-visible {
+    outline: 3px solid var(--p-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wk-screen {
+      transition:
+        transform 0.7s var(--ease-out-expo),
+        translate 0.7s var(--ease-out-expo);
+    }
+
+    .wk-card:hover .wk-screen {
+      transform: perspective(1400px) rotateX(4deg) rotateY(-6deg) rotateZ(1deg);
+      translate: 3% 6%;
+    }
+
+    .wk-film .rl-play {
+      transition: scale 0.4s var(--ease-out);
+    }
+
+    .wk-film:hover .rl-play {
+      scale: 1.1;
+    }
+
+    /* Après un filtre, les cartes qui arrivent montent en place. */
+    .wk-grid[data-filtered] .wk-item {
+      transition:
+        opacity 0.5s var(--ease-out),
+        translate 0.6s var(--ease-out-expo);
+    }
+
+    @starting-style {
+      .wk-grid[data-filtered] .wk-item {
+        opacity: 0;
+        translate: 0 1.5rem;
+      }
+    }
+  }
+
+  .wk-text {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+    padding-inline: 0.25rem;
+  }
+
+  .wk-name {
+    font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  .wk-kind {
+    margin-top: 0.3rem;
+    font-size: 0.9375rem;
+    color: var(--ardoise);
+  }
+
+  .wk-promise {
+    max-width: 46ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .wk-text .rl-proof {
+    margin-top: 0;
+  }
+
+  .wk-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wk-tags li {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--u-soft);
+    color: var(--u-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* La carte en vedette : l'écran à gauche, le texte à droite. */
+  @media (width >= 64rem) {
+    .wk-item--featured .wk-card {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 1rem + 3vw, 4rem);
+    }
+
+    .wk-item--featured .wk-visual {
+      aspect-ratio: 16 / 10;
+    }
+
+    .wk-item--featured .wk-screen {
+      width: 74%;
+    }
+  }
+
+  /* ---------- Bandeau de fin de page ---------- */
+
+  .cb {
+    padding-block: var(--section-y);
+    background: var(--porcelaine);
+  }
+
+  /* Juste après la galerie, sur le même fond : un seul espace entre les deux. */
+  .wk + .cb {
+    padding-top: 0;
+  }
+
+  .cb-panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    overflow: clip;
+    padding: clamp(2rem, 1rem + 4vw, 4.5rem);
+    border-radius: var(--radius-panel);
+    background:
+      radial-gradient(40rem 26rem at calc(100% - 5rem) 50%, rgb(245 180 67 / 0.14), transparent 60%),
+      var(--nuit);
+    color: var(--blanc);
+  }
+
+  .cb-copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    max-width: 38rem;
+  }
+
+  .cb-title {
+    font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .cb-title > span {
+    display: block;
+  }
+
+  .cb-title > span + span {
+    color: var(--or);
+  }
+
+  .cb-text {
+    max-width: 34rem;
+    margin-top: 1.25rem;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    color: var(--ardoise-clair);
+    text-wrap: pretty;
+  }
+
+  .cb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .cb-phones {
+    margin-top: 1.25rem;
+    line-height: 1.6;
+    color: var(--ardoise-clair);
+  }
+
+  .cb-phones a {
+    font-weight: 600;
+    color: var(--blanc);
+    white-space: nowrap;
+    text-decoration-line: underline;
+    text-decoration-color: var(--or);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Les rubans des six métiers se rejoignent dans l'étincelle, à droite du texte.
+     L'étincelle reste entière dans le panneau. */
+  .cb-ribbons {
+    position: absolute;
+    top: 50%;
+    right: clamp(1.25rem, 0.25rem + 3vw, 4rem);
+    width: min(44%, 34rem);
+    translate: 0 -50%;
+    overflow: visible;
+  }
+
+  .cb-ribbon {
+    fill: none;
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
+
+  .cb-spark {
+    fill: var(--or);
+    filter: drop-shadow(0 0 0.55rem rgb(245 180 67 / 0.75));
+  }
+
+  /* Écran étroit : les rubans passent derrière le texte, très atténués. */
+  @media (width < 56rem) {
+    .cb-ribbons {
+      top: auto;
+      bottom: -4rem;
+      right: -6rem;
+      width: 80%;
+      translate: none;
+      opacity: 0.25;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cb-ribbon {
+        stroke-dasharray: 1;
+        animation: cb-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+
+      .cb-spark {
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+        animation: cb-spark linear both;
+        animation-timeline: view();
+        animation-range: cover 35% cover 50%;
+      }
+    }
+  }
+
+  @keyframes cb-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes cb-spark {
+    from {
+      opacity: 0;
+      scale: 0;
+      rotate: -90deg;
+    }
+  }
+}

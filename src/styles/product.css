@@ -1,0 +1,1076 @@
+/* ==========================================================================
+   Détail d'un produit (src/components/detail/product-details.tsx) : la page d'une réalisation
+   qui a sa fiche détaillée. En bref, avant et après, le circuit, les modules, l'accès.
+   La couleur du produit (--p-…) sert aux pastilles, aux fils et aux voiles ; le texte reste
+   nuit et ardoise sur fond clair, lisible quelle que soit la couleur du produit.
+   ========================================================================== */
+
+@layer components {
+  /* ---------- En bref ---------- */
+
+  .pd-brief {
+    max-width: 60ch;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    color: var(--nuit);
+    text-wrap: pretty;
+  }
+
+  .pd-pillars {
+    display: grid;
+    gap: 2rem;
+    margin: clamp(2.5rem, 1.75rem + 2.5vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width >= 48rem) {
+    .pd-pillars {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 0.5rem + 2.5vw, 3rem);
+    }
+  }
+
+  .pd-pillars li,
+  .pd-strengths-list li {
+    padding-top: 1.1rem;
+    border-top: 3px solid var(--p-accent);
+  }
+
+  .pd-pillar-title {
+    font-size: 1.375rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .pd-pillars p {
+    margin-top: 0.6rem;
+    line-height: 1.6;
+    color: var(--ardoise);
+    text-wrap: pretty;
+  }
+
+  .pd-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 2rem;
+    margin: clamp(2.5rem, 1.75rem + 2.5vw, 3.5rem) 0 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--filet);
+    list-style: none;
+  }
+
+  .pd-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .pd-tick,
+  .pd-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+  }
+
+  .pd-tick {
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--p-accent);
+    color: var(--p-on-accent);
+  }
+
+  .pd-tick svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  /* ---------- Avant et après ---------- */
+
+  .pd-compare-wrap {
+    container-type: inline-size;
+  }
+
+  .pd-compare {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .pd-compare th,
+  .pd-compare td {
+    padding: 1.05rem clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+    text-align: start;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .pd-compare thead th {
+    padding-block: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 650;
+    color: var(--ardoise);
+  }
+
+  .pd-compare tbody th {
+    font-weight: 450;
+    color: var(--ardoise);
+  }
+
+  .pd-compare tbody td {
+    font-weight: 600;
+    color: var(--nuit);
+  }
+
+  .pd-compare tbody tr + tr > * {
+    border-top: 1px solid var(--filet);
+  }
+
+  /* La colonne « avec le produit », sur un voile de sa couleur. */
+  .pd-compare td,
+  .pd-compare thead th + th {
+    background: color-mix(in srgb, var(--p-accent) 7%, var(--blanc));
+  }
+
+  .pd-compare thead th + th {
+    border-radius: 1rem 1rem 0 0;
+    color: var(--nuit);
+  }
+
+  .pd-compare tbody tr:last-child td {
+    border-radius: 0 0 1rem 1rem;
+  }
+
+  .pd-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .pd-mark {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.05rem;
+  }
+
+  .pd-mark svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  .pd-mark--no {
+    background: var(--brume);
+    color: var(--ardoise);
+  }
+
+  .pd-mark--yes {
+    background: var(--p-accent);
+    color: var(--p-on-accent);
+  }
+
+  /* Écran étroit : une carte par ligne ; l'en-tête masqué, chaque moitié reprend son titre. */
+  @container (width < 40rem) {
+    .pd-compare,
+    .pd-compare tr,
+    .pd-compare th,
+    .pd-compare td {
+      display: block;
+    }
+
+    .pd-compare thead {
+      display: none;
+    }
+
+    .pd-compare tbody {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .pd-compare tr {
+      overflow: clip;
+      border-radius: 1rem;
+      background: var(--blanc);
+      box-shadow: 0 0 0 1px var(--filet);
+    }
+
+    .pd-compare tbody tr + tr > * {
+      border-top: 0;
+    }
+
+    .pd-compare tbody tr:last-child td {
+      border-radius: 0;
+    }
+
+    .pd-compare tbody th::before,
+    .pd-compare tbody td::before {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 0.8125rem;
+      font-weight: 650;
+      color: var(--ardoise);
+    }
+
+    .pd-compare tbody th::before {
+      content: var(--pd-before);
+    }
+
+    .pd-compare tbody td::before {
+      content: var(--pd-after);
+      color: var(--nuit);
+    }
+  }
+
+  /* ---------- Le circuit ---------- */
+
+  /* La section prend la couleur du produit, comme l'en-tête de la page. */
+  .dt .dt-sec.pd-flow {
+    background:
+      radial-gradient(60rem 34rem at 100% 0%, var(--p-glow), transparent 64%),
+      var(--p-bg);
+    color: var(--p-text);
+  }
+
+  .pd-flow .dt-lead,
+  .pd-flow-caption,
+  .pd-strength-text {
+    color: var(--p-muted);
+  }
+
+  .pd-circuit {
+    container-type: inline-size;
+  }
+
+  .pd-loop {
+    --pd-line: color-mix(in srgb, var(--p-accent) 45%, transparent);
+    --pd-gap-y: 1.75rem;
+    /* Centre des pastilles : marge de la carte + moitié de la pastille. */
+    --pd-axis: calc(1.15rem + 1.375rem);
+    /* Chevron vers le bas, tourné selon le sens du circuit. */
+    --pd-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
+    position: relative;
+    display: grid;
+    gap: var(--pd-gap-y);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Écran étroit : un fil vertical relie les pastilles, de la première à la dernière. */
+  .pd-loop::before {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    left: var(--pd-axis);
+    width: 2px;
+    translate: -50% 0;
+    background: var(--pd-line);
+  }
+
+  .pd-step {
+    position: relative;
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+
+  .pd-node {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    justify-self: stretch;
+    column-gap: 0.9rem;
+    padding: 1rem 1.15rem;
+    border-radius: 1.1rem;
+    background: var(--blanc);
+    color: var(--nuit);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--p-accent) 16%, transparent),
+      0 18px 36px -28px rgb(7 27 49 / 0.5);
+  }
+
+  .pd-num {
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--p-accent);
+    color: var(--p-on-accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pd-node-title {
+    align-self: end;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .pd-node-text {
+    margin-top: 0.15rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--ardoise);
+  }
+
+  /* Ce qui mène à l'étape suivante, posé sur le fil. */
+  .pd-via {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: 1.4rem;
+    padding: 0.3rem 0.8rem 0.3rem 0.55rem;
+    border-radius: 999px;
+    background: var(--blanc);
+    color: var(--nuit);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 0 0 1.5px var(--p-accent);
+  }
+
+  .pd-via::before {
+    content: "";
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+    background-color: var(--p-accent);
+    mask: var(--pd-chevron) no-repeat center / contain;
+  }
+
+  /* La dernière étape ramène à la première : la flèche remonte. */
+  .pd-step:last-child > .pd-via::before {
+    rotate: 180deg;
+  }
+
+  /* La branche de la vente (l'encaissement), décalée à droite du fil. */
+  .pd-branch {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    width: 100%;
+  }
+
+  .pd-node--branch {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 3.75rem);
+    margin-left: 3.75rem;
+  }
+
+  .pd-node--branch .pd-node-title {
+    align-self: auto;
+  }
+
+  /* Assez de place : la boucle. Trois étapes en haut, trois en bas dans l'autre sens. */
+  @container (width >= 46rem) {
+    .pd-loop--6 {
+      --pd-gap-x: clamp(1.5rem, 5cqi, 3.5rem);
+      --pd-gap-y: 6.5rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: 1fr 1fr auto;
+      column-gap: var(--pd-gap-x);
+    }
+
+    /* La piste : un anneau qui passe par le centre des six étapes (lignes 1 et 2, de même hauteur). */
+    .pd-loop--6::before {
+      grid-row: 1 / 3;
+      grid-column: 1 / -1;
+      inset: calc((100% - var(--pd-gap-y)) / 4) calc((100% - 2 * var(--pd-gap-x)) / 6);
+      width: auto;
+      translate: none;
+      border: 2px solid var(--pd-line);
+      border-radius: 2.5rem;
+      background: none;
+    }
+
+    /* Au centre de l'anneau, la phrase du circuit. Le chapeau la dit déjà : texte de remplacement vide. */
+    .pd-loop--6::after {
+      content: attr(data-core);
+      content: attr(data-core) / "";
+      position: absolute;
+      /* Les deux bornes : une borne « auto » mènerait un élément positionné jusqu'au bord de la grille. */
+      grid-row: 1 / 3;
+      grid-column: 2 / 3;
+      top: 50%;
+      left: 50%;
+      width: max-content;
+      max-width: min(15rem, 100%);
+      translate: -50% -50%;
+      font-weight: 650;
+      line-height: 1.35;
+      text-align: center;
+      text-wrap: balance;
+      color: var(--p-text);
+    }
+
+    .pd-loop--6 > .pd-step:nth-child(1) {
+      grid-area: 1 / 1;
+    }
+
+    .pd-loop--6 > .pd-step:nth-child(2) {
+      grid-area: 1 / 2;
+    }
+
+    .pd-loop--6 > .pd-step:nth-child(3) {
+      grid-area: 1 / 3;
+    }
+
+    .pd-loop--6 > .pd-step:nth-child(4) {
+      grid-area: 2 / 3;
+    }
+
+    /* La vente occupe aussi la ligne du dessous, où pend sa branche. */
+    .pd-loop--6 > .pd-step:nth-child(5) {
+      grid-area: 2 / 2 / 4 / 3;
+      grid-template-rows: subgrid;
+      row-gap: var(--pd-gap-y);
+    }
+
+    .pd-loop--6 > .pd-step:nth-child(6) {
+      grid-area: 2 / 1;
+    }
+
+    /* Le sens de la boucle, entre deux étapes : vers la droite en haut, vers la gauche en bas. */
+    .pd-loop--6 > .pd-step:is(:nth-child(1), :nth-child(2), :nth-child(4), :nth-child(5)) > .pd-node::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 0.9rem;
+      height: 0.9rem;
+      translate: -50% -50%;
+      background-color: var(--p-accent);
+      mask: var(--pd-chevron) no-repeat center / contain;
+    }
+
+    .pd-loop--6 > .pd-step:is(:nth-child(1), :nth-child(2)) > .pd-node::after {
+      left: calc(100% + var(--pd-gap-x) / 2);
+      rotate: -90deg;
+    }
+
+    .pd-loop--6 > .pd-step:is(:nth-child(4), :nth-child(5)) > .pd-node::after {
+      left: calc(var(--pd-gap-x) / -2);
+      rotate: 90deg;
+    }
+
+    /* « transfert » descend le côté droit, « bouton Commander » remonte le côté gauche. */
+    .pd-loop--6 > .pd-step:nth-child(3) > .pd-via,
+    .pd-loop--6 > .pd-step:nth-child(6) > .pd-via,
+    .pd-loop--6 .pd-branch > .pd-via {
+      position: absolute;
+      left: 50%;
+      margin: 0;
+    }
+
+    .pd-loop--6 > .pd-step:nth-child(3) > .pd-via {
+      top: calc(100% + var(--pd-gap-y) / 2);
+      translate: -50% -50%;
+    }
+
+    .pd-loop--6 > .pd-step:nth-child(6) > .pd-via,
+    .pd-loop--6 .pd-branch > .pd-via {
+      bottom: calc(100% + var(--pd-gap-y) / 2);
+      translate: -50% 50%;
+    }
+
+    /* La branche pend sous la vente, reliée par un fil. */
+    .pd-loop--6 .pd-branch {
+      position: relative;
+    }
+
+    .pd-loop--6 .pd-branch::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      width: 2px;
+      height: var(--pd-gap-y);
+      translate: -50% 0;
+      background: var(--pd-line);
+    }
+
+    .pd-loop--6 .pd-node--branch {
+      width: 100%;
+      margin: 0;
+      text-align: center;
+    }
+  }
+
+  .pd-flow-caption {
+    max-width: 62ch;
+    margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .pd-strengths {
+    margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .pd-strengths-title,
+  .pd-family-title {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .pd-strengths-list {
+    display: grid;
+    gap: 1.75rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width >= 48rem) {
+    .pd-strengths-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 0.5rem + 2.5vw, 3rem);
+    }
+  }
+
+  .pd-strength-title {
+    font-size: 1.125rem;
+    font-weight: 650;
+  }
+
+  .pd-strength-text {
+    margin-top: 0.35rem;
+    line-height: 1.55;
+  }
+
+  /* ---------- Les modules ---------- */
+
+  .pd-families {
+    display: grid;
+    gap: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+  }
+
+  .pd-family-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pd-family-count {
+    font-size: 0.9375rem;
+    color: var(--ardoise);
+  }
+
+  .pd-family-lead {
+    flex-basis: 100%;
+    max-width: 62ch;
+    margin-top: 0.35rem;
+    line-height: 1.55;
+    color: var(--ardoise);
+    text-wrap: pretty;
+  }
+
+  /* Une mention à côté du nom d'un module (« En cours de mise en service »). */
+  .pd-badge {
+    display: inline-block;
+    margin-left: 0.2rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--or) 26%, var(--blanc));
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5;
+    vertical-align: 0.12em;
+    color: var(--nuit);
+    white-space: nowrap;
+  }
+
+  /* La ligne d'un module : son numéro dans la brochure, son nom, sa ligne de sommaire. */
+  .pd-q-num {
+    flex: none;
+    min-width: 2.25rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.45rem;
+    background: color-mix(in srgb, var(--p-accent) 12%, var(--blanc));
+    font-size: 0.875rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--nuit);
+  }
+
+  .pd-q-text {
+    display: grid;
+    flex: 1;
+    gap: 0.2rem;
+  }
+
+  .pd-q-sum {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ardoise);
+  }
+
+  @media (width >= 60rem) {
+    .pd-q-text {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      align-items: baseline;
+      gap: 2rem;
+    }
+  }
+
+  .pd-a {
+    max-width: none;
+    padding-bottom: 2.25rem;
+  }
+
+  @media (width >= 64rem) {
+    .pd-a--shots {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: clamp(2rem, 1rem + 2.5vw, 3.5rem);
+    }
+  }
+
+  .pd-a-copy {
+    container-type: inline-size;
+  }
+
+  .pd-intro {
+    max-width: 60ch;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--nuit);
+    text-wrap: pretty;
+  }
+
+  .pd-group {
+    margin-top: 1.25rem;
+  }
+
+  .pd-group-title,
+  .pd-keys-title,
+  .pd-key-title {
+    font-weight: 650;
+    color: var(--nuit);
+  }
+
+  .pd-items {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pd-items li {
+    position: relative;
+    max-width: 68ch;
+    padding-left: 1.15rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .pd-items li::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0.1rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--p-accent);
+  }
+
+  .pd-a-copy > :first-child {
+    margin-top: 0;
+  }
+
+  /* Les blocs « sans logiciel », « les risques » et « avec … » : un repère devant le titre,
+     des puces neutres pour l'avant, rouges pour les risques ; l'après, sur un voile du produit. */
+  :is(.pd-group--before, .pd-group--risk, .pd-group--after) {
+    margin-top: 1.6rem;
+  }
+
+  :is(.pd-group--before, .pd-group--risk, .pd-group--after) > .pd-group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .pd-group-text {
+    max-width: 68ch;
+    margin-top: 0.6rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .pd-group--before .pd-items li::before {
+    background: var(--ardoise-clair);
+  }
+
+  .pd-group--risk .pd-items li::before {
+    background: color-mix(in srgb, var(--erreur) 75%, var(--blanc));
+  }
+
+  .pd-group--after {
+    padding: 1.1rem 1.25rem 1.25rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--p-accent) 7%, var(--blanc));
+  }
+
+  .pd-mark--risk {
+    background: color-mix(in srgb, var(--erreur) 12%, var(--blanc));
+    color: var(--erreur);
+  }
+
+  /* Des étapes numérotées, côte à côte quand la place le permet. */
+  .pd-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pd-steps li {
+    padding: 0.85rem 1rem 1rem;
+    border-radius: 0.9rem;
+    box-shadow: inset 0 0 0 1px var(--filet);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .pd-step-num {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 0.6rem;
+    border-radius: 50%;
+    background: var(--p-accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--p-on-accent);
+  }
+
+  /* Un encadré de la brochure : « Bon à savoir », un exemple, une précision. */
+  .pd-callout {
+    max-width: 68ch;
+    margin-top: 1.6rem;
+    padding: 0.9rem 1.15rem 1rem;
+    border-left: 3px solid var(--p-accent);
+    border-radius: 0 0.75rem 0.75rem 0;
+    background: var(--porcelaine);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .pd-callout-title {
+    margin-bottom: 0.25rem;
+    font-weight: 650;
+    color: var(--nuit);
+  }
+
+  /* L'étiquette d'un point (« Total », « Partiel », « Différé »). */
+  .pd-tag {
+    display: inline-block;
+    margin-right: 0.15rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: var(--p-accent);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    line-height: 1.6;
+    color: var(--p-on-accent);
+  }
+
+  /* Une page « suite » : sous le détail, sur toute la largeur du module. */
+  .pd-part {
+    grid-column: 1 / -1;
+    margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    padding-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.25rem);
+    border-top: 1px solid var(--filet);
+  }
+
+  .pd-part-title {
+    font-size: 1.1875rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--nuit);
+  }
+
+  /* Sur téléphone : deux captures en hauteur par ligne, une capture large sur toute la ligne. */
+  .pd-part-shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.5rem 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .pd-part-shots > :not(.pd-shot--tall) {
+    grid-column: 1 / -1;
+  }
+
+  .pd-part-shots > .pd-shot--tall {
+    max-width: none;
+  }
+
+  /* Une capture en hauteur sans voisine en hauteur garde sa largeur de téléphone. */
+  @media (width < 48rem) {
+    .pd-part-shots > .pd-shot--tall:not(.pd-shot--tall + .pd-shot--tall, :has(+ .pd-shot--tall)) {
+      grid-column: 1 / -1;
+      max-width: 18rem;
+    }
+  }
+
+  /* Sur tablette et ordinateur : une seule rangée où toutes les captures ont la même hauteur,
+     32rem au plus ; chacune prend une largeur proportionnelle à son format (--r, largeur ÷ hauteur). */
+  @media (width >= 48rem) {
+    .pd-part-shots {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .pd-part-shots > .pd-shot {
+      flex: var(--r) 1 0;
+      min-width: 0;
+      max-width: calc(var(--r) * 32rem);
+    }
+  }
+
+  .pd-part-points {
+    margin-top: 1.5rem;
+  }
+
+  /* Une capture seule : à gauche, ses points, son tableau ou son encadré à droite. */
+  @media (width >= 64rem) {
+    .pd-part--single {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      column-gap: clamp(2rem, 1rem + 2.5vw, 3.5rem);
+    }
+
+    .pd-part--single > .pd-part-title,
+    .pd-part--single > .pd-part-shots {
+      grid-column: 1;
+    }
+
+    .pd-part--single > .pd-part-title {
+      grid-column: 1 / -1;
+    }
+
+    .pd-part--single > :not(.pd-part-title, .pd-part-shots) {
+      grid-column: 2;
+    }
+
+    .pd-part--single > .pd-part-shots {
+      grid-row: 2 / span 3;
+    }
+
+    .pd-part--single > .pd-part-points {
+      margin-top: 1.25rem;
+    }
+  }
+
+  .pd-part-points .pd-keys-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  .pd-part .pd-callout {
+    max-width: none;
+  }
+
+  /* Le tableau des rôles. */
+  .pd-table-wrap {
+    margin-top: 1.5rem;
+    overflow-x: auto;
+  }
+
+  .pd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .pd-table th,
+  .pd-table td {
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-top: 1px solid var(--filet);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .pd-table thead th {
+    border-top: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ardoise);
+  }
+
+  .pd-table tbody th {
+    width: 32%;
+    font-weight: 650;
+    color: var(--nuit);
+  }
+
+  .pd-keys {
+    margin-top: 1.75rem;
+  }
+
+  .pd-keys-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @container (width >= 34rem) {
+    .pd-keys-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pd-keys-list:has(> :nth-child(4):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pd-keys-list li {
+    padding: 0.85rem 1rem;
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--p-accent) 7%, var(--blanc));
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .pd-key-title {
+    margin-bottom: 0.2rem;
+    font-size: 1rem;
+  }
+
+  .pd-a-shots {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (width >= 64rem) {
+    .pd-a--shots .pd-a-shots {
+      margin-top: 0.25rem;
+    }
+  }
+
+  /* Deux captures en hauteur, côte à côte. */
+  .pd-a-shots--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .pd-a-shots--pair .pd-shot--tall {
+    max-width: none;
+  }
+
+  /* ---------- Captures ---------- */
+
+  .pd-shot {
+    margin: 0;
+  }
+
+  .pd-shot .rl-shot {
+    box-shadow:
+      0 0 0 1px rgb(15 28 39 / 0.1),
+      0 26px 50px -30px rgb(0 0 0 / 0.45);
+  }
+
+  .pd-shot-frame {
+    overflow: clip;
+    border-radius: 1rem;
+    box-shadow:
+      0 0 0 1px rgb(15 28 39 / 0.08),
+      0 24px 48px -30px rgb(0 0 0 / 0.4);
+  }
+
+  .pd-shot-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Un gros plan (un reçu, un bulletin) reste à sa taille de document. */
+  .pd-a-shots .pd-shot--compact {
+    max-width: 24rem;
+  }
+
+  /* Une capture en hauteur (un téléphone, un panier, un reçu) ne prend pas toute la largeur. */
+  .pd-shot--tall {
+    width: 100%;
+    max-width: 18rem;
+  }
+
+  .pd-shot-caption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ardoise);
+  }
+
+  .pd-note {
+    max-width: 62ch;
+    margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ardoise);
+  }
+
+  /* ---------- Accès, sécurité et disponibilité ---------- */
+
+  .dt-head > .pd-shot {
+    margin-top: 1.25rem;
+  }
+
+  .pd-access {
+    display: grid;
+    gap: 1.75rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width >= 40rem) {
+    .pd-access {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pd-access li {
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--filet);
+  }
+
+  .pd-access-title {
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .pd-access p {
+    margin-top: 0.45rem;
+    line-height: 1.55;
+    color: var(--ardoise);
+    text-wrap: pretty;
+  }
+}

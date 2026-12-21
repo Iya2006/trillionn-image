@@ -206,3 +206,58 @@ Une palette très resserrée : des neutres teintés de vert et **un seul accent*
 3. L'**identité visuelle** : logo, couleurs, typographie, ou bien la création de l'identité fait partie du travail.
 4. Les **coordonnées** et réseaux sociaux, la zone géographique visée et les langues du site.
 5. L'**hébergement et le nom de domaine** prévus.
+
+---
+
+## 11. La vidéo de navigation (17 décembre 2026)
+
+TrillionX a fourni une vidéo de navigation sur le site, rangée dans `reference-andromis/` (dossier non versionné : la vidéo pèse 122 Mo). Elle complète l'analyse des pages. Ce qui donne l'impression « premium », au-delà de la structure décrite plus haut :
+
+1. **Des titres en deux phrases courtes**, la seconde dans la couleur de la marque.
+2. **Beaucoup de blanc et un seul accent de couleur**, avec des cartes nettes.
+3. **Une illustration animée par expertise** : elle montre le métier au lieu de le décrire.
+4. **Des réalisations présentées en grand**, avec leurs films.
+5. **Un parcours animé** qui raconte la méthode de travail.
+6. **Un très grand nom de marque en bas de page**, au-dessus de la ligne des mentions.
+7. **Des contacts toujours à portée de main** : un bouton WhatsApp et une pastille de contact flottants.
+
+### Relecture de la vidéo, section par section (19 décembre 2026)
+
+La vidéo dure un peu plus de deux minutes. Dans l'ordre :
+
+1. **Le menu des expertises.** Au survol de l'entrée du menu, un grand panneau blanc arrondi s'ouvre sur trois colonnes : chaque expertise a une icône au trait, un nom et une ligne d'explication. Une carte sombre met une expertise en avant, avec un lien vers toutes les autres.
+2. **L'accroche.** Un titre géant sur trois lignes, la dernière dans la couleur de la marque, puis trois actions : un bouton sombre avec une flèche, un bouton blanc cerné pour le film et un lien texte.
+3. **Le film.** Un cadre fin avec des repères de coupe aux coins. Deux petites cartes blanches inclinées débordent du cadre, à gauche et à droite. En bas, dans l'image, une barre translucide porte le titre du film et ses commandes.
+4. **Sous le film.** Une courte légende avec un lien, puis un bandeau des outils utilisés par l'agence.
+5. **La page Réalisations.** Fil d'Ariane, titre géant en deux lignes, introduction, puis des filtres en pastilles (le filtre actif est plein et sombre). Les projets sont de grandes cartes aux teintes pastel, chacune avec une étiquette, une capture inclinée en perspective et un bouton rond ; sous la carte, le nom, le type et un lien vers le projet.
+6. **Le contact.** Les canaux d'abord (e-mail avec un bouton pour copier l'adresse, téléphone, WhatsApp), puis un formulaire complet avec consentement.
+7. **En permanence.** Un bouton WhatsApp flottant et une pastille de contact.
+
+### Ce que TrillionX en a tiré (décembre 2026)
+
+Les principes sont repris avec nos propres textes, illustrations et identité. Aucun texte, visuel, film ou logo d'Andromis n'est utilisé.
+
+| Principe | Sur le site TrillionX |
+| --- | --- |
+| Titres en deux phrases | « Six métiers. / Tout est fait maison. », « Des preuves. / Pas des promesses. », seconde phrase en bleu accent |
+| Menu des expertises | Panneau « Services » au survol, au clic ou au clavier : six métiers, une carte sombre consacrée à l'automatisation |
+| Accroche | « Faites décoller / votre entreprise. / On s'occupe du moteur. », avec le trait doré qui finit sur l'étincelle du logo et les six métiers en orbite |
+| Cartes autour du film | Deux notifications de nos logiciels qui débordent du cadre, et une barre en verre dans l'image (lecture, chapitre en cours, un repère par chapitre) |
+| Bandeau des outils | Sous le film, « Les outils que nous utilisons » : Figma, Canva, WordPress, React, Flutter et Blender, logos d'une couleur suivis de leur nom (Canva sans logo, absent de Simple Icons) |
+| Expertises illustrées | Section « Six métiers » : une carte par métier, avec une illustration qui se construit |
+| Réalisations en grand | BoutikFlow, OrdiveX et SmartSchool : cartes empilées, captures et films réels |
+| Méthode racontée | Parcours épinglé en quatre étapes, sur une illustration (entreprise fictive, signalée comme telle) |
+| Signature en bas de page | TRILLIONX vectorisé d'après notre logo, avec l'étincelle dorée au cœur du X |
+| Page Réalisations | Page dédiée : écrans des logiciels en éventail, filtres par secteur, grandes cartes aux couleurs de chaque produit, captures inclinées, films |
+| Contact | Page et bloc de l'accueil : étapes, canaux (trois numéros de téléphone, e-mail avec bouton Copier, WhatsApp), réseaux sociaux et formulaire complet, vérifié dans le navigateur et sur le serveur |
+| Contacts à portée de main | Bouton WhatsApp flottant, qui se retire sur la méthode, le contact et le pied de page ; secours WhatsApp si le formulaire ne peut pas partir |
+| Une page par métier | Six pages à la couleur de leur métier : promesse et illustration, situations, livrables, quatre étapes, réalisations liées, questions fréquentes, autres métiers |
+| Une page par réalisation | Trois pages aux couleurs du produit : capture et film, fonctions, métiers mobilisés, autres réalisations. Chacune a en plus le détail de sa brochure, en modules dépliables avec captures : 19 modules pour OrdiveX, 18 fonctionnalités pour BoutikFlow, 53 fiches pour SmartSchool (sans logiciel, les risques, avec SmartSchool). La brochure complète se télécharge en PDF, en haut et en bas de page |
+| Pages légales | Mentions légales et politique de confidentialité, liées depuis le pied de page et le formulaire |
+
+### Pas encore fait
+
+- **Les liens des réseaux sociaux.** Les icônes Facebook, Instagram, TikTok et X sont en place, marquées « bientôt » ; chaque lien sera ajouté quand la page existera.
+- **Les pages intérieures restantes** : studio, devis et FAQ générale. Les pages Réalisations et Contact, les six métiers, les trois réalisations et les pages légales sont faites.
+- **Le numéro RCCM, le NIF et l'hébergeur**, à inscrire dans `src/config/site.ts` dès qu'ils sont connus : les mentions légales les affichent d'elles-mêmes.
+- **Une section valeurs et une FAQ**, à écrire avec l'équipe.

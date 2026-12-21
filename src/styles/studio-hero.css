@@ -1,0 +1,464 @@
+/* ==========================================================================
+   Accueil « studio » : la promesse centrée, ses six métiers en satellites, puis le film
+   (voir film.css) et les outils que nous utilisons. La section remonte sous l'en-tête
+   flottant pour que son fond l'entoure.
+
+   Mouvement : une seule entrée orchestrée au chargement (les mots montent, « décoller »
+   décolle et trace sa trajectoire, les satellites prennent leur orbite). Ensuite, rien ne
+   bouge sans le visiteur : la souris déplace un peu les satellites, le défilement les éloigne.
+   ========================================================================== */
+
+@layer components {
+  .sh {
+    position: relative;
+    margin-top: calc(-1 * var(--header-h));
+    padding-block: calc(var(--header-h) + clamp(2.5rem, 1rem + 5vw, 5.5rem)) clamp(3.5rem, 2rem + 5vw, 7rem);
+    overflow: clip;
+    background:
+      radial-gradient(70rem 34rem at 50% -6rem, rgb(47 91 255 / 0.09), transparent 70%),
+      var(--porcelaine);
+  }
+
+  .sh-inner {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .sh-head {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+  }
+
+  .sh-head > :not(.sh-sky) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Le ciel : orbites, lueur centrale et satellites ---------- */
+
+  .sh-sky {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Le centre des orbites (800, 430 dans un repère de 1600 × 1000) tombe au centre du bloc. */
+  .sh-orbits {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100rem, 118vw);
+    translate: -50% -43%;
+  }
+
+  .sh-sats {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sh-sat {
+    position: absolute;
+    top: var(--y);
+    display: none;
+  }
+
+  .sh-sat--left {
+    --side: -1;
+    --dx: 14rem;
+    left: var(--x);
+  }
+
+  .sh-sat--right {
+    --side: 1;
+    --dx: -14rem;
+    right: var(--x);
+  }
+
+  .sh-sat-drift {
+    display: block;
+  }
+
+  .sh-sat-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem;
+    border-radius: 999px;
+    background: var(--blanc);
+    box-shadow:
+      0 0 0 1px rgb(15 28 39 / 0.06),
+      0 18px 36px -20px rgb(15 28 39 / 0.4);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    rotate: var(--tilt);
+    translate: calc(var(--px, 0) * var(--depth) * 16px) calc(var(--py, 0) * var(--depth) * 12px);
+  }
+
+  .sh-sat-ico {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--u);
+    color: var(--u-fg);
+  }
+
+  .sh-sat-ico svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .sh-sat-label {
+    display: none;
+  }
+
+  /* Tablette large et petit portable : les satellites ne gardent que leur pastille. */
+  @media (width >= 64rem) {
+    .sh-sat {
+      display: block;
+    }
+  }
+
+  /* Grand écran : le titre laisse assez de marge pour les noms des métiers. */
+  @media (width >= 87rem) {
+    .sh-sat-card {
+      padding-inline-end: 1rem;
+    }
+
+    .sh-sat-label {
+      display: inline;
+    }
+  }
+
+  /* ---------- Le texte ---------- */
+
+  .sh-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.45rem 1rem 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: var(--blanc);
+    box-shadow: inset 0 0 0 1px var(--filet);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .sh-eyebrow svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    color: var(--or);
+  }
+
+  .sh-title {
+    margin: 1.5rem 0 0;
+    font-size: clamp(2.5rem, 1rem + 4.6vw, 5.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+  }
+
+  .sh-line {
+    display: block;
+  }
+
+  .sh-line--accent {
+    color: var(--accent);
+  }
+
+  .sh-word {
+    display: inline-block;
+  }
+
+  .sh-lift {
+    position: relative;
+  }
+
+  .sh-lift-char {
+    display: inline-block;
+  }
+
+  /* La trajectoire : un trait doré qui file sous le mot, sans toucher les lettres,
+     puis remonte après le « r » et finit sur l'étincelle du logo.
+     Le dessin garde ses proportions : sa hauteur suit la largeur du mot. */
+  .sh-swoosh {
+    position: absolute;
+    left: -2%;
+    bottom: -0.1em;
+    width: 124%;
+    height: auto;
+    aspect-ratio: 400 / 120;
+    overflow: visible;
+  }
+
+  .sh-swoosh-line {
+    fill: none;
+    stroke: var(--or);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .sh-swoosh-spark {
+    fill: var(--or);
+  }
+
+  .sh-lead {
+    max-width: 40rem;
+    margin: 1.8rem 0 0;
+    font-size: var(--text-lead);
+    line-height: 1.55;
+    color: var(--ardoise);
+    text-wrap: pretty;
+  }
+
+  .sh-lead strong {
+    font-weight: 600;
+    color: var(--nuit);
+  }
+
+  .sh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+    margin-top: 2.1rem;
+  }
+
+  /* Le film passe devant les orbites qui débordent du bloc du titre.
+     Sur un écran bas, il se réduit pour tenir en entier sous l'en-tête. */
+  .sh-film {
+    position: relative;
+    z-index: 1;
+    width: min(100%, max(40rem, (100svh - var(--header-h) - 2.5rem) * 16 / 9));
+    margin-top: clamp(3.5rem, 2rem + 5vw, 6.5rem);
+    text-align: left;
+  }
+
+  /* ---------- Sous le film : les outils que nous utilisons ----------
+     Logos d'une seule couleur, sans retouche, chacun suivi de son nom. Rien n'est cliquable. */
+  .sh-tools {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 1.1rem;
+    width: 100%;
+    margin-top: clamp(3rem, 2.25rem + 2.5vw, 4.5rem);
+  }
+
+  .sh-tools-title {
+    font-size: 0.9375rem;
+    color: var(--ardoise);
+  }
+
+  /* Une rangée sur grand écran. Dessous, une grille régulière (trois puis deux colonnes)
+     plutôt qu'un retour à la ligne qui laisserait un outil seul sur la sienne. */
+  .sh-tools-list {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    justify-items: center;
+    gap: 1rem 2.25rem;
+  }
+
+  @media (width >= 30rem) {
+    .sh-tools-list {
+      grid-template-columns: repeat(3, auto);
+    }
+  }
+
+  @media (width >= 52rem) {
+    .sh-tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem 2.25rem;
+      max-width: 52rem;
+    }
+  }
+
+  .sh-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--nuit);
+    white-space: nowrap;
+  }
+
+  .sh-tool svg {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  /* ---------- L'entrée orchestrée, une seule fois ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Les mots montent l'un après l'autre. */
+    .sh-word {
+      animation: sh-rise 0.9s var(--ease-out-expo) both;
+      animation-delay: calc(var(--w) * 60ms);
+    }
+
+    /* « décoller » : chaque lettre saute puis se repose, de gauche à droite… */
+    .sh-lift-char {
+      animation: sh-hop 0.8s var(--ease-out) both;
+      animation-delay: calc(0.75s + var(--i) * 45ms);
+    }
+
+    /* … puis la trajectoire se trace sous le mot, et l'étincelle s'allume au bout. */
+    .sh-swoosh-line {
+      stroke-dasharray: 1;
+      animation: sh-draw 0.8s 0.95s var(--ease-in-out) both;
+    }
+
+    .sh-swoosh-spark {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: sh-pop 0.7s 1.6s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+    }
+
+    .sh-eyebrow,
+    .sh-lead,
+    .sh-actions,
+    .sh-film,
+    .sh-tools {
+      animation: sh-fade 1s var(--ease-out-expo) both;
+    }
+
+    .sh-lead {
+      animation-delay: 0.35s;
+    }
+
+    .sh-actions {
+      animation-delay: 0.45s;
+    }
+
+    .sh-film {
+      animation-delay: 0.6s;
+    }
+
+    /* Le plus souvent sous la ligne de flottaison : il suit le film pour ne jamais l'attendre seul. */
+    .sh-tools {
+      animation-delay: 0.7s;
+    }
+
+    /* Les satellites partent de derrière le titre et rejoignent leur orbite. */
+    .sh-sat {
+      animation: sh-launch 1.2s var(--ease-out-expo) both;
+      animation-delay: calc(0.5s + var(--i) * 80ms);
+    }
+
+    .sh-core {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: sh-glow 1.6s 0.2s var(--ease-out) both;
+    }
+  }
+
+  /* Au défilement, les satellites s'éloignent vers le haut et les orbites tournent un peu :
+     la suite du décollage, pilotée par le visiteur. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sh-sat-drift {
+        animation: sh-drift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 75vh;
+      }
+
+      .sh-rings {
+        transform-box: view-box;
+        transform-origin: 50% 43%;
+        animation: sh-turn linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 100vh;
+      }
+    }
+  }
+
+  @keyframes sh-rise {
+    from {
+      opacity: 0;
+      translate: 0 0.4em;
+    }
+  }
+
+  @keyframes sh-fade {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+
+  @keyframes sh-hop {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+
+    40% {
+      translate: 0 -0.18em;
+      rotate: -6deg;
+    }
+  }
+
+  @keyframes sh-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes sh-pop {
+    from {
+      opacity: 0;
+      scale: 0;
+      rotate: -90deg;
+    }
+  }
+
+  @keyframes sh-launch {
+    from {
+      opacity: 0;
+      scale: 0.35;
+      translate: var(--dx) calc((50 - var(--yn)) * 0.12rem);
+    }
+  }
+
+  @keyframes sh-glow {
+    from {
+      opacity: 0;
+      scale: 0.4;
+    }
+  }
+
+  @keyframes sh-drift {
+    to {
+      opacity: 0;
+      translate: calc(var(--side) * 5rem * var(--depth)) calc(-9rem * var(--depth));
+    }
+  }
+
+  @keyframes sh-turn {
+    to {
+      rotate: 24deg;
+    }
+  }
+}

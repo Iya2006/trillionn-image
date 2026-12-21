@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Jetons de la charte TrillionX. Référence : docs/direction-artistique.md
+   ========================================================================== */
+
+:root {
+  /* Marque */
+  --nuit: #0f1c27;
+  --abysse: #08121b;
+  --or: #f5b443;
+  --or-vif: #ffc24d;
+  --or-clair: #ffe3a3;
+  --coeur: #fff3d3;
+  --blanc: #ffffff;
+  --givre: #f1f4f7;
+  --brume: #e6ebf0;
+  --ligne: #d5dde5;
+  --ardoise: #586675;
+  --ardoise-clair: #a9b6c3;
+
+  /* Version « studio » (v2) : un fond porcelaine, des cartes blanches cernées d'un filet,
+     et un seul accent pour le texte, le bleu électrique du logo. */
+  --porcelaine: #f7f9fc;
+  --filet: #e3e8ef;
+  --accent: #2448e0;
+  /* Erreurs de formulaire : 6,6:1 sur blanc. */
+  --erreur: #b42318;
+  --ombre-flottante: 0 0 0 1px rgb(15 28 39 / 0.06), 0 18px 40px -22px rgb(15 28 39 / 0.28);
+
+  /* Métiers : couleur, texte posé dessus, texte coloré sur blanc, teinte douce */
+  --web: #2f5bff;
+  --web-fg: #ffffff;
+  --web-ink: #2448e0;
+  --web-soft: #e4eaff;
+  --app: #7b4dff;
+  --app-fg: #ffffff;
+  --app-ink: #6a3cf0;
+  --app-soft: #ede6ff;
+  --mobile: #ff5a3c;
+  --mobile-fg: #0f1c27;
+  --mobile-ink: #c9361b;
+  --mobile-soft: #ffe7e1;
+  --gestion: #12c59a;
+  --gestion-fg: #0f1c27;
+  --gestion-ink: #0a7f63;
+  --gestion-soft: #dcf6ee;
+  --motion: #ff3ea5;
+  --motion-fg: #0f1c27;
+  --motion-ink: #c2187a;
+  --motion-soft: #ffe3f1;
+  /* Automatisation et CRM (décembre 2026) : le cyan comble l'écart entre le vert et le bleu. */
+  --auto: #00b4d8;
+  --auto-fg: #0f1c27;
+  --auto-ink: #006d84;
+  --auto-soft: #dcf5fa;
+
+  /* Le spectre : filet de marque aux six couleurs, qui passe par l'or */
+  --spectrum: linear-gradient(
+    90deg,
+    var(--web),
+    var(--app),
+    var(--motion),
+    var(--mobile),
+    var(--or),
+    var(--gestion),
+    var(--auto)
+  );
+
+  /* Mise en page */
+  --container: 82rem;
+  --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  /* Hauteur réservée à l'en-tête flottant : 0,75rem de marge et une barre de 4,25rem. */
+  --header-h: 5rem;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --focus: var(--web);
+
+  /* Mouvement */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Palette restreinte à la charte : les couleurs par défaut de Tailwind sont retirées. */
+@theme {
+  --color-*: initial;
+
+  /* Titre d'accueil : la taille suit la largeur de sa colonne (unité cqi, la colonne est un conteneur).
+     « Nous créons votre » mesure 8,1 fois la taille du texte en largeur 80 : 12cqi le garde sur une ligne. */
+  --text-hero: clamp(2.25rem, 12cqi, 5.75rem);
+  --text-hero--line-height: 1;
+  --text-display: clamp(2rem, 1.3rem + 2.9vw, 4rem);
+  --text-display--line-height: 1.02;
+  --text-title: clamp(1.375rem, 1.12rem + 1vw, 2rem);
+  --text-title--line-height: 1.2;
+  --text-lead: clamp(1.125rem, 1.03rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+
+  --radius-panel: 2rem;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-white: var(--blanc);
+  --color-nuit: var(--nuit);
+  --color-abysse: var(--abysse);
+  --color-or: var(--or);
+  --color-givre: var(--givre);
+  --color-ligne: var(--ligne);
+  --color-ardoise: var(--ardoise);
+  --color-web: var(--web);
+  --color-app: var(--app);
+  --color-mobile: var(--mobile);
+  --color-gestion: var(--gestion);
+  --color-motion: var(--motion);
+  --color-auto: var(--auto);
+
+  --font-display: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+}

@@ -1,0 +1,60 @@
+import { ContactBlock } from "@/components/contact/contact-block";
+import { StudioHero } from "@/components/hero/studio-hero";
+import { Process } from "@/components/process/process";
+import { Projects } from "@/components/projects/projects";
+import { Services } from "@/components/services/services";
+import { site } from "@/config/site";
+import { services } from "@/content/services";
+
+/** Pages de réseaux déjà ouvertes : les autres n'ont pas encore d'adresse. */
+const sameAs = site.socials.map((social) => social.href).filter(Boolean);
+
+/** Données structurées pour les moteurs de recherche (schema.org). */
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  legalName: `${site.legal.company} ${site.legal.form}`,
+  url: site.url,
+  logo: new URL("/brand/logo-full.png", site.url).toString(),
+  description: site.description,
+  email: site.email,
+  telephone: site.phones[0],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.legal.address[0],
+    addressRegion: "Ratoma",
+    addressLocality: site.city,
+    addressCountry: "GN",
+  },
+  contactPoint: site.phones.map((telephone) => ({
+    "@type": "ContactPoint",
+    telephone,
+    contactType: "customer service",
+    areaServed: "GN",
+    availableLanguage: "French",
+  })),
+  ...(sameAs.length > 0 && { sameAs }),
+  knowsAbout: services.map((service) => service.title),
+};
+
+export default function HomePage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        // Contenu statique ; « < » est échappé pour qu'aucune balise ne puisse refermer le script.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
+      />
+      <StudioHero />
+      <Services />
+      <Projects />
+      <Process />
+      <ContactBlock
+        id="contact"
+        title={["Prêt à décoller\u202F?", "Écrivez-nous."]}
+        lead="Un site, une application, un logiciel, une automatisation ou un film : décrivez votre projet en quelques lignes, nous revenons vers vous pour en parler."
+      />
+    </>
+  );
+}

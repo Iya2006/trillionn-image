@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalHero } from "@/components/legal/legal-hero";
+import { contactHref, site } from "@/config/site";
+
+export const metadata: Metadata = {
+  title: "Confidentialité",
+  description:
+    "Ce que le site TrillionX recueille quand vous nous écrivez, pourquoi, combien de temps nous le gardons et comment le faire corriger ou effacer.",
+  alternates: { canonical: "/confidentialite" },
+};
+
+const { legal } = site;
+
+/**
+ * Politique de confidentialité, fidèle au fonctionnement réel du site : pas de cookie, pas de mesure
+ * d'audience, polices et vidéos servies par le site lui-même ; seule la préférence « animations en pause »
+ * est gardée dans le navigateur. À mettre à jour si un outil de statistiques ou de paiement est ajouté.
+ */
+export default function PrivacyPage() {
+  return (
+    <>
+      <LegalHero
+        title="Confidentialité"
+        lead="Ce que nous recueillons quand vous nous écrivez, pourquoi, et comment le faire corriger ou effacer."
+      />
+
+      <div className="wrap lg">
+        <section className="lg-section" aria-labelledby="lg-responsable">
+          <h2 id="lg-responsable" className="lg-title">
+            Qui s’occupe de vos informations
+          </h2>
+          <p>
+            {legal.company} ({legal.form}), {legal.address.join(", ")}. Pour toute question sur vos informations,
+            écrivez-nous à <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+        </section>
+
+        <section className="lg-section" aria-labelledby="lg-recueil">
+          <h2 id="lg-recueil" className="lg-title">
+            Ce que nous recueillons
+          </h2>
+          <p>
+            Seulement ce que vous écrivez dans le <Link href={contactHref}>formulaire de contact</Link>&nbsp;:
+          </p>
+          <ul>
+            <li>votre nom et votre numéro de téléphone&nbsp;;</li>
+            <li>si vous les donnez, votre e-mail et le nom de votre entreprise&nbsp;;</li>
+            <li>le métier qui vous intéresse et votre budget, s’ils sont choisis&nbsp;;</li>
+            <li>votre message.</li>
+          </ul>
+          <p>
+            Le site ne crée pas de compte, ne mesure pas l’audience et n’affiche pas de publicité. Il ne dépose aucun
+            cookie.
+          </p>
+        </section>
+
+        <section className="lg-section" aria-labelledby="lg-usage">
+          <h2 id="lg-usage" className="lg-title">
+            Pourquoi
+          </h2>
+          <p>
+            Pour vous répondre, vous rappeler et, si vous le souhaitez, préparer une proposition pour votre projet.
+            Nous le faisons avec votre accord, donné en cochant la case du formulaire. Vos informations ne sont jamais
+            vendues ni utilisées pour de la publicité.
+          </p>
+        </section>
+
+        <section className="lg-section" aria-labelledby="lg-trajet">
+          <h2 id="lg-trajet" className="lg-title">
+            Où elles vont
+          </h2>
+          <p>
+            Votre demande nous arrive par e-mail, dans la messagerie de {legal.company} (service Gmail de Google). Si
+            vous choisissez de nous écrire sur WhatsApp, l’échange passe par WhatsApp et suit ses propres règles.
+          </p>
+        </section>
+
+        <section className="lg-section" aria-labelledby="lg-duree">
+          <h2 id="lg-duree" className="lg-title">
+            Combien de temps
+          </h2>
+          <p>
+            Le temps de vous répondre et de suivre votre projet, puis trois ans au plus après notre dernier échange.
+            Ensuite, nous effaçons votre demande.
+          </p>
+        </section>
+
+        <section className="lg-section" aria-labelledby="lg-droits">
+          <h2 id="lg-droits" className="lg-title">
+            Vos droits
+          </h2>
+          <p>
+            Vous pouvez à tout moment consulter les informations que nous avons sur vous, les faire corriger ou les
+            faire effacer. Écrivez-nous à <a href={`mailto:${site.email}`}>{site.email}</a> ou appelez-nous&nbsp;: nous
+            vous répondons dans les meilleurs délais.
+          </p>
+        </section>
+
+        <section className="lg-section" aria-labelledby="lg-navigateur">
+          <h2 id="lg-navigateur" className="lg-title">
+            Ce que garde votre navigateur
+          </h2>
+          <p>
+            Si vous mettez les animations en pause, votre navigateur retient ce choix pour vos prochaines visites. Il
+            reste sur votre appareil&nbsp;: rien ne nous est envoyé. Les polices, images et vidéos viennent du site
+            lui-même, sans service extérieur.
+          </p>
+        </section>
+
+        <p className="lg-updated">Dernière mise à jour&nbsp;: {legal.updated}.</p>
+      </div>
+    </>
+  );
+}

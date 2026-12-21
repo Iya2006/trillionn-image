@@ -1,0 +1,906 @@
+/* ==========================================================================
+   Méthode : les quatre étapes, et un projet d'exemple qui se construit au défilement.
+   Sur un écran assez haut, la section s'épingle (position: sticky) le temps du parcours ;
+   les animations suivent le défilement (animation-timeline), sans JavaScript.
+   Sans elles (navigateur ancien, animations réduites, écran bas), les étapes forment une liste
+   et le projet est montré terminé.
+   ========================================================================== */
+
+@layer components {
+  .pc {
+    background: var(--blanc);
+  }
+
+  .pc-stage {
+    display: grid;
+    gap: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  }
+
+  @media (width >= 64rem) {
+    .pc-stage {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+    }
+  }
+
+  /* ---------- Les étapes, en liste ---------- */
+
+  .pc-tabs {
+    display: none;
+  }
+
+  .pc-steps {
+    display: grid;
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pc-step {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: center;
+  }
+
+  .pc-num {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--nuit);
+    font-weight: 650;
+  }
+
+  .pc-step:last-child .pc-num {
+    background: var(--or);
+    box-shadow: none;
+  }
+
+  .pc-title {
+    font-size: var(--text-title);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .pc-text {
+    grid-column: 2;
+    max-width: 34ch;
+    margin-top: 0.35rem;
+    color: var(--ardoise);
+  }
+
+  .pc-caption {
+    max-width: 56ch;
+    margin-top: 0.9rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ardoise);
+  }
+
+  /* ---------- Le projet d'exemple : un plan de travail sombre, mesuré en em ----------
+     Le canevas fait 40 em de large : sa taille de texte suit la largeur du bloc (2,5 % de celle-ci). */
+
+  .pc-visual {
+    container-type: inline-size;
+  }
+
+  .pc-canvas {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    font-size: 2.5cqi;
+    line-height: 1.3;
+    border-radius: 1.6em;
+    overflow: clip;
+    color: var(--nuit);
+    background:
+      radial-gradient(circle, rgb(255 255 255 / 0.08) 0.08em, transparent 0.1em) 0 0 / 1.6em 1.6em,
+      radial-gradient(30em 22em at 72% 28%, rgb(47 91 255 / 0.24), transparent 70%),
+      var(--abysse);
+  }
+
+  .pc-canvas svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Écouter */
+  .pc-brief {
+    position: absolute;
+    inset: 0;
+  }
+
+  .pc-bubble {
+    position: absolute;
+    max-width: 18em;
+    padding: 0.85em 1.1em;
+    border-radius: 1.1em;
+    font-size: 1.05em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .pc-bubble small {
+    display: block;
+    margin-bottom: 0.3em;
+    font-size: 0.68em;
+    font-weight: 600;
+    opacity: 0.72;
+  }
+
+  .pc-bubble--client {
+    left: 2.6em;
+    top: 3.2em;
+    border-bottom-left-radius: 0.3em;
+    background: var(--blanc);
+  }
+
+  .pc-bubble--studio {
+    right: 2.6em;
+    top: 9.4em;
+    border-bottom-right-radius: 0.3em;
+    background: var(--web);
+    color: var(--blanc);
+  }
+
+  .pc-notes {
+    position: absolute;
+    left: 2em;
+    right: 2em;
+    bottom: 2.4em;
+    display: flex;
+    justify-content: center;
+    gap: 1.4em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pc-note {
+    width: 9.5em;
+    min-height: 7em;
+    padding: 0.9em 1em;
+    border-radius: 0.2em;
+    background: var(--note);
+    font-family: var(--font-hand), "Segoe Print", "Bradley Hand", cursive;
+    font-size: 1.15em;
+    line-height: 1.2;
+    rotate: var(--r);
+    box-shadow: 0 0.7em 1.4em -0.7em rgb(0 0 0 / 0.6);
+  }
+
+  /* Le navigateur et le site d'exemple */
+  .pc-browser {
+    position: absolute;
+    left: 2.4em;
+    top: 2.6em;
+    width: 28.5em;
+    height: 21.5em;
+    border-radius: 1em;
+    overflow: clip;
+    background: var(--blanc);
+    box-shadow: 0 1.4em 3em -1.2em rgb(0 0 0 / 0.7);
+  }
+
+  .pc-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    height: 2.2em;
+    padding-inline: 0.9em;
+    background: var(--givre);
+  }
+
+  .pc-bar > i {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--ligne);
+  }
+
+  .pc-url {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    min-width: 13em;
+    height: 1.9em;
+    margin-inline: auto;
+    padding-inline: 1em;
+    border-radius: 999px;
+    overflow: clip;
+    background: var(--blanc);
+    font-size: 0.72em;
+    font-weight: 600;
+  }
+
+  .pc-url > * {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  .pc-url-draft {
+    color: var(--ardoise);
+  }
+
+  .pc-url-live b {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--gestion);
+    box-shadow: 0 0 0 0.25em color-mix(in srgb, var(--gestion) 28%, transparent);
+  }
+
+  .pc-page {
+    position: relative;
+    height: calc(100% - 2.2em);
+  }
+
+  .nv-ui,
+  .nv-wire {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.9em;
+    padding: 1.1em 1.3em 1.3em;
+    background: var(--blanc);
+  }
+
+  .nv-nav {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    height: 1.7em;
+  }
+
+  .nv-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .nv-logo b {
+    width: 1.1em;
+    height: 1.1em;
+    border-radius: 0.3em;
+    background: var(--web);
+  }
+
+  .nv-links {
+    display: flex;
+    gap: 0.6em;
+    margin-left: auto;
+  }
+
+  .nv-links i {
+    width: 2.2em;
+    height: 0.4em;
+    border-radius: 999px;
+    background: var(--ligne);
+  }
+
+  .nv-contact {
+    padding: 0.35em 0.85em;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--ligne);
+    font-size: 0.62em;
+    font-weight: 600;
+  }
+
+  .nv-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1em;
+    padding: 1.1em;
+    border-radius: 0.8em;
+    background: var(--web-soft);
+  }
+
+  .nv-copy {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 0.6em;
+  }
+
+  .nv-chip {
+    padding: 0.3em 0.7em;
+    border-radius: 999px;
+    background: var(--blanc);
+    color: var(--web-ink);
+    font-size: 0.58em;
+    font-weight: 600;
+  }
+
+  .nv-title {
+    font-size: 1.3em;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+
+  .nv-cta-btn {
+    display: inline-block;
+    padding: 0.6em 1.1em;
+    border-radius: 999px;
+    background: var(--web);
+    color: var(--blanc);
+    font-size: 0.62em;
+    font-weight: 600;
+    white-space: nowrap;
+    transform-origin: 0 50%;
+  }
+
+  .nv-photo {
+    position: relative;
+    display: block;
+    min-height: 5em;
+    border-radius: 0.6em;
+    overflow: clip;
+    background: linear-gradient(#e9eeff, #cfdaff);
+  }
+
+  .nv-sun {
+    position: absolute;
+    right: 20%;
+    top: 16%;
+    width: 2.2em;
+    height: 2.2em;
+    border-radius: 50%;
+    background: var(--or);
+  }
+
+  .nv-hill {
+    position: absolute;
+    left: -12%;
+    right: -12%;
+    bottom: -45%;
+    height: 85%;
+    border-radius: 50% 50% 0 0;
+    background: var(--web);
+  }
+
+  .nv-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7em;
+  }
+
+  .nv-card {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    height: 3em;
+    padding: 0.6em;
+    border-radius: 0.6em;
+    background: var(--givre);
+  }
+
+  .nv-card b {
+    flex: none;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 0.45em;
+    background: var(--k);
+  }
+
+  .nv-card i {
+    flex: 1;
+    height: 0.4em;
+    border-radius: 999px;
+    background: var(--ligne);
+  }
+
+  /* La maquette fil de fer */
+  .nv-w {
+    display: block;
+    height: 0.45em;
+    border-radius: 999px;
+    background: var(--ligne);
+  }
+
+  .nv-w-logo {
+    width: 5.5em;
+    height: 0.7em;
+    background: var(--ardoise-clair);
+  }
+
+  .nv-w-pill {
+    width: 3.6em;
+    height: 1.3em;
+    background: none;
+    box-shadow: inset 0 0 0 0.09em var(--ardoise-clair);
+  }
+
+  .nv-w-hero {
+    background: none;
+    border: 0.1em dashed var(--ardoise-clair);
+  }
+
+  .nv-w-chip {
+    width: 5em;
+    height: 0.9em;
+  }
+
+  .nv-w-line {
+    width: 10em;
+    height: 0.9em;
+    background: var(--ardoise-clair);
+  }
+
+  .nv-w-line--short {
+    width: 7em;
+  }
+
+  .nv-w-btn {
+    width: 6em;
+    height: 1.5em;
+    background: none;
+    box-shadow: inset 0 0 0 0.09em var(--ardoise-clair);
+  }
+
+  .nv-w-photo {
+    display: block;
+    min-height: 5em;
+    border: 0.1em dashed var(--ardoise-clair);
+    border-radius: 0.6em;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 0.05em), var(--ligne) 50%, transparent calc(50% + 0.05em)),
+      linear-gradient(to bottom right, transparent calc(50% - 0.05em), var(--ligne) 50%, transparent calc(50% + 0.05em));
+  }
+
+  .nv-w-card {
+    display: block;
+    height: 3em;
+    border: 0.1em dashed var(--ardoise-clair);
+    border-radius: 0.6em;
+  }
+
+  /* Concevoir : le tampon de validation */
+  .pc-stamp {
+    position: absolute;
+    right: 2.4em;
+    top: 5.6em;
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.55em 1em;
+    border: 0.14em solid var(--gestion);
+    border-radius: 0.5em;
+    background: rgb(8 18 27 / 0.88);
+    color: var(--gestion);
+    font-size: 1.05em;
+    font-weight: 700;
+    rotate: -8deg;
+  }
+
+  /* Réaliser : l'avancement et le retour du client */
+  .pc-progress {
+    position: absolute;
+    right: 1.6em;
+    bottom: 2em;
+    display: grid;
+    gap: 0.7em;
+    width: 13em;
+    padding: 1em 1.1em;
+    border-radius: 1em;
+    background: var(--blanc);
+    box-shadow: 0 1.2em 2.4em -1em rgb(0 0 0 / 0.65);
+    font-size: 0.9em;
+  }
+
+  .pc-progress ul {
+    display: grid;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pc-progress li {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    font-size: 0.85em;
+  }
+
+  .pc-done {
+    display: grid;
+    place-items: center;
+    width: 1.3em;
+    height: 1.3em;
+    border-radius: 50%;
+    background: var(--gestion);
+    color: var(--nuit);
+    font-size: 0.95em;
+  }
+
+  .pc-meter {
+    display: block;
+    height: 0.45em;
+    border-radius: 999px;
+    background: var(--brume);
+    overflow: clip;
+  }
+
+  .pc-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--gestion);
+    transform-origin: 0 50%;
+  }
+
+  /* Épinglé juste sous le bouton du site, comme un commentaire sur une maquette.
+     (Positions en em de la bulle, dont le texte fait 0,9 em du canevas.) */
+  .pc-comment {
+    position: absolute;
+    left: 6.2em;
+    top: 19.4em;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.4em 0.65em;
+    align-items: start;
+    width: 14em;
+    padding: 0.85em 1em;
+    border-radius: 1em;
+    border-top-left-radius: 0.3em;
+    background: var(--nuit);
+    color: var(--blanc);
+    box-shadow: 0 1em 2em -1em rgb(0 0 0 / 0.6);
+    font-size: 0.9em;
+  }
+
+  .pc-comment p {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .pc-comment small {
+    display: block;
+    margin-bottom: 0.2em;
+    font-size: 0.75em;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+
+  .pc-avatar {
+    display: grid;
+    place-items: center;
+    width: 1.9em;
+    height: 1.9em;
+    border-radius: 50%;
+    background: var(--or);
+    color: var(--nuit);
+    font-size: 0.75em;
+    font-weight: 700;
+  }
+
+  .pc-fixed {
+    grid-column: 2;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.25em 0.7em;
+    border-radius: 999px;
+    background: var(--gestion);
+    color: var(--nuit);
+    font-size: 0.8em;
+    font-weight: 700;
+  }
+
+  /* Lancer : le téléphone et la première demande */
+  .pc-phone {
+    position: absolute;
+    right: 2em;
+    top: 5.4em;
+    width: 9.6em;
+    height: 19em;
+    padding: 0.45em;
+    border-radius: 1.7em;
+    background: var(--nuit);
+    box-shadow: 0 1.4em 3em -1em rgb(0 0 0 / 0.7);
+  }
+
+  .pc-phone-screen {
+    display: grid;
+    align-content: start;
+    gap: 0.7em;
+    height: 100%;
+    padding: 1em 0.8em;
+    border-radius: 1.3em;
+    background: var(--blanc);
+  }
+
+  .pc-phone-screen .nv-logo {
+    font-size: 0.7em;
+  }
+
+  .pc-phone-screen .nv-photo {
+    min-height: 6.4em;
+  }
+
+  .pc-phone-title {
+    font-size: 0.95em;
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .pc-phone-screen .nv-cta-btn {
+    justify-self: start;
+    font-size: 0.55em;
+  }
+
+  .pc-toast {
+    position: absolute;
+    left: 4.4em;
+    bottom: 1.6em;
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    padding: 0.8em 1.2em 0.8em 0.8em;
+    border-radius: 1em;
+    background: var(--blanc);
+    box-shadow: 0 1.2em 2.4em -1em rgb(0 0 0 / 0.65);
+  }
+
+  .pc-toast-icon {
+    display: grid;
+    place-items: center;
+    width: 2em;
+    height: 2em;
+    border-radius: 50%;
+    background: var(--gestion);
+    color: var(--nuit);
+  }
+
+  .pc-toast-text {
+    display: grid;
+    gap: 0.15em;
+  }
+
+  .pc-toast-text b {
+    font-size: 0.9em;
+  }
+
+  .pc-toast-text small {
+    font-size: 0.72em;
+    color: var(--ardoise);
+  }
+
+  /* Sans animation, seul l'état final reste : le site en ligne. */
+  .pc-brief,
+  .nv-wire,
+  .pc-stamp,
+  .pc-progress,
+  .pc-comment,
+  .pc-url-draft {
+    display: none;
+  }
+
+  /* ---------- Le parcours épinglé ---------- */
+
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    @media (prefers-reduced-motion: no-preference) and (min-height: 40rem) {
+      /* Quatre étapes de 70 % d'écran chacune. La frise de défilement « --pc » couvre le temps où la scène
+         reste épinglée : de 0 % (la scène se fixe sous l'en-tête) à 100 % (elle repart). */
+      .pc-track {
+        --pc-step: 70svh;
+        height: calc(100svh - var(--header-h) + 4 * var(--pc-step));
+        view-timeline: --pc block;
+        view-timeline-inset: var(--header-h) 0;
+      }
+
+      .pc-stage {
+        position: sticky;
+        top: var(--header-h);
+        height: calc(100svh - var(--header-h));
+        align-content: center;
+        gap: 1.5rem 4rem;
+        padding-block: 1rem;
+      }
+
+      .pc-show {
+        width: min(100%, calc((100svh - var(--header-h) - 8rem) * 4 / 3));
+        justify-self: center;
+      }
+
+      /* Les onglets : l'étape en cours est foncée, sa barre se remplit. */
+      .pc-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 0 0 clamp(1.25rem, 0.5rem + 2.5vh, 2.5rem);
+        padding: 0;
+        list-style: none;
+      }
+
+      .pc-tab {
+        display: grid;
+        gap: 0.2rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        opacity: 0.42;
+        animation: pc-on auto linear none;
+        animation-timeline: --pc;
+        animation-range: contain var(--a) contain var(--d);
+      }
+
+      .pc-tab:first-child {
+        animation-range: cover 0% contain var(--d);
+      }
+
+      .pc-tab:last-child {
+        animation-range: contain var(--a) cover 100%;
+      }
+
+      .pc-tab-n {
+        color: var(--accent);
+      }
+
+      .pc-tab-bar {
+        display: block;
+        height: 3px;
+        margin-top: 0.45rem;
+        border-radius: 3px;
+        background: var(--nuit);
+        transform-origin: 0 50%;
+        animation: pc-grow auto linear both;
+        animation-timeline: --pc;
+        animation-range: contain var(--a) contain var(--d);
+      }
+
+      /* Les textes des étapes se superposent ; un seul est visible à la fois. */
+      .pc-steps {
+        display: grid;
+      }
+
+      .pc-step {
+        grid-area: 1 / 1;
+        display: block;
+      }
+
+      .pc-num {
+        display: none;
+      }
+
+      .pc-title {
+        font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .pc-text {
+        max-width: 30ch;
+        margin-top: 0.9rem;
+        font-size: var(--text-lead);
+        line-height: 1.5;
+      }
+
+      /* Les étapes intermédiaires du projet entrent en scène. */
+      .pc-brief {
+        display: block;
+      }
+
+      .nv-wire {
+        display: grid;
+      }
+
+      .pc-stamp,
+      .pc-url-draft {
+        display: flex;
+      }
+
+      .pc-progress,
+      .pc-comment {
+        display: grid;
+      }
+
+      /* Apparition (a → b), disparition (c → d), ou les deux. */
+      .pc-a {
+        animation: pc-in auto linear both;
+        animation-timeline: --pc;
+        animation-range: contain var(--a) contain var(--b);
+      }
+
+      .pc-o {
+        animation: pc-out auto linear both;
+        animation-timeline: --pc;
+        animation-range: contain var(--c) contain var(--d);
+      }
+
+      .pc-ao {
+        animation:
+          pc-in auto linear both,
+          pc-out auto linear forwards;
+        animation-timeline: --pc, --pc;
+        animation-range:
+          contain var(--a) contain var(--b),
+          contain var(--c) contain var(--d);
+      }
+
+      /* Un trait de maquette se trace de gauche à droite. */
+      .pc-d {
+        animation: pc-draw auto linear both;
+        animation-timeline: --pc;
+        animation-range: contain var(--a) contain var(--b);
+      }
+
+      .pc-fill {
+        animation: pc-grow auto linear both;
+        animation-timeline: --pc;
+        animation-range: contain var(--a) contain var(--b);
+      }
+
+      /* Le retour du client est pris en compte : le bouton grandit. */
+      .nv-ui .nv-cta-btn {
+        animation: pc-bump auto linear both;
+        animation-timeline: --pc;
+        animation-range: contain 68% contain 71%;
+      }
+    }
+  }
+}
+
+@keyframes pc-in {
+  from {
+    opacity: 0;
+    translate: var(--dx, 0) var(--dy, 0.8em);
+    scale: var(--s, 1);
+  }
+}
+
+@keyframes pc-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 -0.8em;
+  }
+}
+
+@keyframes pc-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes pc-grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes pc-on {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pc-bump {
+  to {
+    scale: 1.14;
+  }
+}

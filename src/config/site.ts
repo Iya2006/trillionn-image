@@ -1,68 +1,116 @@
 /**
  * Configuration centrale du site TrillionX.
- * Toutes les informations marquées « À COMPLÉTER » sont provisoires :
- * les remplacer ici suffit, elles sont reprises partout sur le site.
+ * Les informations encore vides (liens des réseaux, RCCM, NIF, hébergeur) ou marquées « À VALIDER »
+ * sont provisoires : les remplacer ici suffit, elles sont reprises partout sur le site.
  */
 
-export type Social = { label: string; href: string };
+export type SocialNetwork = "facebook" | "instagram" | "tiktok" | "x";
+export type Social = {
+  network: SocialNetwork;
+  /** Nom du réseau, lu par les lecteurs d'écran. */
+  label: string;
+  /** Adresse de la page TrillionX. Vide tant que la page n'existe pas : l'icône s'affiche, marquée « bientôt ». */
+  href: string;
+};
 export type TeamMember = { name: string; role: string; photo?: string };
+export type NavItem = {
+  label: string;
+  href: string;
+  /** « services » : l'entrée ouvre le menu des métiers. */
+  menu?: "services";
+};
+
+/**
+ * Réseaux sociaux. Les pages ne sont pas encore toutes ouvertes (décembre 2026) : coller l'adresse
+ * dans « href » suffit, l'icône devient alors un lien partout sur le site.
+ */
+const socials: Social[] = [
+  { network: "facebook", label: "Facebook", href: "" },
+  { network: "instagram", label: "Instagram", href: "" },
+  { network: "tiktok", label: "TikTok", href: "" },
+  { network: "x", label: "X (ex-Twitter)", href: "" },
+];
 
 export const site = {
-  name: 'TrillionX',
-  /** À COMPLÉTER : nom de domaine définitif (utilisé pour le référencement et le plan du site). */
-  url: 'https://www.trillionx.example',
-  tagline: 'Sites web, applications, logiciels de gestion et motion design.',
+  name: "TrillionX",
+  /**
+   * Nom de domaine choisi par TrillionX le 19 décembre 2026 (référencement, aperçus de partage).
+   * Le site n'est pas encore hébergé ; à la mise en ligne, www.trillionx.com redirigera ici.
+   */
+  url: "https://trillionx.com",
+  tagline: "Sites web, applications, logiciels de gestion, automatisation et motion design.",
   description:
-    'TrillionX conçoit des sites web, des applications web et mobiles et des logiciels de gestion sur mesure, et réalise les vidéos motion design qui les présentent.',
-  locale: 'fr_FR',
-  lang: 'fr',
+    "TrillionX, studio digital à Conakry, conçoit des sites web, des applications web et mobiles, des logiciels de gestion et des automatisations sur mesure, et réalise les vidéos motion design qui les présentent.",
+  locale: "fr_FR",
+  lang: "fr",
 
-  /** À COMPLÉTER : coordonnées. */
-  email: 'contact@trillionx.example',
-  phone: '+000 00 00 00 00',
-  /** Numéro WhatsApp au format international sans « + » ni espaces, ex. 33612345678. Vide = masqué. */
-  whatsapp: '',
-  /** À COMPLÉTER : ville / pays ou zone desservie. Vide = masqué. */
-  area: '',
+  /** Coordonnées données par TrillionX le 19 décembre 2026. */
+  email: "trillionnx@gmail.com",
+  /** Numéros de téléphone, tels qu'on les affiche. Le premier est le numéro principal. */
+  phones: ["+224 627 17 13 97", "+224 660 61 29 44", "+224 610 93 55 24"] as const,
+  /** Numéro WhatsApp, tel qu'on l'affiche. Vide = masqué. */
+  whatsapp: "+224 627 17 13 97",
+  /** Ville affichée sur le site (confirmée par TrillionX le 19 décembre 2026). */
+  city: "Conakry",
+  country: "Guinée",
+  area: "Conakry, Guinée",
 
-  /** À COMPLÉTER : réseaux sociaux. Liste vide = section masquée. */
-  socials: [] as Social[],
+  socials,
 
   /**
-   * Adresse d'envoi des formulaires (Formspree, Web3Forms, API maison…).
-   * Vide : le formulaire ouvre la messagerie du visiteur avec le message prérempli.
+   * Tranches de budget du formulaire de contact, en francs guinéens. Un projet démarre à 8 millions GNF,
+   * pour une base de 10 millions (fixé par TrillionX le 19 décembre 2026). Tranches au-delà : À VALIDER.
    */
-  formEndpoint: '',
+  budgets: ["À définir ensemble", "8 à 10 millions GNF", "10 à 20 millions GNF", "Plus de 20 millions GNF"],
 
-  /** Tranches de budget proposées dans le questionnaire de devis. À ADAPTER à la devise. */
-  budgets: [
-    'À définir ensemble',
-    'Moins de 1 500 €',
-    '1 500 à 5 000 €',
-    '5 000 à 15 000 €',
-    'Plus de 15 000 €',
-  ],
+  /** Chemin d'une vidéo showreel dans /public (ex. /media/showreel.mp4). Vide = masquée. */
+  showreel: "",
 
-  /** Chemin d'une vidéo showreel dans /public (ex. /media/showreel.mp4). Vide = animation de démonstration. */
-  showreel: '',
-
-  /** Membres de l'équipe affichés sur la page Studio. Liste vide = section masquée. */
+  /** Membres de l'équipe (page Studio). Liste vide = section masquée. */
   team: [] as TeamMember[],
 
-  /** À COMPLÉTER : informations légales (page Mentions légales). */
+  /** Informations légales (pages Mentions légales et Confidentialité), données par TrillionX le 19 décembre 2026. */
   legal: {
-    company: 'TrillionX',
-    form: 'À COMPLÉTER (forme juridique)',
-    registration: 'À COMPLÉTER (numéro d’immatriculation)',
-    address: 'À COMPLÉTER (adresse du siège)',
-    director: 'À COMPLÉTER (responsable de la publication)',
-    host: 'À COMPLÉTER (hébergeur du site : nom, adresse)',
+    company: "TrillionX",
+    form: "SARL",
+    formLong: "société à responsabilité limitée",
+    /** Numéro RCCM : pas encore attribué (décembre 2026). Vide = « en cours d'immatriculation ». */
+    rccm: "",
+    /** Numéro d'identification fiscale (NIF). Vide = ligne masquée. */
+    nif: "",
+    /** Adresse du siège, une ligne par entrée. */
+    address: ["Kipé Centre Émetteur", "Commune de Ratoma", "Conakry, Guinée"],
+    /** Responsable de la publication. */
+    director: { name: "Alseny Camara", role: "gérant" },
+    /** Hébergeur du site (nom et adresse) : connu à la mise en ligne. Vide = « précisé à la mise en ligne ». */
+    host: "",
+    /** Dernière mise à jour des pages légales. */
+    updated: "19 décembre 2026",
   },
 };
 
-export const nav = [
-  { label: 'Services', href: '/services/' },
-  { label: 'Réalisations', href: '/realisations/' },
-  { label: 'Studio', href: '/studio/' },
-  { label: 'Contact', href: '/contact/' },
+/** Page de contact : l'action principale de tout le site y mène. */
+export const contactHref = "/contact";
+
+/** Navigation de l'en-tête. « Services » ouvre le menu des six métiers. */
+export const mainNav: NavItem[] = [
+  { label: "Services", href: "/#services", menu: "services" },
+  { label: "Réalisations", href: "/realisations" },
+  { label: "Méthode", href: "/#methode" },
+  { label: "Contact", href: contactHref },
 ];
+
+/** Lien « appeler » à partir d'un numéro affiché : « +224 627 17 13 97 » donne « tel:+224627171397 ». */
+export function phoneHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}
+
+/**
+ * Lien WhatsApp, avec un message déjà écrit si on le donne. Vide tant que le numéro manque.
+ * wa.me attend le numéro international en chiffres seuls : « +224 627 17 13 97 » donne « 224627171397 ».
+ */
+export function whatsappHref(text?: string): string {
+  const digits = site.whatsapp.replace(/\D/g, "");
+  if (!digits) return "";
+  return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}

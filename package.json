@@ -1,26 +1,34 @@
 {
-  "name": "trillionx-site",
+  "name": "trillionx-plateforme",
   "version": "0.1.0",
   "private": true,
-  "description": "Site vitrine et portfolio de TrillionX : sites web, applications, logiciels de gestion et motion design.",
-  "type": "module",
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check"
+  "description": "Plateforme TrillionX : site public, contenus administrables, réalisations et avis clients.",
+  "engines": {
+    "node": ">=20.9.0"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Iya2006/trillionn-image.git"
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/archivo": "^5.3.1",
-    "astro": "7.3.8"
+    "@gsap/react": "2.1.2",
+    "gsap": "3.15.1",
+    "next": "16.5.2",
+    "nodemailer": "10.6.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
   }
 }

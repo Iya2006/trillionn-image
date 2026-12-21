@@ -1,0 +1,628 @@
+/* ==========================================================================
+   Réalisations : une carte par logiciel, aux couleurs du produit (relevées dans ses supports).
+   Sur grand écran, les cartes s'empilent au défilement ; celles du dessous reculent d'un cran.
+   Le film de chaque produit s'ouvre dans une fenêtre modale, avec le son.
+   ========================================================================== */
+
+@layer components {
+  .rl {
+    background: var(--porcelaine);
+  }
+
+  .rl-deck {
+    display: grid;
+    gap: clamp(1.25rem, 0.75rem + 2vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---------- La carte ---------- */
+
+  .rl-card {
+    --pad: clamp(1.5rem, 0.9rem + 2.6vw, 3.5rem);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: clamp(2.5rem, 1.5rem + 3vw, 3.5rem);
+    padding: var(--pad);
+    border-radius: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+    background:
+      radial-gradient(56rem 34rem at 0% 0%, var(--p-glow), transparent 62%),
+      var(--p-bg);
+    color: var(--p-text);
+    box-shadow:
+      0 0 0 1px rgb(15 28 39 / 0.08),
+      0 30px 60px -36px rgb(15 28 39 / 0.45);
+    overflow: clip;
+  }
+
+  @media (min-width: 64rem) {
+    .rl-card {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      align-items: center;
+      min-height: min(40rem, calc(100svh - var(--header-h) - 5rem));
+    }
+  }
+
+  /* ---------- Le texte ---------- */
+
+  .rl-sector {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--p-accent) 18%, transparent);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .rl-sector::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--p-accent);
+  }
+
+  .rl-name {
+    margin-top: 1.1rem;
+    font-size: clamp(2.6rem, 1.6rem + 3.8vw, 4.75rem);
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+
+  .rl-promise {
+    max-width: 30ch;
+    margin-top: 1rem;
+    font-size: var(--text-lead);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .rl-features {
+    display: grid;
+    gap: 0.7rem;
+    max-width: 34rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--p-muted);
+  }
+
+  .rl-features li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.7rem;
+    line-height: 1.45;
+  }
+
+  .rl-features svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+    color: var(--p-accent);
+  }
+
+  /* Où le logiciel sert déjà : le client qui l'utilise, ou son adresse. */
+  .rl-proof {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .rl-proof a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .rl-proof a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Un voyant allumé : le logiciel est en service. */
+  .rl-proof-dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--p-accent, var(--gestion));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--p-accent, var(--gestion)) 25%, transparent);
+  }
+
+  /* ---------- Le visuel ---------- */
+
+  .rl-visual {
+    position: relative;
+  }
+
+  /* Le film vertical déborde sous la capture : on lui garde sa place.
+     Le téléphone et le film paysage se règlent sur la largeur du visuel (cqi). */
+  .rl-visual--shot {
+    padding-bottom: clamp(3.5rem, 2rem + 4vw, 4.5rem);
+    container-type: inline-size;
+  }
+
+  @media (min-width: 64rem) {
+    .rl-visual--shot {
+      padding-block: 1.5rem 3rem;
+      padding-right: clamp(3rem, 1rem + 4vw, 5rem);
+    }
+  }
+
+  /* La capture, dans une fenêtre de logiciel. */
+  .rl-shot {
+    margin: 0;
+    border-radius: 0.9rem;
+    overflow: clip;
+    background: var(--blanc);
+    box-shadow:
+      0 0 0 1px rgb(15 28 39 / 0.1),
+      0 34px 60px -30px rgb(0 0 0 / 0.55);
+  }
+
+  .rl-shot-bar {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.6rem 0.8rem;
+    background: #f2f5f8;
+    border-bottom: 1px solid #e3e8ee;
+  }
+
+  .rl-shot-bar i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #d2dae3;
+  }
+
+  .rl-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Le film vertical, posé sur le coin de la capture, un peu de travers. */
+  .rl-reel {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: clamp(7.5rem, 4rem + 10vw, 11.5rem);
+    aspect-ratio: 9 / 16;
+    padding: 0;
+    border: 0;
+    border-radius: 1rem;
+    overflow: clip;
+    background: var(--p-bg);
+    color: var(--blanc);
+    rotate: 4deg;
+    container-type: inline-size;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.16),
+      0 26px 50px -18px rgb(0 0 0 / 0.7);
+    cursor: pointer;
+  }
+
+  /* Le film en paysage (SmartSchool) : plus large que haut, il garde son cadrage. */
+  .rl-reel--wide {
+    width: clamp(9.5rem, 30cqi, 15rem);
+    aspect-ratio: 16 / 9;
+    rotate: 3deg;
+  }
+
+  /* La capture sur téléphone, posée sur le coin bas gauche de la capture, un peu de travers. */
+  .rl-phone {
+    position: absolute;
+    left: -0.5rem;
+    bottom: 0;
+    width: clamp(4.25rem, 15cqi, 8rem);
+    padding: 0.3rem;
+    border-radius: 1.15rem;
+    background: #0b1424;
+    rotate: -4deg;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.14),
+      0 26px 50px -18px rgb(0 0 0 / 0.7);
+  }
+
+  @media (min-width: 64rem) {
+    .rl-phone {
+      left: -1rem;
+    }
+  }
+
+  .rl-phone-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.9rem;
+  }
+
+  .rl-reel-img,
+  .rl-screen-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Le film horizontal, quand il n'y a pas de capture : il tient lieu de visuel. */
+  .rl-screen {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 1rem;
+    overflow: clip;
+    background: var(--blanc);
+    color: var(--blanc);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.14),
+      0 34px 60px -30px rgb(0 0 0 / 0.65);
+    container-type: inline-size;
+    cursor: pointer;
+  }
+
+  /* La pastille « Voir le film », posée en bas de l'image d'aperçu. */
+  .rl-film-label {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    max-width: calc(100% - 1.2rem);
+    padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+    border-radius: 999px;
+    background: rgb(3 8 12 / 0.74);
+    backdrop-filter: blur(8px);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .rl-film-text {
+    display: grid;
+  }
+
+  .rl-film-cta,
+  .rl-film-time {
+    white-space: nowrap;
+  }
+
+  .rl-film-time {
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  /* La pastille de lecture, à la couleur du produit. */
+  .rl-play {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--p-accent);
+    color: var(--p-on-accent);
+  }
+
+  .rl-play svg {
+    width: 44%;
+    height: 44%;
+    margin-left: 8%;
+  }
+
+  /* Film horizontal assez large : une pastille plus grande, le libellé sur une ligne. */
+  @container (width >= 30rem) {
+    .rl-screen .rl-film-label {
+      left: 1rem;
+      bottom: 1rem;
+      gap: 0.75rem;
+      padding: 0.4rem 1.25rem 0.4rem 0.4rem;
+      font-size: 1rem;
+    }
+
+    .rl-screen .rl-film-text {
+      grid-auto-flow: column;
+      gap: 0.5rem;
+    }
+
+    .rl-screen .rl-play {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
+  /* Film vertical trop étroit pour le libellé : la pastille seule, le libellé reste lu. */
+  @container (width < 9.5rem) {
+    .rl-film-label {
+      gap: 0.4rem;
+      padding-right: 0.3rem;
+      font-size: 0.75rem;
+    }
+
+    .rl-play {
+      width: 1.9rem;
+      height: 1.9rem;
+    }
+
+    .rl-film-cta {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .rl-film-time {
+      padding-right: 0.5rem;
+    }
+  }
+
+  .rl-reel:focus-visible,
+  .rl-screen:focus-visible {
+    outline: 3px solid var(--p-accent);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rl-reel,
+    .rl-screen,
+    .rl-play {
+      transition:
+        rotate 0.5s var(--ease-out),
+        scale 0.5s var(--ease-out),
+        box-shadow 0.5s var(--ease-out);
+    }
+
+    .rl-reel:hover {
+      rotate: 1deg;
+      scale: 1.04;
+    }
+
+    .rl-reel--wide:hover {
+      rotate: 0.5deg;
+    }
+
+    .rl-reel:hover .rl-play,
+    .rl-screen:hover .rl-play {
+      scale: 1.1;
+    }
+  }
+
+  /* ---------- Après les cartes : la suite ---------- */
+
+  .rl-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+    background: var(--blanc);
+    box-shadow: var(--ombre-flottante);
+  }
+
+  .rl-next p {
+    padding-left: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .rl-next-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  @media (min-width: 48rem) {
+    .rl-next {
+      padding: 0.75rem 0.75rem 0.75rem 1.75rem;
+      border-radius: 999px;
+    }
+
+    .rl-next p {
+      padding-left: 0;
+    }
+  }
+
+  /* ---------- L'empilement, sur un écran assez grand pour une carte entière ---------- */
+
+  @media (min-width: 64rem) and (min-height: 44rem) {
+    .rl-item {
+      position: sticky;
+      top: calc(var(--header-h) + 1rem + var(--i) * 1.25rem);
+    }
+  }
+
+  /* Les cartes recouvertes reculent et s'assombrissent un peu (effet décoratif : sans repli). */
+  @media (min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .rl-deck {
+        view-timeline: --rl-deck block;
+      }
+
+      .rl-card {
+        transform-origin: 50% 0;
+        animation: rl-recede linear both;
+        animation-timeline: --rl-deck;
+        animation-range: exit-crossing calc(var(--i) / var(--n) * 100%) exit-crossing
+          calc((var(--i) + 1) / var(--n) * 100%);
+      }
+
+      .rl-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: inherit;
+        background: rgb(4 10 16);
+        opacity: 0;
+        pointer-events: none;
+        animation: rl-dim linear both;
+        animation-timeline: --rl-deck;
+        animation-range: exit-crossing calc(var(--i) / var(--n) * 100%) exit-crossing
+          calc((var(--i) + 1) / var(--n) * 100%);
+      }
+    }
+  }
+
+  @keyframes rl-recede {
+    to {
+      scale: calc(1 - (var(--n) - 1 - var(--i)) * 0.04);
+    }
+  }
+
+  @keyframes rl-dim {
+    to {
+      opacity: calc((var(--n) - 1 - var(--i)) * 0.14);
+    }
+  }
+
+  /* ---------- La fenêtre du film ---------- */
+
+  .rl-dialog {
+    width: min(92vw, 72rem, calc((100svh - 7rem) * var(--ratio)));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1.25rem;
+    background: #05090d;
+    color: var(--blanc);
+    overflow: hidden;
+    box-shadow: 0 40px 120px -30px rgb(0 0 0 / 0.75);
+    opacity: 0;
+    transition-property: opacity, translate, scale, display, overlay;
+    transition-duration: 0.35s;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  .rl-dialog[open] {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rl-dialog {
+      translate: 0 1.5rem;
+      scale: 0.97;
+    }
+
+    .rl-dialog[open] {
+      translate: 0 0;
+      scale: 1;
+
+      @starting-style {
+        translate: 0 1.5rem;
+        scale: 0.97;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rl-dialog {
+      transition-duration: 0.12s;
+    }
+  }
+
+  /* Le fond ne défile pas sous la fenêtre. */
+  .rl-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .rl-dialog::backdrop {
+    background: rgb(5 9 13 / 0);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.35s;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  .rl-dialog[open]::backdrop {
+    background: rgb(5 9 13 / 0.8);
+
+    @starting-style {
+      background: rgb(5 9 13 / 0);
+    }
+  }
+
+  .rl-dialog-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.15rem;
+  }
+
+  .rl-dialog-title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .rl-dialog-time {
+    margin-left: 0.4rem;
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.7);
+  }
+
+  .rl-dialog-close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.1);
+    color: var(--blanc);
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease-out);
+  }
+
+  .rl-dialog-close:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  .rl-dialog-close:focus-visible {
+    outline: 3px solid var(--or);
+    outline-offset: 2px;
+  }
+
+  .rl-dialog-close svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .rl-dialog-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    background: #000;
+  }
+}

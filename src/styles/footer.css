@@ -1,0 +1,645 @@
+/* ==========================================================================
+   Pied de page : la table du studio
+   Une carte par métier, plus une note, glissées derrière le bandeau du bas comme des
+   tirages dans une poche. Le bord de la poche est le spectre, aux couleurs des six métiers.
+   Modèle d'origine : references/footers/tuck-pile-footer.tsx
+   ========================================================================== */
+
+@layer components {
+  .ftr {
+    --focus: var(--or);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: min(100svh, 62rem);
+    overflow: clip;
+    background: var(--nuit);
+    color: var(--blanc);
+    /* Hors de l'écran au chargement : le navigateur ne le calcule qu'à son approche. */
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 56rem;
+  }
+
+  .ftr-top {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .ftr-copy {
+    display: grid;
+    gap: 1rem 3rem;
+    padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+
+  @media (min-width: 48rem) {
+    .ftr-copy {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+      align-items: start;
+    }
+  }
+
+  .ftr-title {
+    font-size: clamp(1.75rem, 1.1rem + 2vw, 2.5rem);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  .ftr-title span {
+    display: block;
+  }
+
+  .ftr-intro {
+    max-width: 34rem;
+    color: var(--ardoise-clair);
+  }
+
+  /* ---- La table : un conteneur, les cartes se placent en fractions de sa largeur ---- */
+
+  .pile {
+    container-type: inline-size;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    width: min(100%, var(--container));
+    margin-inline: auto;
+  }
+
+  .pile-stage {
+    /* Largeur d'une carte ; sa hauteur vaut 1,6 fois sa largeur. Sept cartes se partagent la table. */
+    --cw: clamp(112px, 16.6cqw, 236px);
+    position: relative;
+    flex: 1 0 auto;
+    min-height: calc(var(--cw) * 1.18);
+    margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+  }
+
+  .pile-hand {
+    font-family: var(--font-hand), "Segoe Print", "Bradley Hand", cursive;
+  }
+
+  /* Tant que le script n'a pas posé data-hand, une police du système : la police manuscrite
+     n'est alors téléchargée qu'à l'approche du pied de page (voir footer-pile.tsx). */
+  @media (scripting: enabled) {
+    .pile:not([data-hand]) .pile-hand {
+      font-family: "Segoe Print", "Bradley Hand", cursive;
+    }
+  }
+
+  /* ---- Les cartes ----
+     --up vaut 1 quand la carte est soulevée : survol, focus clavier, épinglée par un clic.
+     La position soulevée est calculée à partir de --up, une seule règle par état suffit. */
+
+  .pile-card {
+    --cx: var(--wcx);
+    --rest: var(--wrest);
+    --lift: var(--wlift);
+    --up: 0;
+    position: absolute;
+    left: calc(var(--cx) * 100% - var(--cw) / 2);
+    bottom: calc((var(--rest) - 1.6) * var(--cw));
+    z-index: calc(var(--z) + var(--up) * 40);
+    width: var(--cw);
+    height: calc(var(--cw) * 1.6);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    translate:
+      calc(var(--up) * (var(--dx) * var(--cw) + var(--shift, 0px)))
+      calc(var(--up) * (var(--rest) - var(--lift)) * var(--cw));
+    rotate: calc((var(--rr) + var(--up) * (var(--lr) - var(--rr))) * 1deg + var(--up) * var(--tilt, 0deg));
+    transition:
+      translate 0.62s var(--ease-out),
+      rotate 0.62s var(--ease-out);
+    /* La carte qui retombe garde un rang intermédiaire jusqu'à son arrivée : elle passe sous
+       celle qu'on soulève, mais au-dessus de celles qui dorment dans la pile. */
+    transition:
+      translate 0.62s var(--ease-out),
+      rotate 0.62s var(--ease-out),
+      z-index 0.62s linear(0, 0.8 2%, 0.8 98%, 1);
+  }
+
+  .pile-card:is([aria-pressed="true"], :focus-visible),
+  .pile-card--note:has(+ .pile-sticker:focus-visible) {
+    --up: 1;
+  }
+
+  @media (hover: hover) {
+    .pile-card:hover,
+    .pile-card--note:has(+ .pile-sticker:hover) {
+      --up: 1;
+    }
+  }
+
+  /* Une carte soulevée garde la souris jusqu'au bandeau, même si elle s'est éloignée du pointeur. */
+  .pile-card::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(var(--up) * var(--lift) * var(--cw));
+  }
+
+  .pile-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 3px;
+    box-shadow: 0 calc(12px + var(--up) * 14px) calc(24px + var(--up) * 24px) -12px rgb(3 8 13 / 0.75);
+    transition: box-shadow 0.62s var(--ease-out);
+  }
+
+  .pile-face svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Entrée : avant l'arrivée à l'écran, les cartes attendent dans la poche (sans JavaScript, elles restent posées). */
+  @media (scripting: enabled) {
+    .pile:not([data-phase]) .pile-card {
+      translate: 0 calc((var(--rest) + 0.12) * var(--cw));
+    }
+  }
+
+  .pile[data-phase="intro"] .pile-card {
+    transition-duration: 0.78s;
+    transition-delay: calc(var(--i) * 95ms + 120ms);
+  }
+
+  /* ---- L'enveloppe, cachée sous la note ---- */
+
+  .pile-sticker {
+    --cx: var(--wcx);
+    --up: 0;
+    /* L'enveloppe se pose sur la note dorée : un contour de focus or ne s'y verrait pas. */
+    --focus: var(--nuit);
+    position: absolute;
+    left: calc(var(--cx) * 100% - var(--cw) * 0.42);
+    bottom: calc(var(--cw) * -0.72);
+    z-index: 50;
+    display: block;
+    width: calc(var(--cw) * 0.62);
+    aspect-ratio: 1;
+    border-radius: 0.75rem;
+    visibility: hidden;
+    translate: 0 calc(var(--up) * var(--cw) * -0.84);
+    rotate: calc(-14deg + var(--up) * 8deg);
+    filter: drop-shadow(0 6px 10px rgb(3 8 13 / 0.55));
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      translate 0.55s cubic-bezier(0.3, 1.35, 0.5, 1),
+      rotate 0.55s cubic-bezier(0.3, 1.35, 0.5, 1),
+      visibility 0s 0.55s;
+  }
+
+  .pile-sticker svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .pile-card--note:is([aria-pressed="true"], :focus-visible) + .pile-sticker,
+  .pile-sticker:focus-visible {
+    --up: 1;
+    visibility: visible;
+    transition-delay: 0.12s, 0.12s, 0s;
+  }
+
+  @media (hover: hover) {
+    .pile-card--note:hover + .pile-sticker,
+    .pile-sticker:hover {
+      --up: 1;
+      visibility: visible;
+      transition-delay: 0.12s, 0.12s, 0s;
+    }
+
+    .pile-sticker:hover {
+      translate: 0 calc(var(--cw) * -0.92);
+      rotate: 4deg;
+      transition-delay: 0s;
+    }
+  }
+
+  /* ---- La carte motion design : la balle rebondit tant que la carte est soulevée ----
+     Au repos, elle attend à son point de départ, en haut de la carte, toujours visible.
+     Les animations n'existent que carte soulevée : rien ne tourne quand personne ne regarde. */
+
+  .pile-ball-x {
+    --anim: pile-ball-x;
+  }
+
+  .pile-ball-y {
+    --anim: pile-ball-y;
+  }
+
+  .pile-ball {
+    --anim: pile-ball-squash;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  .pile-play {
+    --anim: pile-play;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pile:not([data-still]) .pile-card--motion:is([aria-pressed="true"], :focus-visible) :is(.pile-ball-x, .pile-ball-y, .pile-ball, .pile-play) {
+      animation: var(--anim) 1.6s linear infinite alternate;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .pile:not([data-still]) .pile-card--motion:hover :is(.pile-ball-x, .pile-ball-y, .pile-ball, .pile-play) {
+      animation: var(--anim) 1.6s linear infinite alternate;
+    }
+  }
+
+  /* ---- La carte automatisation : le signal parcourt les trois branches tant que la carte est soulevée ----
+     Au repos, chaque signal attend à mi-chemin : la carte se lit déjà comme un circuit. */
+
+  .pile-flow {
+    stroke-dasharray: 0.2 1.2;
+    stroke-dashoffset: -0.4;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pile:not([data-still]) .pile-card--auto:is([aria-pressed="true"], :focus-visible) .pile-flow {
+      animation: pile-flow 1.4s calc(var(--d) * 0.18s) linear infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .pile:not([data-still]) .pile-card--auto:hover .pile-flow {
+      animation: pile-flow 1.4s calc(var(--d) * 0.18s) linear infinite;
+    }
+  }
+
+  /* ---- Petit écran : cartes plus grandes et plus serrées, la note passe devant ---- */
+
+  @container (width < 760px) {
+    .pile-stage {
+      --cw: clamp(96px, 27cqw, 172px);
+      min-height: calc(var(--cw) * 1.5);
+    }
+
+    .pile-card {
+      --cx: var(--ncx);
+      --rest: var(--nrest);
+      --lift: var(--nlift);
+    }
+
+    .pile-card--note {
+      z-index: calc(8 + var(--up) * 40);
+    }
+
+    .pile-sticker {
+      --cx: var(--ncx);
+    }
+  }
+
+  /* ---- Le bandeau : la poche, bordée par le spectre ---- */
+
+  .ftr-panel {
+    position: relative;
+    z-index: 2;
+    padding-block: clamp(3rem, 2rem + 3vw, 4.5rem) 2rem;
+    background: var(--abysse);
+  }
+
+  .ftr-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--spectrum);
+  }
+
+  .ftr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+
+  .ftr-brand {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 60rem) {
+    .ftr-grid {
+      grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    }
+
+    .ftr-brand {
+      grid-column: auto;
+    }
+  }
+
+  .ftr-logo {
+    display: inline-flex;
+    border-radius: 0.5rem;
+  }
+
+  .ftr-logo .logo-mark {
+    width: 2.5rem;
+  }
+
+  .ftr-logo .logo-word {
+    height: 1.25rem;
+  }
+
+  .ftr-tagline {
+    margin-top: 1.75rem;
+    font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .ftr-tagline span {
+    display: block;
+  }
+
+  .ftr-tagline span:last-child {
+    color: var(--ardoise-clair);
+  }
+
+  .ftr-social {
+    margin-top: 1.75rem;
+  }
+
+  /* Sur deux colonnes, la colonne Contact prend toute la largeur : l'adresse e-mail tient sur une ligne. */
+  @media (width < 60rem) {
+    .ftr-col--contact {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .ftr-col--contact .ftr-label {
+    overflow-wrap: anywhere;
+  }
+
+  .ftr-head {
+    margin-bottom: 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ardoise-clair);
+  }
+
+  .ftr ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ftr-col li + li {
+    margin-top: 0.4rem;
+  }
+
+  .ftr-link,
+  .ftr-area {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-block: 0.15rem;
+    font-size: 0.9375rem;
+    color: var(--blanc);
+    text-decoration: none;
+  }
+
+  .ftr-area {
+    color: var(--ardoise-clair);
+  }
+
+  .ftr-dot {
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--u);
+  }
+
+  /* Soulignement qui se trace au survol, puis repart par le côté opposé. */
+  .ftr-label {
+    position: relative;
+  }
+
+  .ftr-label::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 1px;
+    background: currentColor;
+    scale: 0 1;
+    transform-origin: 100% 50%;
+    transition: scale 0.45s var(--ease-out);
+  }
+
+  .ftr-link:is(:hover, :focus-visible) .ftr-label::after {
+    scale: 1 1;
+    transform-origin: 0 50%;
+  }
+
+  /* ---- La signature : TRILLIONX sur toute la largeur, posé sur le filet des mentions ----
+     Les lettres montent de sous le filet quand le mot arrive à l'écran (data-phase, posé par
+     wordmark-reveal.tsx), puis l'étincelle du logo s'allume au cœur du X. */
+
+  .ftr-sign {
+    margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+  }
+
+  .ftr-word {
+    /* Coupé en bas seulement : les lettres sortent du filet, le saut au survol peut dépasser en haut. */
+    clip-path: inset(-30% -3% 0);
+  }
+
+  .ftr-word-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .ftr-hit {
+    fill: none;
+    pointer-events: all;
+  }
+
+  .ftr-letter {
+    fill: var(--blanc);
+    transform-box: fill-box;
+    transition: translate 0.5s var(--ease-out);
+  }
+
+  .ftr-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    pointer-events: none;
+    transition:
+      scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1),
+      opacity 0.4s var(--ease-out);
+  }
+
+  /* Tant que le script n'a pas posé data-phase, les lettres attendent sous le filet
+     (sans JavaScript ou avec les animations réduites, le mot est affiché d'emblée). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .ftr-word:not([data-phase]) .ftr-letter {
+      translate: 0 104%;
+    }
+
+    .ftr-word:not([data-phase]) .ftr-spark {
+      opacity: 0;
+      scale: 0;
+    }
+  }
+
+  .ftr-word[data-phase="intro"] .ftr-letter {
+    transition-duration: 1s;
+    transition-timing-function: var(--ease-out-expo);
+    transition-delay: calc(var(--i) * 60ms);
+  }
+
+  .ftr-word[data-phase="intro"] .ftr-spark {
+    transition-delay: 0.9s;
+  }
+
+  /* Survol : la lettre sous la souris sautille, l'étincelle s'avive au passage sur le X. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .ftr-word[data-phase="in"] .ftr-key:hover .ftr-letter {
+      translate: 0 -6%;
+    }
+
+    .ftr-word[data-phase="in"] .ftr-key--x:hover ~ .ftr-spark {
+      scale: 1.4;
+    }
+  }
+
+  .ftr-sign + .ftr-legal {
+    margin-top: clamp(0.75rem, 0.5rem + 0.75vw, 1.25rem);
+  }
+
+  .ftr-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    font-size: 0.875rem;
+    color: var(--ardoise-clair);
+  }
+
+  .ftr-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .ftr-legal a {
+    color: var(--ardoise-clair);
+  }
+
+  .ftr-legal a:hover {
+    color: var(--blanc);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pile-card,
+    .pile-face,
+    .pile-sticker,
+    .ftr-label::after,
+    .ftr-letter,
+    .ftr-spark {
+      transition: none;
+    }
+  }
+}
+
+/* Rebond : positions identiques à l'étude image par image (pile-faces.tsx, GHOSTS). */
+@keyframes pile-ball-x {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 108px 0;
+  }
+}
+
+@keyframes pile-ball-y {
+  0% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.11, 0, 0.5, 0);
+  }
+
+  25.9% {
+    translate: 0 111px;
+    animation-timing-function: cubic-bezier(0.5, 1, 0.89, 1);
+  }
+
+  57.4% {
+    translate: 0 50px;
+    animation-timing-function: cubic-bezier(0.11, 0, 0.5, 0);
+  }
+
+  87% {
+    translate: 0 111px;
+    animation-timing-function: cubic-bezier(0.5, 1, 0.89, 1);
+  }
+
+  100% {
+    translate: 0 82px;
+  }
+}
+
+/* Étirée en tombant, écrasée au contact du sol : deux principes de base de l'animation. */
+@keyframes pile-ball-squash {
+  0%,
+  20%,
+  31%,
+  82%,
+  92%,
+  100% {
+    scale: 1;
+  }
+
+  23.5%,
+  84.6% {
+    scale: 0.88 1.14;
+  }
+
+  25.9%,
+  87% {
+    scale: 1.32 0.68;
+  }
+}
+
+@keyframes pile-play {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 112px 0;
+  }
+}
+
+/* Le signal entre par le déclencheur et sort par la tâche (longueurs ramenées à 1 par pathLength). */
+@keyframes pile-flow {
+  from {
+    stroke-dashoffset: 0.2;
+  }
+
+  to {
+    stroke-dashoffset: -1.2;
+  }
+}
