@@ -41,12 +41,22 @@
     align-items: center;
   }
 
+  /* La liste porte l'attribut popover à toutes les largeurs : sur petit écran, le bouton Menu l'ouvre dès
+     l'affichage, sans attendre le JavaScript. Sur grand écran, elle reste une rangée de liens posée dans
+     la barre : on annule le style que les navigateurs donnent aux popovers. */
   .nav-list {
+    position: static;
     display: flex;
     align-items: center;
     gap: 0.25rem;
+    width: auto;
+    height: auto;
     margin: 0;
     padding: 0;
+    overflow: visible;
+    border: 0;
+    background: none;
+    color: inherit;
     list-style: none;
   }
 
@@ -165,6 +175,16 @@
     rotate: -45deg;
   }
 
+  .hdr-nav:has(.nav-list[data-open]) .nav-toggle-icon::before {
+    translate: 0 calc(0.375rem - 1px);
+    rotate: 45deg;
+  }
+
+  .hdr-nav:has(.nav-list[data-open]) .nav-toggle-icon::after {
+    translate: 0 calc(1px - 0.375rem);
+    rotate: -45deg;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .nav-toggle-icon::before,
     .nav-toggle-icon::after {
@@ -180,11 +200,6 @@
     }
 
     .hdr-cta {
-      display: none;
-    }
-
-    /* Avant que le JavaScript n'ajoute l'attribut popover, la liste reste masquée sur petit écran. */
-    .nav-list:not([popover]) {
       display: none;
     }
   }
@@ -212,110 +227,127 @@
 
   /* ---------- Menu mobile ---------- */
 
-  .nav-list[popover] {
-    position: fixed;
-    inset: calc(var(--header-h) + 0.5rem) var(--gutter) auto auto;
-    width: min(23rem, 100vw - 2 * var(--gutter));
-    max-height: calc(100dvh - var(--header-h) - 1.5rem);
-    margin: 0;
-    overflow-y: auto;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25rem;
-    padding: 0.75rem;
-    border: 0;
-    border-radius: 1.5rem;
-    background: var(--blanc);
-    color: var(--nuit);
-    box-shadow:
-      0 0 0 1px var(--filet),
-      0 28px 56px -20px rgb(15 28 39 / 0.35);
-  }
-
-  /* « display: flex » sur .nav-list l'emporte sur la règle du navigateur qui cache un popover fermé :
-     on la rétablit, sinon la liste fermée resterait cliquable et atteignable au clavier. */
-  .nav-list[popover]:not(:popover-open) {
+  /* Liste des métiers repliée. Un attribut data- plutôt que hidden : Tailwind masque hidden avec !important,
+     et la liste resterait fermée sans JavaScript (voir plus bas). */
+  .mega[data-folded] {
     display: none;
   }
 
-  .nav-list[popover] .nav-link {
-    width: 100%;
-    min-height: 3rem;
-    padding-inline: 1rem;
-    font-size: 1.125rem;
-  }
-
-  .nav-list[popover] .nav-trigger {
-    justify-content: space-between;
-  }
-
-  .nav-list[popover] .nav-cta {
-    display: block;
-    margin-top: 0.5rem;
-  }
-
-  .nav-list[popover] .nav-cta .btn {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  /* La liste des métiers, dépliée sous « Services ». */
-  .nav-list[popover] .mega {
-    padding: 0.25rem 0 0.5rem;
-  }
-
-  .nav-list[popover] .mega[hidden] {
-    display: none;
-  }
-
-  /* Une seule colonne : sans ces deux règles, la liste garderait les colonnes du grand panneau. */
-  .nav-list[popover] .mega-in {
-    display: block;
-  }
-
-  .nav-list[popover] .mega-list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.125rem;
-  }
-
-  .nav-list[popover] .mega-link {
-    padding: 0.55rem 0.75rem;
-  }
-
-  .nav-list[popover] .mega-ico {
-    width: 2.25rem;
-    height: 2.25rem;
-  }
-
-  .nav-list[popover] .mega-feature,
-  .nav-list[popover] .mega-line {
-    display: none;
-  }
-
-  .nav-list[popover] .mega-foot {
-    padding: 0.25rem 0.75rem 0;
-  }
-
-  /* « Réalisations » suit juste après dans le menu : le lien du panneau ferait doublon. */
-  .nav-list[popover] .mega-foot .btn-link + .btn-link {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .nav-list[popover] {
-      opacity: 0;
-      translate: 0 -0.5rem;
-      transition:
-        opacity 0.2s var(--ease-out),
-        translate 0.3s var(--ease-out),
-        overlay 0.3s,
-        display 0.3s;
-      transition-behavior: allow-discrete;
+  @media (width < 62rem) {
+    .nav-list {
+      position: fixed;
+      inset: calc(var(--header-h) + 0.5rem) var(--gutter) auto auto;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      width: min(23rem, 100vw - 2 * var(--gutter));
+      max-height: calc(100dvh - var(--header-h) - 1.5rem);
+      padding: 0.75rem;
+      overflow-y: auto;
+      border-radius: 1.5rem;
+      background: var(--blanc);
+      color: var(--nuit);
+      box-shadow:
+        0 0 0 1px var(--filet),
+        0 28px 56px -20px rgb(15 28 39 / 0.35);
     }
 
-    .nav-list[popover]:popover-open {
-      opacity: 1;
-      translate: 0 0;
+    /* Ouvert par le navigateur ou, là où les popovers n'existent pas (Safari 16), par data-open. Les deux
+       règles restent séparées : un navigateur qui ne connaît pas :popover-open ignore la sienne en entier. */
+    .nav-list:popover-open {
+      display: flex;
+    }
+
+    .nav-list[data-open] {
+      display: flex;
+    }
+
+    .nav-list .nav-link {
+      width: 100%;
+      min-height: 3rem;
+      padding-inline: 1rem;
+      font-size: 1.125rem;
+    }
+
+    .nav-list .nav-trigger {
+      justify-content: space-between;
+    }
+
+    .nav-list .nav-cta {
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    .nav-list .nav-cta .btn {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    /* La liste des métiers, dépliée sous « Services » : une seule colonne, sans la carte du grand panneau. */
+    .nav-list .mega {
+      padding: 0.25rem 0 0.5rem;
+    }
+
+    .nav-list .mega-in {
+      display: block;
+    }
+
+    .nav-list .mega-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.125rem;
+    }
+
+    .nav-list .mega-link {
+      padding: 0.55rem 0.75rem;
+    }
+
+    .nav-list .mega-ico {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+
+    .nav-list .mega-feature,
+    .nav-list .mega-line {
+      display: none;
+    }
+
+    .nav-list .mega-foot {
+      padding: 0.25rem 0.75rem 0;
+    }
+
+    /* « Réalisations » suit juste après dans le menu : le lien du panneau ferait doublon. */
+    .nav-list .mega-foot .btn-link + .btn-link {
+      display: none;
+    }
+
+    /* Sans JavaScript, rien ne peut déplier la liste : elle reste ouverte. */
+    @media (scripting: none) {
+      .nav-list .mega[data-folded] {
+        display: block;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .nav-list {
+        opacity: 0;
+        translate: 0 -0.5rem;
+        transition:
+          opacity 0.2s var(--ease-out),
+          translate 0.3s var(--ease-out),
+          overlay 0.3s,
+          display 0.3s;
+        transition-behavior: allow-discrete;
+      }
+
+      .nav-list:popover-open {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      .nav-list[data-open] {
+        opacity: 1;
+        translate: 0 0;
+      }
     }
   }
 
@@ -324,6 +356,7 @@
   .mega[popover] {
     position: fixed;
     inset: calc(var(--header-h) + 0.6rem) 0 auto;
+    display: none;
     width: min(100vw - 2 * var(--gutter), 61rem);
     height: auto;
     margin: 0 auto;
@@ -347,8 +380,12 @@
     height: 1.6rem;
   }
 
-  .mega[popover]:not(:popover-open) {
-    display: none;
+  .mega[popover]:popover-open {
+    display: block;
+  }
+
+  .mega[popover][data-open] {
+    display: block;
   }
 
   .mega-in {
@@ -564,6 +601,12 @@
     }
 
     .mega[popover]:popover-open {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+
+    .mega[popover][data-open] {
       opacity: 1;
       translate: 0 0;
       scale: 1;

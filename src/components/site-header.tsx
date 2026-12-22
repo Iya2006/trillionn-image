@@ -16,17 +16,28 @@ const WIDE_NAV = "(min-width: 62rem)";
 const PANEL_ID = "menu-services";
 
 /**
- * Entrée « Services » : un bouton suivi du panneau des six métiers.
- * Grand écran : le panneau est un popover (Échap et clic à côté le ferment, gérés par le navigateur),
- * qui s'ouvre aussi au survol de la souris ; un clic pendant le survol le garde ouvert.
- * Petit écran : la liste se déplie dans le menu, sous le bouton.
+ * Safari 16 (iPhone 8 et X) ne connaît pas les popovers : le menu et le panneau s'y ouvrent par l'attribut
+ * data-open (voir header.css). Partout ailleurs, le navigateur gère l'ouverture et la fermeture.
  */
+const supportsPopover = () => "popover" in HTMLElement.prototype;
+
+/** Ferme un popover ouvert ; sans effet s'il est déjà fermé. */
+function hide(panel: HTMLElement | null) {
+  if (panel?.matches(":popover-open")) panel.hidePopover();
+}
+
 /** « page » sur la page même, « true » sur ses sous-pages (une réalisation dans Réalisations). */
 function currentOf(pathname: string, href: string): "page" | "true" | undefined {
   if (pathname === href) return "page";
   return pathname.startsWith(`${href}/`) ? "true" : undefined;
 }
 
+/**
+ * Entrée « Services » : un bouton suivi du panneau des six métiers.
+ * Grand écran : le panneau est un popover (Échap et clic à côté le ferment, gérés par le navigateur),
+ * qui s'ouvre aussi au survol de la souris ; un clic pendant le survol le garde ouvert.
+ * Petit écran : la liste se déplie dans le menu, sous le bouton.
+ */
 function ServicesItem({ label, wide, onNavigate }: { label: string; wide: boolean; onNavigate: () => void }) {
   const itemRef = useRef<HTMLLIElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -55,17 +66,19 @@ function ServicesItem({ label, wide, onNavigate }: { label: string; wide: boolea
     setExpanded(false);
   }
 
-  // Petit écran : la liste est masquée par l'attribut hidden ; grand écran : le popover s'en charge.
   useEffect(() => {
-    const panel = panelRef.current;
     previewRef.current = false;
-    if (panel) panel.hidden = !wide;
   }, [wide]);
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
+  const closePanel = () => {
+    if (supportsPopover()) hide(panelRef.current);
+    else setExpanded(false);
+  };
+
   const canHover = (event: PointerEvent) =>
-    wide && event.pointerType !== "touch" && window.matchMedia("(hover: hover)").matches;
+    wide && supportsPopover() && event.pointerType !== "touch" && window.matchMedia("(hover: hover)").matches;
 
   const onPointerEnter = (event: PointerEvent) => {
     if (!canHover(event)) return;
@@ -81,34 +94,31 @@ function ServicesItem({ label, wide, onNavigate }: { label: string; wide: boolea
     if (!canHover(event) || !previewRef.current) return;
     window.clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => {
-      if (previewRef.current) panelRef.current?.hidePopover();
+      if (previewRef.current) closePanel();
     }, 180);
   };
 
   const onTriggerClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (wide) {
-      // Ouvert par le survol : le clic le garde ouvert au lieu de le refermer.
-      if (previewRef.current) {
-        previewRef.current = false;
-        event.preventDefault();
-      }
+    if (!wide || !supportsPopover()) {
+      setExpanded((open) => !open);
       return;
     }
-    const panel = panelRef.current;
-    if (!panel) return;
-    panel.hidden = !panel.hidden;
-    setExpanded(!panel.hidden);
+    // Ouvert par le survol : le clic le garde ouvert au lieu de le refermer.
+    if (previewRef.current) {
+      previewRef.current = false;
+      event.preventDefault();
+    }
   };
 
   // Le focus quitte l'entrée (Tab, Maj+Tab) : le panneau se ferme.
   const onBlur = (event: FocusEvent) => {
     if (!wide) return;
     const next = event.relatedTarget;
-    if (next instanceof Node && !itemRef.current?.contains(next)) panelRef.current?.hidePopover();
+    if (next instanceof Node && !itemRef.current?.contains(next)) closePanel();
   };
 
   const navigate = () => {
-    if (wide) panelRef.current?.hidePopover();
+    if (wide) closePanel();
     onNavigate();
   };
 
@@ -128,7 +138,15 @@ function ServicesItem({ label, wide, onNavigate }: { label: string; wide: boolea
         <ChevronDownIcon />
       </button>
 
-      <div id={PANEL_ID} ref={panelRef} className="mega" popover={wide ? "auto" : undefined}>
+      <div
+        id={PANEL_ID}
+        ref={panelRef}
+        className="mega"
+        popover={wide ? "auto" : undefined}
+        // Petit écran : la liste est masquée tant qu'elle n'est pas dépliée ; grand écran : le popover s'en charge.
+        data-folded={(!wide && !expanded) || undefined}
+        data-open={(expanded && !supportsPopover()) || undefined}
+      >
         <div className="mega-in">
           <ul className="mega-list" role="list">
             {services.map((service) => (
@@ -186,17 +204,25 @@ function ServicesItem({ label, wide, onNavigate }: { label: string; wide: boolea
 
 /**
  * En-tête flottant : une barre arrondie posée au-dessus de la page, navigation au centre.
- * Sur écran étroit, la liste devient un popover ouvert par le bouton Menu
- * (fermeture au clic extérieur et à Échap, gérée par le navigateur).
+ * Sur écran étroit, la liste devient un popover ouvert par le bouton Menu : le navigateur l'ouvre et la
+ * ferme (clic extérieur, Échap) sans attendre le JavaScript, utile quand la connexion est lente.
  * Un filet aux six couleurs, tout en haut de l'écran, suit la lecture de la page.
  */
 export function SiteHeader() {
-  const wide = useMediaQuery(WIDE_NAV, true);
+  const wide = useMediaQuery(WIDE_NAV);
   const pathname = usePathname();
   const listRef = useRef<HTMLUListElement>(null);
+  /** Menu ouvert, dans les navigateurs sans popover seulement. */
+  const [open, setOpen] = useState(false);
+
+  // L'écran s'élargit (tablette tournée) : le menu ouvert redevient une rangée de liens dans la barre.
+  useEffect(() => {
+    if (wide && supportsPopover()) hide(listRef.current);
+  }, [wide]);
 
   const closeMenu = () => {
-    if (!wide) listRef.current?.hidePopover();
+    if (supportsPopover()) hide(listRef.current);
+    else setOpen(false);
   };
 
   return (
@@ -208,11 +234,21 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hdr-nav" aria-label="Navigation principale">
-          <button type="button" className="nav-toggle" popoverTarget="site-menu" aria-controls="site-menu">
+          <button
+            type="button"
+            className="nav-toggle"
+            popoverTarget="site-menu"
+            aria-controls="site-menu"
+            // Avec les popovers, le navigateur annonce lui-même l'état du menu.
+            aria-expanded={open || undefined}
+            onClick={() => {
+              if (!supportsPopover()) setOpen((value) => !value);
+            }}
+          >
             <span className="nav-toggle-icon" aria-hidden="true" />
             Menu
           </button>
-          <ul id="site-menu" ref={listRef} className="nav-list" popover={wide ? undefined : "auto"}>
+          <ul id="site-menu" ref={listRef} className="nav-list" popover="auto" data-open={open || undefined}>
             {mainNav.map((item) =>
               item.menu === "services" ? (
                 <ServicesItem key={item.href} label={item.label} wide={wide} onNavigate={closeMenu} />
