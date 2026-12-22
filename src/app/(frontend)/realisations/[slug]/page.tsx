@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isDemoProduct } from "@/components/contact/demo-schema";
 import { CtaBand } from "@/components/cta-band";
 import { BrochureLink } from "@/components/detail/brochure-link";
 import { ProductDetails } from "@/components/detail/product-details";
@@ -10,10 +11,11 @@ import { ProductPartners } from "@/components/partners/partners";
 import { ProjectProof } from "@/components/projects/project-proof";
 import { ProjectVisual } from "@/components/projects/projects";
 import { ArrowUpRightIcon, CheckIcon } from "@/components/ui/icons";
-import { contactHref } from "@/config/site";
+import { contactHref, demoHref } from "@/config/site";
 import { projectDetails } from "@/content/details";
 import { projectThemeVars, projects } from "@/content/projects";
 import { services } from "@/content/services";
+import { lowerFirst } from "@/lib/text";
 
 /** Une page par réalisation, générée à la construction ; toute autre adresse répond 404. */
 export const dynamicParams = false;
@@ -24,11 +26,6 @@ export function generateStaticParams() {
 
 function findProject(slug: string) {
   return projects.find((project) => project.slug === slug);
-}
-
-/** « Logiciel de caisse » devient « logiciel de caisse », pour suivre le nom du produit. */
-function lowerFirst(text: string) {
-  return text.charAt(0).toLowerCase() + text.slice(1);
 }
 
 export async function generateMetadata({ params }: PageProps<"/realisations/[slug]">): Promise<Metadata> {
@@ -47,6 +44,8 @@ export async function generateMetadata({ params }: PageProps<"/realisations/[slu
  * et le contact.
  * Quand le produit a sa fiche détaillée (src/content/details/), « Ce que fait … » laisse la place
  * au détail de sa brochure. Tout le contenu vient des fiches : rien n'est ajouté ici.
+ * Un logiciel qui a son site public (SmartSchool) s'ouvre d'ici ; les autres se découvrent en
+ * démonstration. « Un projet similaire ? » mène au formulaire de projet, déjà orienté.
  */
 export default async function ProjectPage({ params }: PageProps<"/realisations/[slug]">) {
   const project = findProject((await params).slug);
@@ -57,7 +56,10 @@ export default async function ProjectPage({ params }: PageProps<"/realisations/[
   const theme = projectThemeVars(project.theme);
   const details = projectDetails(project.slug);
   const dark = project.theme.scheme === "dark";
-  const primaryLabel = details?.cta.label ?? "Démarrer un projet";
+  const button = `btn ${dark ? "btn-light" : "btn-dark"}`;
+  const primary = isDemoProduct(project.slug)
+    ? { href: `${demoHref}/${project.slug}`, label: "Demander une démonstration" }
+    : { href: contactHref, label: "Démarrer un projet" };
   const arrow = (
     <span className="btn-arrow" aria-hidden="true">
       <ArrowUpRightIcon />
@@ -90,15 +92,15 @@ export default async function ProjectPage({ params }: PageProps<"/realisations/[
             <p className="pj-promise">{project.promise}</p>
             <ProjectProof project={project} />
             <div className="pj-actions">
-              {details?.cta.href ? (
-                <a className={`btn ${dark ? "btn-light" : "btn-dark"}`} href={details.cta.href} target="_blank" rel="noopener">
-                  {primaryLabel}
+              {project.url ? (
+                <a className={button} href={project.url} target="_blank" rel="noopener">
+                  Découvrir le site
                   <span className="sr-only"> (nouvel onglet)</span>
                   {arrow}
                 </a>
               ) : (
-                <Link className={`btn ${dark ? "btn-light" : "btn-dark"}`} href={contactHref}>
-                  {primaryLabel}
+                <Link className={button} href={primary.href}>
+                  {primary.label}
                   {arrow}
                 </Link>
               )}
@@ -109,6 +111,9 @@ export default async function ProjectPage({ params }: PageProps<"/realisations/[
                   className={`btn ${dark ? "btn-veil" : "btn-line"}`}
                 />
               )}
+              <Link className="btn-link pj-similar" href={`${contactHref}/${project.slug}`}>
+                Un projet similaire&#8239;?
+              </Link>
             </div>
           </div>
           <ProjectVisual project={project} priority />
@@ -169,8 +174,8 @@ export default async function ProjectPage({ params }: PageProps<"/realisations/[
         <CtaBand
           title={details.cta.title}
           text={details.cta.text}
-          primaryLabel={details.cta.label}
-          primaryHref={details.cta.href}
+          primaryLabel={primary.label}
+          primaryHref={primary.href}
           phones={details.cta.phones}
           secondary={{ label: "Voir nos services", href: "/#services" }}
           brochure={details.brochure && { file: details.brochure, name: project.name }}

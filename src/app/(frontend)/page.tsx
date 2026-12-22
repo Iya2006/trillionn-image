@@ -1,4 +1,5 @@
 import { ContactBlock } from "@/components/contact/contact-block";
+import { ContactForm } from "@/components/contact/contact-form";
 import { StudioHero } from "@/components/hero/studio-hero";
 import { Partners } from "@/components/partners/partners";
 import { Process } from "@/components/process/process";
@@ -56,7 +57,9 @@ export default function HomePage() {
         id="contact"
         title={["Prêt à décoller\u202F?", "Écrivez-nous."]}
         lead="Un site, une application, un logiciel, une automatisation ou un film : décrivez votre projet en quelques lignes, nous revenons vers vous pour en parler."
-      />
+      >
+        <ContactForm />
+      </ContactBlock>
     </>
   );
 }

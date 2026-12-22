@@ -13,7 +13,7 @@ import {
   WebSketch,
 } from "@/components/footer/pile-faces";
 import { SocialLinks } from "@/components/social-links";
-import { contactHref, mainNav, phoneHref, site, whatsappHref } from "@/config/site";
+import { contactHref, demoHref, mainNav, phoneHref, site, whatsappHref } from "@/config/site";
 import { services } from "@/content/services";
 import { universeVars } from "@/content/universes";
 
@@ -100,6 +100,11 @@ export function SiteFooter() {
               <li>
                 <Link className="ftr-link" href={contactHref}>
                   <span className="ftr-label">Formulaire de contact</span>
+                </Link>
+              </li>
+              <li>
+                <Link className="ftr-link" href={demoHref}>
+                  <span className="ftr-label">Demander une démonstration</span>
                 </Link>
               </li>
               <li>

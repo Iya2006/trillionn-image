@@ -1209,7 +1209,6 @@ export const smartschool: ProjectDetails = {
   },
 
   cta: {
-    label: "Demander une démonstration",
     title: ["Pilotez votre école.", "Simplement."],
     text: "Élèves, enseignants, finances, évaluations, vie scolaire et administration : un seul logiciel, un espace pour chacun, sur ordinateur comme sur téléphone.",
   },

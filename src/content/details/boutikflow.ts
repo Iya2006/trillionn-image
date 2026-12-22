@@ -1138,10 +1138,9 @@ export const boutikflow: ProjectDetails = {
   },
 
   cta: {
-    label: "Ouvrir ma boutique",
-    href: "https://boutik-flow.vercel.app",
-    title: ["Commencez", "gratuitement."],
-    text: "Ouvrez votre boutique en quelques minutes, sur ordinateur ou sur téléphone.",
+    // Texte écrit pour le site le 22 décembre 2026 : À VALIDER par TrillionX.
+    title: ["Demandez votre", "démonstration."],
+    text: "TrillionX vous présente BoutikFlow sur ordinateur ou sur téléphone : la caisse, le stock et les ventes de votre boutique.",
   },
 
   brochure: { href: "/fiches/boutikflow-guide-des-fonctionnalites.pdf", size: "7,3 Mo" },

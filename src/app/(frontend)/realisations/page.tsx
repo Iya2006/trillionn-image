@@ -4,6 +4,7 @@ import { CtaBand } from "@/components/cta-band";
 import { Partners } from "@/components/partners/partners";
 import { WorkGallery } from "@/components/work/work-gallery";
 import { WorkStack } from "@/components/work/work-stack";
+import { demoHref } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Réalisations",
@@ -48,7 +49,7 @@ export default function RealisationsPage() {
       <CtaBand
         title={["Votre activité mérite", "son propre logiciel."]}
         text="Racontez-nous comment vous travaillez aujourd’hui : la caisse, le stock, les clients, les relances. Nous imaginons avec vous l’outil qui vous fera gagner du temps."
-        secondary={{ label: "Voir nos services", href: "/#services" }}
+        secondary={{ label: "Demander une démonstration", href: demoHref }}
       />
     </>
   );

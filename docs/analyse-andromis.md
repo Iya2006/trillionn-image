@@ -249,7 +249,9 @@ Les principes sont repris avec nos propres textes, illustrations et identité. A
 | Méthode racontée | Parcours épinglé en quatre étapes, sur une illustration (entreprise fictive, signalée comme telle) |
 | Signature en bas de page | TRILLIONX vectorisé d'après notre logo, avec l'étincelle dorée au cœur du X |
 | Page Réalisations | Page dédiée : écrans des logiciels en éventail, filtres par secteur, grandes cartes aux couleurs de chaque produit, captures inclinées, films |
-| Contact | Page et bloc de l'accueil : étapes, canaux (trois numéros de téléphone, e-mail avec bouton Copier, WhatsApp), réseaux sociaux et formulaire complet, vérifié dans le navigateur et sur le serveur |
+| Contact | Page et bloc de l'accueil : étapes, canaux (trois numéros de téléphone, e-mail avec bouton Copier, WhatsApp), réseaux sociaux et formulaire en trois étapes : le projet, le contexte (avec budget et échéance), les coordonnées avec un récapitulatif. Vérifié dans le navigateur et sur le serveur |
+| « Un projet similaire ? » | Sur la page de chaque réalisation, un lien vers le formulaire de projet, qui garde le logiciel en référence |
+| Démonstration d'un logiciel | Formulaire à part, en trois étapes et sans budget : le logiciel, l'activité (questions propres à chaque logiciel), les coordonnées. BoutikFlow et OrdiveX y mènent ; SmartSchool, déjà en ligne, propose « Découvrir le site » |
 | Contacts à portée de main | Bouton WhatsApp flottant, qui se retire sur la méthode, le contact et le pied de page ; secours WhatsApp si le formulaire ne peut pas partir |
 | Une page par métier | Six pages à la couleur de leur métier : promesse et illustration, situations, livrables, quatre étapes, réalisations liées, questions fréquentes, autres métiers |
 | Une page par réalisation | Trois pages aux couleurs du produit : capture et film, fonctions, métiers mobilisés, autres réalisations. Chacune a en plus le détail de sa brochure, en modules dépliables avec captures : 19 modules pour OrdiveX, 18 fonctionnalités pour BoutikFlow, 53 fiches pour SmartSchool (sans logiciel, les risques, avec SmartSchool). La brochure complète se télécharge en PDF, en haut et en bas de page |
@@ -258,6 +260,6 @@ Les principes sont repris avec nos propres textes, illustrations et identité. A
 ### Pas encore fait
 
 - **Les liens des réseaux sociaux.** Les icônes Facebook, Instagram, TikTok et X sont en place, marquées « bientôt » ; chaque lien sera ajouté quand la page existera.
-- **Les pages intérieures restantes** : studio, devis et FAQ générale. Les pages Réalisations et Contact, les six métiers, les trois réalisations et les pages légales sont faites.
+- **Les pages intérieures restantes** : studio et FAQ générale. Les pages Réalisations, Contact et Démonstration, les six métiers, les trois réalisations et les pages légales sont faites.
 - **Le numéro RCCM, le NIF et l'hébergeur**, à inscrire dans `src/config/site.ts` dès qu'ils sont connus : les mentions légales les affichent d'elles-mêmes.
 - **Une section valeurs et une FAQ**, à écrire avec l'équipe.

@@ -30,9 +30,9 @@ npm run lint       # vérifie le code
 npm run typecheck  # vérifie les types TypeScript
 ```
 
-### Recevoir les messages du formulaire
+### Recevoir les messages des formulaires
 
-Le formulaire de contact envoie chaque demande par e-mail, dans la boîte Gmail de TrillionX. Les réglages vont dans un fichier `.env.local` à la racine du projet (modèle commenté : [.env.example](.env.example)). Ce fichier reste sur l'ordinateur : Git l'ignore.
+Le site a deux formulaires en trois étapes : « Démarrer un projet » (`/contact`) et « Demander une démonstration » (`/demonstration`). Chaque demande arrive par e-mail, dans la boîte Gmail de TrillionX. Les réglages vont dans un fichier `.env.local` à la racine du projet (modèle commenté : [.env.example](.env.example)). Ce fichier reste sur l'ordinateur : Git l'ignore.
 
 Pour Gmail, `SMTP_PASS` est un mot de passe d'application Google (16 lettres), créé une fois la validation en deux étapes activée sur le compte. Après l'avoir collé, relancez le serveur. Sans ces réglages, aucun e-mail ne part : le formulaire propose alors d'envoyer la demande sur WhatsApp, déjà rédigée.
 
@@ -65,6 +65,8 @@ Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses
 | La fiche PDF qu'on télécharge depuis la page d'un logiciel | dossier `public/fiches/` ; son nom et son poids affiché se règlent dans `brochure` du fichier de détail |
 | Les captures principales d'une réalisation (grande capture, téléphone, film) | `src/content/projects.ts`, images dans `public/realisations/` |
 | Les partenaires qui utilisent nos logiciels, et leurs témoignages | `src/content/partners.ts`, logos dans `public/partenaires/`. La section reste cachée tant que la liste est vide ; aperçu avec des exemples sur http://localhost:3000/apercu/temoignages (en local seulement) |
+| Les questions du formulaire de projet | `src/components/contact/contact-schema.ts`, tranches de budget dans `src/config/site.ts` |
+| Les questions du formulaire de démonstration, logiciel par logiciel | `src/components/contact/demo-schema.ts` |
 | Les étapes de la méthode | `src/content/process.ts` |
 | Les questions fréquentes | `src/content/faq.ts` |
 | Les outils sous le film de l'accueil | `src/content/tools.ts` |

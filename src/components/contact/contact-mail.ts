@@ -2,10 +2,12 @@ import "server-only";
 
 import nodemailer from "nodemailer";
 import { phoneHref, site } from "@/config/site";
-import { FIELD_LABELS, type ContactField, type ContactValues } from "./contact-schema";
+import { ofName } from "@/lib/text";
+import { summaryRows, type ContactValues } from "./contact-schema";
+import { demoRows, type DemoValues } from "./demo-schema";
 
 /**
- * Envoi des demandes de contact par e-mail, via un serveur SMTP (la boîte Gmail de TrillionX).
+ * Envoi des demandes (projet et démonstration) par e-mail, via un serveur SMTP (la boîte Gmail de TrillionX).
  * Réglages lus dans les variables d'environnement du serveur (en local : le fichier .env.local) :
  *   SMTP_HOST   serveur d'envoi : smtp.gmail.com pour Gmail
  *   SMTP_PORT   465 (chiffré d'emblée, par défaut) ou 587 (chiffrement négocié)
@@ -21,9 +23,6 @@ export type MailSettings = { host: string; port: number; user: string; pass: str
 
 /** Délais courts : le visiteur attend la réponse du formulaire (par défaut, nodemailer patiente jusqu'à 10 minutes). */
 const TIMEOUTS = { connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 20_000 } as const;
-
-/** Champs repris dans l'e-mail, dans cet ordre (le message vient à part). */
-const SHOWN: ContactField[] = ["name", "company", "phone", "email", "service", "budget"];
 
 const COLORS = { nuit: "#0f1c27", or: "#f5b443", ardoise: "#586675", whatsapp: "#25d366" } as const;
 
@@ -46,7 +45,15 @@ export function mailSettings(): MailSettings | null {
   };
 }
 
-export async function sendContactEmail(settings: MailSettings, values: ContactValues, receivedAt: Date): Promise<void> {
+/** Un e-mail prêt à partir, et l'adresse du visiteur pour « Répondre » (s'il l'a laissée). */
+export type RequestEmail = {
+  subject: string;
+  text: string;
+  html: string;
+  replyTo?: { name: string; address: string };
+};
+
+export async function sendRequestEmail(settings: MailSettings, email: RequestEmail): Promise<void> {
   const transporter = nodemailer.createTransport({
     host: settings.host,
     port: settings.port,
@@ -54,12 +61,11 @@ export async function sendContactEmail(settings: MailSettings, values: ContactVa
     auth: { user: settings.user, pass: settings.pass },
     ...TIMEOUTS,
   });
-  const email = composeContactEmail(values, receivedAt);
   const info = await transporter.sendMail({
     from: { name: `Site ${site.name}`, address: settings.from },
     to: settings.to,
     // « Répondre » écrit directement au visiteur.
-    ...(values.email ? { replyTo: { name: oneLine(values.name), address: values.email } } : {}),
+    ...(email.replyTo ? { replyTo: email.replyTo } : {}),
     subject: email.subject,
     text: email.text,
     html: email.html,
@@ -80,34 +86,85 @@ export function describeError(error: unknown): Record<string, unknown> {
 
 type Action = { label: string; href: string; background: string; color: string };
 
-/** L'e-mail reçu par TrillionX : objet, version texte et version mise en page. */
-export function composeContactEmail(values: ContactValues, receivedAt: Date) {
+type Request = {
+  subject: string;
+  /** Au-dessus du nom, dans le bandeau de l'e-mail. */
+  kicker: string;
+  /** La première ligne de la version texte. */
+  intro: string;
+  /** L'objet de la réponse, quand on clique sur « Répondre par e-mail ». */
+  replySubject: string;
+  /** Les réponses, dans l'ordre du formulaire (le message vient à part). */
+  rows: { label: string; value: string }[];
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+};
+
+/** L'e-mail d'une demande de projet. */
+export function composeContactEmail(values: ContactValues, receivedAt: Date): RequestEmail {
   const name = oneLine(values.name);
-  const subject = `Nouvelle demande\u00a0: ${name}${values.service ? ` (${oneLine(values.service)})` : ""}`;
+  return composeRequestEmail(
+    {
+      subject: `Nouvelle demande\u00a0: ${name}${values.service ? ` (${oneLine(values.service)})` : ""}`,
+      kicker: "Nouvelle demande depuis le site",
+      intro: "Nouvelle demande reçue par le formulaire du site.",
+      replySubject: `Votre demande à ${site.name}`,
+      rows: summaryRows(values),
+      name,
+      phone: values.phone,
+      email: values.email,
+      message: values.message,
+    },
+    receivedAt,
+  );
+}
+
+/** L'e-mail d'une demande de démonstration ; « product » est le nom du logiciel. */
+export function composeDemoEmail(values: DemoValues, product: string, receivedAt: Date): RequestEmail {
+  const name = oneLine(values.name);
+  const demo = `Démonstration ${ofName(product)}`;
+  return composeRequestEmail(
+    {
+      subject: `${demo}\u00a0: ${name}`,
+      kicker: "Demande de démonstration",
+      intro: `Demande de démonstration ${ofName(product)}, reçue par le formulaire du site.`,
+      replySubject: `Votre démonstration ${ofName(product)}`,
+      rows: demoRows(values, product),
+      name,
+      phone: values.phone,
+      email: values.email,
+      message: values.message,
+    },
+    receivedAt,
+  );
+}
+
+/** L'e-mail reçu par TrillionX : objet, version texte et version mise en page. */
+function composeRequestEmail(request: Request, receivedAt: Date): RequestEmail {
+  const { subject, name, phone, email, message } = request;
   const when = new Intl.DateTimeFormat("fr-FR", {
     dateStyle: "full",
     timeStyle: "short",
     timeZone: "Africa/Conakry",
   }).format(receivedAt);
 
-  const rows = SHOWN.flatMap((field) => {
-    const value = values[field];
-    return typeof value === "string" && value ? [{ label: FIELD_LABELS[field], value: oneLine(value) }] : [];
-  });
+  const rows = request.rows.map((row) => ({ label: row.label, value: oneLine(row.value) }));
 
-  const international = internationalDigits(values.phone);
+  const international = internationalDigits(phone);
   const actions: Action[] = [];
-  if (values.email) {
+  if (email) {
     actions.push({
       label: "Répondre par e-mail",
-      href: `mailto:${encodeURIComponent(values.email)}?subject=${encodeURIComponent(`Votre demande à ${site.name}`)}`,
+      href: `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(request.replySubject)}`,
       background: COLORS.nuit,
       color: "#ffffff",
     });
   }
   actions.push({
     label: "Appeler",
-    href: international ? `tel:+${international}` : phoneHref(values.phone),
+    href: international ? `tel:+${international}` : phoneHref(phone),
     background: COLORS.or,
     color: COLORS.nuit,
   });
@@ -115,18 +172,16 @@ export function composeContactEmail(values: ContactValues, receivedAt: Date) {
     actions.push({ label: "WhatsApp", href: `https://wa.me/${international}`, background: COLORS.whatsapp, color: COLORS.nuit });
   }
 
-  const footnote = values.email
+  const footnote = email
     ? "Pour lui répondre par e-mail, utilisez simplement «\u00a0Répondre\u00a0»."
-    : "Aucun e-mail laissé : répondez par téléphone ou sur WhatsApp.";
+    : "Aucun e-mail laissé : répondez par téléphone ou sur WhatsApp.";
 
   const text = [
-    "Nouvelle demande reçue par le formulaire du site.",
+    request.intro,
     "",
     ...rows.map((row) => `${row.label}\u00a0: ${row.value}`),
     "",
-    "Message\u00a0:",
-    values.message,
-    "",
+    ...(message ? ["Message\u00a0:", message, ""] : []),
     ...actions.map((action) => `${action.label}\u00a0: ${action.href}`),
     "",
     `Reçue le ${when} (heure de Conakry). ${footnote}`,
@@ -147,21 +202,25 @@ export function composeContactEmail(values: ContactValues, receivedAt: Date) {
     )
     .join("");
 
+  const messageBlock = message
+    ? `<p style="margin:20px 0 8px;font-size:14px;color:${COLORS.ardoise}">Message</p>
+<div style="padding:14px 16px;background:#f6f8fa;border-left:3px solid ${COLORS.or};border-radius:8px;font-size:15px;line-height:1.6">${escapeHtml(message).replace(/\r?\n/g, "<br>")}</div>`
+    : "";
+
   const html = `<!doctype html>
 <html lang="fr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(subject)}</title></head>
 <body style="margin:0;padding:24px 12px;background:#eef1f4;font-family:Arial,Helvetica,sans-serif;color:${COLORS.nuit}">
 <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden">
 <div style="padding:22px 24px;background:${COLORS.nuit};color:#ffffff">
-<p style="margin:0 0 6px;font-size:14px;color:${COLORS.or}">Nouvelle demande depuis le site</p>
+<p style="margin:0 0 6px;font-size:14px;color:${COLORS.or}">${escapeHtml(request.kicker)}</p>
 <h1 style="margin:0;font-size:22px;line-height:1.3">${escapeHtml(name)}</h1>
 </div>
 <div style="padding:20px 24px 24px">
 <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.45">
 ${tableRows}
 </table>
-<p style="margin:20px 0 8px;font-size:14px;color:${COLORS.ardoise}">Message</p>
-<div style="padding:14px 16px;background:#f6f8fa;border-left:3px solid ${COLORS.or};border-radius:8px;font-size:15px;line-height:1.6">${escapeHtml(values.message).replace(/\r?\n/g, "<br>")}</div>
+${messageBlock}
 <p style="margin:22px 0 0">${buttons}</p>
 <p style="margin:14px 0 0;font-size:13px;line-height:1.5;color:${COLORS.ardoise}">Reçue le ${escapeHtml(when)} (heure de Conakry). ${escapeHtml(footnote)}</p>
 </div>
@@ -169,7 +228,7 @@ ${tableRows}
 </body>
 </html>`;
 
-  return { subject, text, html };
+  return { subject, text, html, ...(email ? { replyTo: { name, address: email } } : {}) };
 }
 
 /** Une valeur placée dans un en-tête de l'e-mail (objet, nom) doit tenir sur une seule ligne. */

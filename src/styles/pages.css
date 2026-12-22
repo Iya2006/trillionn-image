@@ -50,14 +50,22 @@
       animation-delay: 0.08s;
     }
 
+    /* Le chapeau est souvent le plus grand texte de l'écran : il glisse sans fondu, pour être lisible
+       dès le premier affichage (un texte qui part d'une opacité nulle retarde le LCP). */
     .pg-lead {
-      animation: pg-rise 0.9s 0.16s var(--ease-out-expo) both;
+      animation: pg-slide 0.9s var(--ease-out-expo) both;
     }
   }
 
   @keyframes pg-rise {
     from {
       opacity: 0;
+      translate: 0 0.6em;
+    }
+  }
+
+  @keyframes pg-slide {
+    from {
       translate: 0 0.6em;
     }
   }

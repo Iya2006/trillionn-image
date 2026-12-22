@@ -14,7 +14,7 @@ type CtaBandProps = {
   secondary: { label: string; href: string };
   /** Le texte du bouton principal (le contact), « Démarrer un projet » par défaut. */
   primaryLabel?: string;
-  /** Une adresse extérieure pour le bouton principal (le produit lui-même), ouverte dans un nouvel onglet. */
+  /** Une autre page que le contact pour le bouton principal (la démonstration d'un logiciel). */
   primaryHref?: string;
   /** La brochure d'un produit : son téléchargement prend la place de la seconde piste. */
   brochure?: { file: NonNullable<ProjectDetails["brochure"]>; name: string };
@@ -37,16 +37,10 @@ export function CtaBand({
   text,
   secondary,
   primaryLabel = "Démarrer un projet",
-  primaryHref,
+  primaryHref = contactHref,
   brochure,
   phones = [],
 }: CtaBandProps) {
-  const arrow = (
-    <span className="btn-arrow" aria-hidden="true">
-      <ArrowUpRightIcon />
-    </span>
-  );
-
   return (
     <section className="cb" aria-labelledby="cb-title">
       <div className="wrap">
@@ -72,18 +66,12 @@ export function CtaBand({
             </h2>
             <p className="cb-text">{text}</p>
             <div className="cb-actions">
-              {primaryHref ? (
-                <a className="btn btn-light" href={primaryHref} target="_blank" rel="noopener">
-                  {primaryLabel}
-                  <span className="sr-only"> (nouvel onglet)</span>
-                  {arrow}
-                </a>
-              ) : (
-                <Link className="btn btn-light" href={contactHref}>
-                  {primaryLabel}
-                  {arrow}
-                </Link>
-              )}
+              <Link className="btn btn-light" href={primaryHref}>
+                {primaryLabel}
+                <span className="btn-arrow" aria-hidden="true">
+                  <ArrowUpRightIcon />
+                </span>
+              </Link>
               {brochure ? (
                 <BrochureLink brochure={brochure.file} name={brochure.name} className="btn btn-veil" />
               ) : (

@@ -778,7 +778,6 @@ export const ordivex: ProjectDetails = {
   },
 
   cta: {
-    label: "Demander une démonstration",
     title: ["Demandez votre", "démonstration."],
     text: "TrillionX vous présente OrdiveX directement dans votre pharmacie, sur ordinateur, tablette ou téléphone.",
     // Les deux numéros de la brochure (ils figurent aussi dans site.phones).

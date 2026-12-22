@@ -1,5 +1,6 @@
 import { DownloadIcon } from "@/components/ui/icons";
 import type { ProjectDetails } from "@/content/details";
+import { ofName } from "@/lib/text";
 
 type Brochure = NonNullable<ProjectDetails["brochure"]>;
 
@@ -13,7 +14,7 @@ export function BrochureLink({ brochure, name, className }: { brochure: Brochure
     <a className={className} href={brochure.href} download type="application/pdf">
       <DownloadIcon />
       <span>
-        Télécharger la fiche<span className="sr-only"> de {name}</span>
+        Télécharger la fiche<span className="sr-only"> {ofName(name)}</span>
       </span>
       <span className="btn-meta">PDF, {brochure.size}</span>
     </a>

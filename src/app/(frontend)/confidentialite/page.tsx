@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalHero } from "@/components/legal/legal-hero";
-import { contactHref, site } from "@/config/site";
+import { contactHref, demoHref, site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Confidentialité",
@@ -41,12 +41,20 @@ export default function PrivacyPage() {
             Ce que nous recueillons
           </h2>
           <p>
-            Seulement ce que vous écrivez dans le <Link href={contactHref}>formulaire de contact</Link>&nbsp;:
+            Seulement ce que vous écrivez dans le <Link href={contactHref}>formulaire de contact</Link> ou dans la{" "}
+            <Link href={demoHref}>demande de démonstration</Link>&nbsp;:
           </p>
           <ul>
             <li>votre nom et votre numéro de téléphone&nbsp;;</li>
-            <li>si vous les donnez, votre e-mail et le nom de votre entreprise&nbsp;;</li>
-            <li>le métier qui vous intéresse et votre budget, s’ils sont choisis&nbsp;;</li>
+            <li>
+              si vous les donnez, votre e-mail, le nom de votre entreprise ou de votre structure, sa ville et sa
+              taille&nbsp;;
+            </li>
+            <li>le métier ou le logiciel qui vous intéresse&nbsp;;</li>
+            <li>
+              si vous les indiquez, votre budget, votre délai, vos disponibilités et le lieu de la
+              démonstration&nbsp;;
+            </li>
             <li>votre message.</li>
           </ul>
           <p>
@@ -60,7 +68,7 @@ export default function PrivacyPage() {
             Pourquoi
           </h2>
           <p>
-            Pour vous répondre, vous rappeler et, si vous le souhaitez, préparer une proposition pour votre projet.
+            Pour vous répondre, vous rappeler et, si vous le souhaitez, préparer une proposition ou une démonstration.
             Nous le faisons avec votre accord, donné en cochant la case du formulaire. Vos informations ne sont jamais
             vendues ni utilisées pour de la publicité.
           </p>

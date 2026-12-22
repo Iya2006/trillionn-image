@@ -92,6 +92,9 @@ export const site = {
 /** Page de contact : l'action principale de tout le site y mène. */
 export const contactHref = "/contact";
 
+/** Page de démonstration : /demonstration, ou /demonstration/boutikflow pour un logiciel choisi d'avance. */
+export const demoHref = "/demonstration";
+
 /** Navigation de l'en-tête. « Services » ouvre le menu des six métiers. */
 export const mainNav: NavItem[] = [
   { label: "Services", href: "/#services", menu: "services" },

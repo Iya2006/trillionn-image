@@ -1,25 +1,68 @@
 import { site } from "@/config/site";
 import { services } from "@/content/services";
+import {
+  PERSON_LIMITS,
+  PERSON_MESSAGES,
+  choiceError,
+  emailError,
+  nameError,
+  nameMessage,
+  phoneError,
+  phoneMessage,
+  text,
+} from "./form-rules";
 
 /**
- * Le formulaire de contact : ses champs, ses règles et ses messages d'erreur.
+ * Le formulaire « Démarrer un projet », en trois étapes : ses champs, ses règles et ses messages d'erreur.
  * Partagé par le navigateur (messages affichés sous les champs) et le serveur (qui revérifie tout :
  * une vérification dans le navigateur se contourne facilement).
  */
 
-export const contactFields = ["name", "phone", "email", "company", "service", "budget", "message", "consent"] as const;
+/** Les champs, dans l'ordre de l'assistant : le premier en erreur est celui qu'on montre. */
+export const contactFields = [
+  "service",
+  "goal",
+  "timeline",
+  "budget",
+  "message",
+  "name",
+  "phone",
+  "email",
+  "company",
+  "consent",
+] as const;
 
 export type ContactField = (typeof contactFields)[number];
 
+/** Les étapes de l'assistant, et l'étape où se trouve chaque champ. */
+export const CONTACT_STEPS = ["Le projet", "Le contexte", "Vos coordonnées"] as const;
+
+export const CONTACT_STEP_OF: Record<ContactField, number> = {
+  service: 0,
+  goal: 1,
+  timeline: 1,
+  budget: 1,
+  message: 1,
+  name: 2,
+  phone: 2,
+  email: 2,
+  company: 2,
+  consent: 2,
+};
+
 export type ContactValues = {
+  service: string;
+  goal: string;
+  timeline: string;
+  budget: string;
+  message: string;
   name: string;
   phone: string;
   email: string;
   company: string;
-  service: string;
-  budget: string;
-  message: string;
   consent: boolean;
+  /** La réalisation dont le projet s'inspire (lien « Un projet similaire ? »), ou vide. */
+  reference: string;
 };
 
 export type ContactErrors = Partial<Record<ContactField, string>>;
@@ -33,70 +76,80 @@ export type ContactState =
   | { status: "error"; id: number; values: ContactValues; message: string };
 
 export const EMPTY_VALUES: ContactValues = {
+  service: "",
+  goal: "",
+  timeline: "",
+  budget: "",
+  message: "",
   name: "",
   phone: "",
   email: "",
   company: "",
-  service: "",
-  budget: "",
-  message: "",
   consent: false,
+  reference: "",
 };
 
-export const SERVICE_OPTIONS = [...services.map((service) => service.title), "Plusieurs métiers", "Je ne sais pas encore"];
-export const BUDGET_OPTIONS = site.budgets;
+/** Les deux réponses hors métiers : un projet qui en mêle plusieurs, ou un besoin encore à préciser. */
+export const SEVERAL_SERVICES = "Plusieurs métiers";
+export const UNSURE_SERVICE = "Je ne sais pas encore";
+
+export const SERVICE_OPTIONS = [...services.map((service) => service.title), SEVERAL_SERVICES, UNSURE_SERVICE];
+export const GOAL_OPTIONS = ["Tout est à créer", "Un existant à refaire", "Un outil à faire évoluer"];
+export const TIMELINE_OPTIONS = ["Dès que possible", "Dans 1 à 3 mois", "Plus tard", "Pas de date fixée"];
+export const BUDGET_OPTIONS: readonly string[] = site.budgets;
 
 export const LIMITS = {
-  name: { min: 2, max: 80 },
+  ...PERSON_LIMITS,
   company: { max: 120 },
-  email: { max: 160 },
-  message: { min: 10, max: 2000 },
+  message: { min: 10, max: PERSON_LIMITS.message.max },
+  reference: { max: 80 },
 } as const;
 
-/** Chiffres, espaces, « + », points, tirets et parenthèses (syntaxe compatible avec le drapeau v des navigateurs). */
-export const PHONE_PATTERN = String.raw`[0-9 +.\(\)\-]{8,24}`;
-
-/** Le navigateur accepte « awa@exemple » : on exige en plus un nom de domaine complet, comme le serveur. */
-export const EMAIL_PATTERN = String.raw`[^@\s]+@[^@\s]+\.[^@\s]{2,}`;
-
 const MESSAGES = {
-  name: {
-    missing: "Indiquez votre nom.",
-    short: `Votre nom doit compter au moins ${LIMITS.name.min} caractères.`,
-    long: `Votre nom doit tenir en ${LIMITS.name.max} caractères.`,
-  },
-  phone: {
-    missing: "Indiquez un numéro pour que nous puissions vous rappeler.",
-    invalid: "Vérifiez le numéro : au moins 8 chiffres, avec l’indicatif si vous êtes hors de Guinée.",
-  },
-  email: {
-    invalid: "Cette adresse e-mail n’est pas valide : vérifiez le @ et le nom de domaine.",
-  },
-  company: {
-    long: `Le nom de l’entreprise doit tenir en ${LIMITS.company.max} caractères.`,
-  },
-  choice: "Choisissez une option de la liste.",
+  service: "Choisissez ce que vous voulez construire.",
+  company: `Le nom de l’entreprise doit tenir en ${LIMITS.company.max} caractères.`,
   message: {
     missing: "Décrivez votre projet en quelques mots.",
     short: `Encore quelques mots : ${LIMITS.message.min} caractères au minimum.`,
-    long: "Votre message dépasse 2 000 caractères : raccourcissez-le un peu.",
-  },
-  consent: {
-    missing: "Cochez cette case pour que nous puissions vous répondre.",
   },
 } as const;
 
-/** Nom de chaque champ dans les annonces faites aux lecteurs d'écran. */
+/** Nom de chaque champ dans les annonces faites aux lecteurs d'écran, l'e-mail reçu et le brouillon WhatsApp. */
 export const FIELD_LABELS: Record<ContactField, string> = {
+  service: "Métier",
+  goal: "Point de départ",
+  timeline: "Délai",
+  budget: "Budget",
+  message: "Message",
   name: "Nom",
   phone: "Téléphone",
   email: "E-mail",
   company: "Entreprise",
-  service: "Métier",
-  budget: "Budget",
-  message: "Message",
   consent: "Accord",
 };
+
+export const REFERENCE_LABEL = "Sur le modèle de";
+
+type Row = { label: string; value: string };
+
+function rowsOf(values: ContactValues, fields: ContactField[]): Row[] {
+  return fields.flatMap((field) => {
+    const value = values[field];
+    return typeof value === "string" && value ? [{ label: FIELD_LABELS[field], value }] : [];
+  });
+}
+
+/** Les réponses sur le projet, rappelées à la dernière étape. */
+export function projectRows(values: ContactValues): Row[] {
+  const rows = rowsOf(values, ["service", "goal", "timeline", "budget"]);
+  if (values.reference) rows.push({ label: REFERENCE_LABEL, value: values.reference });
+  return rows;
+}
+
+/** Les valeurs reprises dans l'e-mail et dans le brouillon WhatsApp, dans cet ordre (le message vient à part). */
+export function summaryRows(values: ContactValues): Row[] {
+  return [...rowsOf(values, ["name", "company", "phone", "email"]), ...projectRows(values)];
+}
 
 /**
  * La demande mise en forme pour WhatsApp : si l'envoi échoue, le visiteur l'envoie d'un toucher,
@@ -104,11 +157,7 @@ export const FIELD_LABELS: Record<ContactField, string> = {
  */
 export function whatsappDraft(values: ContactValues): string {
   const lines = ["Bonjour TrillionX, je vous écris depuis votre site.", ""];
-  const shown: ContactField[] = ["name", "company", "phone", "email", "service", "budget"];
-  for (const field of shown) {
-    const value = values[field];
-    if (typeof value === "string" && value) lines.push(`${FIELD_LABELS[field]}\u00a0: ${value}`);
-  }
+  for (const row of summaryRows(values)) lines.push(`${row.label}\u00a0: ${row.value}`);
   lines.push("", values.message);
   return lines.join("\n");
 }
@@ -117,73 +166,66 @@ export function whatsappDraft(values: ContactValues): string {
 export function messageFromValidity(field: ContactField, validity: ValidityState): string | undefined {
   if (validity.valid) return undefined;
   switch (field) {
-    case "name":
-      if (validity.valueMissing) return MESSAGES.name.missing;
-      if (validity.tooLong) return MESSAGES.name.long;
-      return MESSAGES.name.short;
-    case "phone":
-      return validity.valueMissing ? MESSAGES.phone.missing : MESSAGES.phone.invalid;
-    case "email":
-      return MESSAGES.email.invalid;
-    case "company":
-      return MESSAGES.company.long;
     case "service":
+      return validity.valueMissing ? MESSAGES.service : PERSON_MESSAGES.choice;
+    case "goal":
+    case "timeline":
     case "budget":
-      return MESSAGES.choice;
+      return PERSON_MESSAGES.choice;
     case "message":
       if (validity.valueMissing) return MESSAGES.message.missing;
-      if (validity.tooLong) return MESSAGES.message.long;
+      if (validity.tooLong) return PERSON_MESSAGES.messageLong;
       return MESSAGES.message.short;
+    case "name":
+      return nameMessage(validity);
+    case "phone":
+      return phoneMessage(validity);
+    case "email":
+      return PERSON_MESSAGES.email.invalid;
+    case "company":
+      return MESSAGES.company;
     case "consent":
-      return MESSAGES.consent.missing;
+      return PERSON_MESSAGES.consent.missing;
   }
-}
-
-function text(formData: FormData, name: string): string {
-  const value = formData.get(name);
-  return typeof value === "string" ? value.trim() : "";
 }
 
 export function readValues(formData: FormData): ContactValues {
   return {
+    service: text(formData, "service"),
+    goal: text(formData, "goal"),
+    timeline: text(formData, "timeline"),
+    budget: text(formData, "budget"),
+    message: text(formData, "message"),
     name: text(formData, "name"),
     phone: text(formData, "phone"),
     email: text(formData, "email"),
     company: text(formData, "company"),
-    service: text(formData, "service"),
-    budget: text(formData, "budget"),
-    message: text(formData, "message"),
     consent: formData.get("consent") === "on",
+    reference: text(formData, "reference").slice(0, LIMITS.reference.max),
   };
 }
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_CHARS = /^[0-9 +.()-]+$/;
 
 /** Les mêmes règles que dans le navigateur, appliquées par le serveur. */
 export function validateContact(values: ContactValues): ContactErrors {
   const errors: ContactErrors = {};
-  const nameLength = [...values.name].length;
-  if (!values.name) errors.name = MESSAGES.name.missing;
-  else if (nameLength < LIMITS.name.min) errors.name = MESSAGES.name.short;
-  else if (nameLength > LIMITS.name.max) errors.name = MESSAGES.name.long;
+  const set = (field: ContactField, message: string | undefined) => {
+    if (message) errors[field] = message;
+  };
 
-  const digits = values.phone.replace(/\D/g, "").length;
-  if (!values.phone) errors.phone = MESSAGES.phone.missing;
-  else if (!PHONE_CHARS.test(values.phone) || digits < 8 || digits > 15) errors.phone = MESSAGES.phone.invalid;
-
-  if (values.email && (values.email.length > LIMITS.email.max || !EMAIL.test(values.email))) {
-    errors.email = MESSAGES.email.invalid;
-  }
-  if ([...values.company].length > LIMITS.company.max) errors.company = MESSAGES.company.long;
-  if (values.service && !SERVICE_OPTIONS.includes(values.service)) errors.service = MESSAGES.choice;
-  if (values.budget && !BUDGET_OPTIONS.includes(values.budget)) errors.budget = MESSAGES.choice;
+  set("service", values.service ? choiceError(values.service, SERVICE_OPTIONS) : MESSAGES.service);
+  set("goal", choiceError(values.goal, GOAL_OPTIONS));
+  set("timeline", choiceError(values.timeline, TIMELINE_OPTIONS));
+  set("budget", choiceError(values.budget, BUDGET_OPTIONS));
 
   const messageLength = [...values.message].length;
-  if (!values.message) errors.message = MESSAGES.message.missing;
-  else if (messageLength < LIMITS.message.min) errors.message = MESSAGES.message.short;
-  else if (messageLength > LIMITS.message.max) errors.message = MESSAGES.message.long;
+  if (!values.message) set("message", MESSAGES.message.missing);
+  else if (messageLength < LIMITS.message.min) set("message", MESSAGES.message.short);
+  else if (messageLength > LIMITS.message.max) set("message", PERSON_MESSAGES.messageLong);
 
-  if (!values.consent) errors.consent = MESSAGES.consent.missing;
+  set("name", nameError(values.name));
+  set("phone", phoneError(values.phone));
+  set("email", emailError(values.email));
+  if ([...values.company].length > LIMITS.company.max) set("company", MESSAGES.company);
+  if (!values.consent) set("consent", PERSON_MESSAGES.consent.missing);
   return errors;
 }

@@ -1,0 +1,609 @@
+/* ==========================================================================
+   Les formulaires en plusieurs étapes (projet, démonstration), sur la carte du bloc contact.
+   Une seule étape est visible à la fois ; les autres restent dans la page, masquées. Sans
+   JavaScript, toutes s'affichent l'une sous l'autre, avec l'envoi à la fin.
+   ========================================================================== */
+
+@layer components {
+  .wz {
+    container: wz / inline-size;
+    gap: 1.75rem;
+  }
+
+  /* La barre de progression porte déjà le spectre : la carte rend le sien. */
+  .ct-card:has(.wz)::before {
+    display: none;
+  }
+
+  .wz-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .wz-step:not([data-active]),
+  .wz-submit:not([data-active]) {
+    display: none;
+  }
+
+  /* ---------- La progression ---------- */
+
+  .wz-progress {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .wz-track {
+    display: block;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--givre);
+  }
+
+  /* Le spectre des six métiers se découvre à mesure qu'on avance. */
+  .wz-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--spectrum);
+    clip-path: inset(0 calc((1 - var(--wz-p)) * 100%) 0 0 round 999px);
+    transition: clip-path 0.7s var(--ease-out-expo);
+  }
+
+  .wz-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wz-stepname {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    color: var(--ardoise);
+  }
+
+  .wz-stepname[data-state="current"] {
+    font-weight: 650;
+    color: var(--nuit);
+  }
+
+  .wz-num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--givre);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wz-stepname[data-state="current"] .wz-num {
+    background: var(--nuit);
+    color: var(--blanc);
+  }
+
+  .wz-stepname[data-state="done"] .wz-num {
+    background: var(--gestion-soft);
+    color: var(--gestion-ink);
+  }
+
+  .wz-num svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  /* Colonne étroite : seule l'étape en cours garde son nom à l'écran, les autres restent lues. */
+  @container wz (width < 27rem) {
+    .wz-stepname:not([data-state="current"]) .wz-stepname-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .wz-steps {
+      gap: 0.6rem;
+    }
+  }
+
+  /* ---------- Le titre d'une étape ---------- */
+
+  .wz-head {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .wz-title {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .wz-title:focus {
+    outline: none;
+  }
+
+  .wz-lead {
+    max-width: 34rem;
+    line-height: 1.5;
+    color: var(--ardoise);
+    text-wrap: pretty;
+  }
+
+  /* ---------- Les choix ---------- */
+
+  .wz-group {
+    display: grid;
+    min-width: 0;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .wz-group > legend {
+    margin-bottom: 0.65rem;
+    padding: 0;
+  }
+
+  .wz-options {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .wz-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+    background: var(--blanc);
+    box-shadow: inset 0 0 0 1px var(--ligne);
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  /* Le vrai bouton radio : invisible, mais au clavier et aux lecteurs d'écran, c'est lui qui répond. */
+  .wz-radio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .wz-option:has(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .wz-group[aria-invalid="true"] .wz-option:not(:has(:checked)) {
+    box-shadow: inset 0 0 0 1.5px var(--erreur);
+  }
+
+  .wz-option-text {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .wz-option-label {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .wz-option-detail {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--ardoise);
+  }
+
+  .wz-option-check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--nuit);
+    color: var(--blanc);
+    opacity: 0;
+    scale: 0.4;
+    transition:
+      opacity 0.2s var(--ease-out),
+      scale 0.35s var(--ease-out-expo);
+  }
+
+  .wz-option-check svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .wz-option:has(:checked) .wz-option-check {
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* Cartes à icône (les métiers) et cartes à image (les logiciels). */
+  :is(.wz-options--cards, .wz-options--products) .wz-option {
+    padding: 0.8rem;
+    border-radius: 1rem;
+  }
+
+  :is(.wz-options--cards, .wz-options--products) .wz-option:has(:checked) {
+    background: var(--porcelaine);
+    box-shadow: inset 0 0 0 2px var(--nuit);
+  }
+
+  .wz-options--cards .wz-option-media {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.8rem;
+    background: var(--u-soft);
+    color: var(--u-ink);
+    transition:
+      background-color 0.25s var(--ease-out),
+      color 0.25s var(--ease-out);
+  }
+
+  .wz-options--cards .wz-option-media svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .wz-options--cards .wz-option:has(:checked) .wz-option-media {
+    background: var(--u);
+    color: var(--u-fg);
+  }
+
+  .wz-options--cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container wz (width < 32rem) {
+    .wz-options--cards {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+  }
+
+  /* Téléphone : une liste d'une ligne par métier, sans la précision, pour tenir sur un écran. */
+  @container wz (width < 26rem) {
+    .wz-options--cards .wz-option {
+      padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+    }
+
+    .wz-options--cards .wz-option-media {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.65rem;
+    }
+
+    .wz-options--cards .wz-option-label {
+      font-size: 0.9375rem;
+    }
+
+    .wz-options--cards .wz-option-detail {
+      display: none;
+    }
+  }
+
+  .wz-options--products .wz-option-media {
+    flex: none;
+    width: 6rem;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 0.6rem;
+    background: var(--givre);
+    box-shadow: 0 0 0 1px var(--filet);
+  }
+
+  .wz-options--products .wz-option-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  @container wz (width >= 32rem) {
+    .wz-options--products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .wz-options--products .wz-option {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0.6rem 0.6rem 0.9rem;
+    }
+
+    .wz-options--products .wz-option-media {
+      width: 100%;
+    }
+
+    .wz-options--products .wz-option-text {
+      align-content: start;
+      padding-inline: 0.3rem;
+    }
+
+    .wz-options--products .wz-option-check {
+      position: absolute;
+      right: 0.9rem;
+      bottom: 0.9rem;
+    }
+  }
+
+  /* Pastilles : une réponse courte, sur une ligne. */
+  .wz-options--chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .wz-options--chips .wz-option {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+  }
+
+  .wz-options--chips .wz-option-label {
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+
+  .wz-options--chips .wz-option:has(:checked) {
+    background: var(--nuit);
+    box-shadow: inset 0 0 0 1px var(--nuit);
+    color: var(--blanc);
+  }
+
+  .wz-options--chips .wz-option-check {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .wz-option:hover:not(:has(:checked)) {
+      box-shadow: inset 0 0 0 1.5px var(--ardoise-clair);
+    }
+  }
+
+  /* ---------- La référence (« Un projet similaire ? ») et le rappel des réponses ---------- */
+
+  .wz-ref {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.5rem;
+    padding: 0.3rem 0.35rem 0.3rem 1rem;
+    border-radius: 999px;
+    background: var(--givre);
+    font-size: 0.9375rem;
+  }
+
+  .wz-ref strong {
+    font-weight: 650;
+  }
+
+  .wz-ref-remove {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blanc);
+    color: var(--nuit);
+    cursor: pointer;
+  }
+
+  .wz-ref-remove svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  .wz-recap {
+    display: grid;
+    gap: 0.65rem;
+    padding: 0.8rem 1.1rem 1rem;
+    border-radius: 1rem;
+    background: var(--givre);
+    font-size: 0.9375rem;
+  }
+
+  .wz-recap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 650;
+  }
+
+  .wz-recap dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: 0.35rem 1.25rem;
+    margin: 0;
+  }
+
+  .wz-recap dl > div {
+    min-width: 0;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+
+  /* La réponse suit sa question sur la même ligne, et passe à la suivante mot par mot. */
+  .wz-recap dt {
+    display: inline;
+    margin-inline-end: 0.4rem;
+    color: var(--ardoise);
+  }
+
+  .wz-recap dd {
+    display: inline;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .wz-recap-edit {
+    flex: none;
+    min-height: 1.75rem;
+    text-decoration-color: currentColor;
+  }
+
+  .cf-textarea--short {
+    min-height: 5rem;
+  }
+
+  /* ---------- La navigation ---------- */
+
+  .wz-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .wz-nav > .btn {
+    margin-inline-start: auto;
+  }
+
+  .wz-back svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    rotate: 180deg;
+    transition: translate 0.25s var(--ease-out);
+  }
+
+  .wz-back:hover svg {
+    translate: -3px 0;
+  }
+
+  /* « Continuer » avance vers la droite : sa flèche ne monte pas au survol. */
+  .wz-next:hover .btn-arrow svg {
+    translate: 3px 0;
+  }
+
+  /* Téléphone : l'action prend toute la largeur. Le bouton d'envoi, plus long, se passe de sa flèche
+     et peut tenir sur deux lignes ; pendant l'envoi, son texte change. */
+  @container wz (width < 23rem) {
+    .wz-nav {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .wz-nav > .btn {
+      margin-inline-start: 0;
+    }
+
+    .wz-nav > .wz-submit {
+      padding-inline: 1rem;
+      text-wrap: balance;
+      white-space: normal;
+    }
+
+    .wz-submit .btn-arrow {
+      display: none;
+    }
+
+    .wz-back {
+      align-self: flex-start;
+    }
+  }
+
+  /* ---------- L'arrivée d'une étape : du côté où l'on va ---------- */
+
+  .wz[data-dir] .wz-step[data-active] {
+    animation: wz-fade 0.3s var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wz[data-dir="next"] .wz-step[data-active] {
+      animation: wz-next 0.5s var(--ease-out-expo) both;
+    }
+
+    .wz[data-dir="back"] .wz-step[data-active] {
+      animation: wz-back 0.5s var(--ease-out-expo) both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wz-fill,
+    .wz-option-check {
+      transition: none;
+    }
+  }
+
+  @keyframes wz-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes wz-next {
+    from {
+      opacity: 0;
+      translate: 1.75rem 0;
+    }
+  }
+
+  @keyframes wz-back {
+    from {
+      opacity: 0;
+      translate: -1.75rem 0;
+    }
+  }
+
+  /* Contraste renforcé du système : les couleurs de fond disparaissent, le choix garde un contour épais. */
+  @media (forced-colors: active) {
+    .wz-option {
+      border: 1px solid ButtonText;
+    }
+
+    .wz-option:has(:checked) {
+      border: 3px solid Highlight;
+    }
+  }
+
+  /* ---------- Sans JavaScript : toutes les étapes à la suite ---------- */
+
+  @media (scripting: none) {
+    .wz-step:not([data-active]) {
+      display: grid;
+    }
+
+    .wz-submit:not([data-active]) {
+      display: inline-flex;
+    }
+
+    .wz-progress,
+    .wz-next,
+    .wz-back,
+    .wz-ref-remove {
+      display: none;
+    }
+  }
+}

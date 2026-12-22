@@ -1,9 +1,12 @@
+import type { ReactNode } from "react";
 import { SocialLinks } from "@/components/social-links";
 import { BrandIcon } from "@/components/ui/brand-icons";
 import { MailIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
 import { phoneHref, site, whatsappHref } from "@/config/site";
-import { ContactForm } from "./contact-form";
 import { CopyButton } from "./copy-button";
+
+/** Une étape après l'envoi. */
+export type ContactStep = { title: string; text: string };
 
 type ContactBlockProps = {
   /** Ancre de la section (« contact » sur l'accueil). */
@@ -11,23 +14,31 @@ type ContactBlockProps = {
   /** Titre en deux phrases. Sans titre (page Contact), le titre de la page en tient lieu. */
   title?: [string, string];
   lead?: string;
-  /** Montre les trois étapes qui suivent l'envoi. */
-  steps?: boolean;
+  /** Le nom de la section, quand elle n'a pas de titre. */
+  label?: string;
+  /** Ce qui se passe après l'envoi, dans l'ordre. */
+  steps?: ContactStep[];
+  /** Le message déjà écrit du lien WhatsApp. */
+  whatsappText?: string;
+  /** Le formulaire, posé sur la carte blanche. */
+  children: ReactNode;
 };
 
-/** Ce qui se passe après l'envoi : les premières étapes de notre méthode. */
-const STEPS = [
-  { title: "Vous nous écrivez", text: "Quelques lignes suffisent : votre activité et ce que vous voulez construire." },
-  { title: "On en parle", text: "Un premier échange pour comprendre votre activité, vos utilisateurs et vos priorités." },
-  { title: "Vous validez la direction", text: "Maquettes, parcours ou storyboard : vous validez avant la réalisation." },
-];
-
 /**
- * Le bloc de contact, partagé par l'accueil et la page Contact : un panneau sombre avec, à gauche,
- * le titre et les autres moyens de nous joindre, à droite le formulaire sur une carte blanche.
+ * Le bloc de contact, partagé par l'accueil et les pages Contact et Démonstration : un panneau sombre
+ * avec, à gauche, le titre et les autres moyens de nous joindre, à droite le formulaire sur une carte
+ * blanche.
  */
-export function ContactBlock({ id, title, lead, steps }: ContactBlockProps) {
-  const whatsapp = whatsappHref("Bonjour TrillionX, j’ai un projet à vous présenter.");
+export function ContactBlock({
+  id,
+  title,
+  lead,
+  label = "Nous écrire",
+  steps = [],
+  whatsappText = "Bonjour TrillionX, j’ai un projet à vous présenter.",
+  children,
+}: ContactBlockProps) {
+  const whatsapp = whatsappHref(whatsappText);
   const headingId = id ? `${id}-title` : "ct-title";
 
   return (
@@ -36,21 +47,28 @@ export function ContactBlock({ id, title, lead, steps }: ContactBlockProps) {
       className="ct"
       data-fab-hide
       aria-labelledby={title ? headingId : undefined}
-      aria-label={title ? undefined : "Nous écrire"}
+      aria-label={title ? undefined : label}
     >
       <div className="wrap">
         <div className="ct-panel">
-          <div className="ct-side">
-            {title && (
+          {title && (
+            <div className="ct-head">
               <h2 id={headingId} className="ct-title">
                 <span>{title[0]}</span> <span>{title[1]}</span>
               </h2>
-            )}
-            {lead && <p className="ct-lead">{lead}</p>}
+              {lead && <p className="ct-lead">{lead}</p>}
+            </div>
+          )}
 
-            {steps && (
+          {/* Le formulaire d'abord : sur téléphone, il suit le titre ; sur grand écran, il occupe la colonne de droite. */}
+          <div id="formulaire" className="ct-card">
+            {children}
+          </div>
+
+          <div className="ct-side">
+            {steps.length > 0 && (
               <ol className="ct-steps" role="list">
-                {STEPS.map((step, index) => (
+                {steps.map((step, index) => (
                   <li key={step.title}>
                     <span className="ct-step-num" aria-hidden="true">
                       {index + 1}
@@ -118,10 +136,6 @@ export function ContactBlock({ id, title, lead, steps }: ContactBlockProps) {
             </ul>
 
             <SocialLinks className="ct-social" />
-          </div>
-
-          <div className="ct-card">
-            <ContactForm />
           </div>
         </div>
       </div>

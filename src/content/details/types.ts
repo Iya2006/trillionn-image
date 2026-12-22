@@ -112,11 +112,8 @@ export type ProjectDetails = {
     note?: string;
   };
   access?: { title: string; lead: string; items: DetailPoint[]; shot?: DetailShot };
-  /**
-   * Le bandeau de fin, et le bouton de l'en-tête. Sans « href », le bouton mène au contact ;
-   * avec, il ouvre le produit lui-même (BoutikFlow s'essaie en ligne).
-   */
-  cta: { label: string; href?: string; title: [string, string]; text: string; phones?: readonly string[] };
+  /** Le bandeau de fin, qui mène à la demande de démonstration du produit. */
+  cta: { title: [string, string]; text: string; phones?: readonly string[] };
   /** La brochure complète, à télécharger (public/fiches/). */
   brochure?: { href: string; size: string };
 };

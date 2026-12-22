@@ -1,7 +1,8 @@
 /* ==========================================================================
    Contact : un panneau sombre posé sur le fond clair. À gauche le titre et les autres
    moyens de nous joindre ; à droite le formulaire, sur une carte blanche bordée du
-   spectre des six métiers. Aucun mouvement automatique : ici, tout répond au visiteur.
+   spectre des six métiers. Sur téléphone, le formulaire passe devant : titre, formulaire,
+   puis le reste. Aucun mouvement automatique : ici, tout répond au visiteur.
    ========================================================================== */
 
 @layer components {
@@ -45,13 +46,50 @@
     pointer-events: none;
   }
 
-  @media (width >= 64rem) {
+  /* Téléphone : la carte va presque jusqu'au bord du panneau, pour laisser la place au formulaire. */
+  @media (width < 40rem) {
     .ct-panel {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      align-items: start;
+      padding-inline: 0.6rem;
+    }
+
+    .ct-panel:not(:has(> .ct-head)) {
+      padding-top: 0.6rem;
+    }
+
+    .ct-head,
+    .ct-side {
+      padding-inline: 0.65rem;
     }
   }
 
+  @media (width >= 64rem) {
+    .ct-panel {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      row-gap: 1.75rem;
+      align-items: start;
+    }
+
+    .ct-head,
+    .ct-side {
+      grid-column: 1;
+    }
+
+    .ct-card {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    /* Le titre et les moyens de nous joindre se suivent à gauche ; la carte tient sur les deux rangées. */
+    .ct-panel:has(> .ct-head) {
+      grid-template-rows: auto 1fr;
+    }
+
+    .ct-panel:has(> .ct-head) .ct-card {
+      grid-row: 1 / span 2;
+    }
+  }
+
+  .ct-head,
   .ct-side {
     display: grid;
     align-content: start;
@@ -531,28 +569,8 @@
     }
   }
 
-  .cf-submit-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-  }
-
   .cf-submit {
     min-height: 3.25rem;
-  }
-
-  /* Très petit téléphone (320 px) : le bouton prend toute la largeur et laisse tomber sa flèche,
-     pour que « Envoyer ma demande » tienne sur une ligne. Pendant l'envoi, son texte change. */
-  @media (width < 22.5rem) {
-    .cf-submit {
-      width: 100%;
-      padding-inline: 1rem;
-    }
-
-    .cf-submit .btn-arrow {
-      display: none;
-    }
   }
 
   .cf-submit:disabled {
