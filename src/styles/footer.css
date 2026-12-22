@@ -450,7 +450,7 @@
 
   /* ---- La signature : TRILLIONX sur toute la largeur, posé sur le filet des mentions ----
      Les lettres montent de sous le filet quand le mot arrive à l'écran (data-phase, posé par
-     wordmark-reveal.tsx), puis l'étincelle du logo s'allume au cœur du X. */
+     reveal-on-view.tsx), puis l'étincelle du logo s'allume au cœur du X. */
 
   .ftr-sign {
     margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
@@ -488,8 +488,17 @@
       opacity 0.4s var(--ease-out);
   }
 
-  /* Tant que le script n'a pas posé data-phase, les lettres attendent sous le filet
+  /* Tant que le mot n'est pas arrivé à l'écran, les lettres attendent sous le filet
      (sans JavaScript ou avec les animations réduites, le mot est affiché d'emblée). */
+  .ftr-word[data-phase="wait"] .ftr-letter {
+    translate: 0 104%;
+  }
+
+  .ftr-word[data-phase="wait"] .ftr-spark {
+    opacity: 0;
+    scale: 0;
+  }
+
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .ftr-word:not([data-phase]) .ftr-letter {
       translate: 0 104%;

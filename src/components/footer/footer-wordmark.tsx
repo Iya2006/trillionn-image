@@ -1,6 +1,9 @@
 import { WORDMARK_LETTERS, WORDMARK_VIEWBOX, WORDMARK_X_CORE } from "@/components/brand/wordmark-paths";
+import { RevealOnView } from "@/components/motion/reveal-on-view";
 import type { StyleWithVars } from "@/lib/css";
-import { WordmarkReveal } from "./wordmark-reveal";
+
+/** Durée de l'entrée (footer.css) : 9 lettres décalées de 60 ms, 1 s chacune, puis l'étincelle. */
+const INTRO_MS = 1800;
 
 /** Hauteur des capitales dans le cadre du mot. */
 const CAP = Number(WORDMARK_VIEWBOX.split(" ")[3]);
@@ -27,7 +30,7 @@ export function FooterWordmark() {
   const last = KEYS.length - 1;
 
   return (
-    <WordmarkReveal>
+    <RevealOnView className="ftr-word" introMs={INTRO_MS} threshold={0.5}>
       <svg className="ftr-word-svg" viewBox={WORDMARK_VIEWBOX} focusable="false">
         <defs>
           <radialGradient id="ftr-word-core">
@@ -53,6 +56,6 @@ export function FooterWordmark() {
           <circle cx={WORDMARK_X_CORE.cx} cy={WORDMARK_X_CORE.cy} r="3.6" fill="#fffaf0" />
         </g>
       </svg>
-    </WordmarkReveal>
+    </RevealOnView>
   );
 }

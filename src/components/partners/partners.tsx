@@ -1,25 +1,22 @@
 import Image from "next/image";
 import { type Partner, partners as published } from "@/content/partners";
-import { type Project, projects } from "@/content/projects";
+import { type Project, projects, projectThemeVars } from "@/content/projects";
 import type { StyleWithVars } from "@/lib/css";
+import { Thanks } from "./thanks";
+
+/** Sous le « Merci » : la place des témoignages, avant et après les premiers. */
+const COMING = "Leurs témoignages arrivent : ce qui a changé dans leur travail, raconté avec leurs mots.";
+const SPEAKING = "Ils racontent ce qui a changé dans leur travail, avec leurs mots.";
 
 /** La couleur du logiciel, pour ses pastilles et ses guillemets ; le texte reste nuit et ardoise. */
 function accent(project: Project): StyleWithVars {
   return { "--p-accent": project.theme.accent };
 }
 
-function projectOf(partner: Partner) {
-  return projects.find((project) => project.slug === partner.product);
-}
-
-/** Les partenaires regroupés par logiciel, dans l'ordre des réalisations. */
-function byProduct(list: readonly Partner[]) {
-  return projects
-    .map((project) => ({ project, partners: list.filter((partner) => partner.product === project.slug) }))
-    .filter((group) => group.partners.length > 0);
-}
-
+/** Les partenaires d'un logiciel ; tant qu'aucun n'est publié, leur place est annoncée. */
 function Names({ partners }: { partners: readonly Partner[] }) {
+  if (partners.length === 0) return <p className="pa-soon">Premiers noms à venir</p>;
+
   return (
     <ul className="pa-names" role="list">
       {partners.map((partner) => (
@@ -52,7 +49,7 @@ function Voices({ partners, withProduct }: { partners: readonly Partner[]; withP
       {partners.map((partner) => {
         const { testimonial } = partner;
         if (!testimonial) return null;
-        const project = projectOf(partner);
+        const project = projects.find((candidate) => candidate.slug === partner.product);
         const detail = [testimonial.role, testimonial.author ? partner.name : partner.place].filter(Boolean).join(", ");
         return (
           <figure key={partner.name} className="pa-voice" style={project && accent(project)}>
@@ -90,66 +87,69 @@ function Voices({ partners, withProduct }: { partners: readonly Partner[]; withP
 }
 
 /**
- * Accueil et page Réalisations : les partenaires de chaque logiciel, puis leurs témoignages.
- * Rien n'est affiché tant qu'aucun partenaire n'est publié (src/content/partners.ts).
+ * Accueil et page Réalisations : qui utilise chaque logiciel, notre « Merci », puis les témoignages.
+ * La section est toujours présente : un nom ou un témoignage qui manque a déjà sa place, annoncée comme telle.
  */
 export function Partners({ list = published }: { list?: readonly Partner[] }) {
-  if (list.length === 0) return null;
   const voices = list.filter((partner) => partner.testimonial);
+  const speaking = voices.length > 0;
 
   return (
     <section id="partenaires" className="sec pa" aria-labelledby="partners-title">
       <div className="wrap">
         <div className="sec-head">
           <h2 id="partners-title" className="sec-title">
-            {voices.length > 0 ? (
-              <>
-                <span>Ils l’utilisent.</span> <span>Ils en parlent.</span>
-              </>
-            ) : (
-              <span>Ils l’utilisent déjà.</span>
-            )}
+            <span>Ils l’utilisent.</span> <span>{speaking ? "Ils en parlent." : "La parole est à eux."}</span>
           </h2>
-          {voices.length > 0 && <p className="sec-lead">Leurs mots, cités avec leur accord.</p>}
+          <p className="sec-lead">
+            {speaking
+              ? "Leurs mots, cités avec leur accord."
+              : "Boutiques, pharmacies, écoles : voici ceux qui travaillent avec nos logiciels, et bientôt ce qu’ils en disent."}
+          </p>
         </div>
-        <div className="pa-roll">
-          {byProduct(list).map(({ project, partners }) => (
-            <div key={project.slug} className="pa-group" style={accent(project)}>
-              <h3 className="pa-product">
-                <span className="pa-dot" aria-hidden="true" />
-                {project.name}
-                <span className="pa-sector">
-                  <span className="sr-only">, </span>
-                  {project.sector}
-                </span>
-              </h3>
-              <Names partners={partners} />
-            </div>
-          ))}
+        <div className="pa-duo">
+          <div className="pa-roll">
+            {projects.map((project) => (
+              <div key={project.slug} className="pa-group" style={accent(project)}>
+                <h3 className="pa-product">
+                  <span className="pa-dot" aria-hidden="true" />
+                  {project.name}
+                  <span className="pa-sector">
+                    <span className="sr-only">, </span>
+                    {project.sector}
+                  </span>
+                </h3>
+                <Names partners={list.filter((partner) => partner.product === project.slug)} />
+              </div>
+            ))}
+          </div>
+          <Thanks text={speaking ? SPEAKING : COMING} />
         </div>
-        {voices.length > 0 && <Voices partners={voices} withProduct />}
+        {speaking && <Voices partners={voices} withProduct />}
       </div>
     </section>
   );
 }
 
-/** Page d'un logiciel : ceux qui l'utilisent, puis leurs témoignages. Rien tant qu'aucun n'est publié. */
+/** Page d'un logiciel : ceux qui l'utilisent et notre « Merci » à ses couleurs, puis leurs témoignages. */
 export function ProductPartners({ project, list = published }: { project: Project; list?: readonly Partner[] }) {
   const own = list.filter((partner) => partner.product === project.slug);
-  if (own.length === 0) return null;
   const voices = own.filter((partner) => partner.testimonial);
+  const speaking = voices.length > 0;
 
   return (
     <section className="dt-sec pa pa--product" style={accent(project)} aria-labelledby="dt-partenaires">
       <div className="wrap">
-        <div className="dt-head dt-head--row">
-          <h2 id="dt-partenaires" className="dt-title">
-            Ils utilisent {project.name}
-          </h2>
-          {voices.length > 0 && <p className="dt-lead">Leurs mots, cités avec leur accord.</p>}
+        <div className="pa-duo">
+          <div className="pa-users">
+            <h2 id="dt-partenaires" className="dt-title">
+              Ils utilisent {project.name}
+            </h2>
+            <Names partners={own} />
+          </div>
+          <Thanks text={speaking ? SPEAKING : COMING} style={projectThemeVars(project.theme)} />
         </div>
-        <Names partners={own} />
-        {voices.length > 0 && <Voices partners={voices} withProduct={false} />}
+        {speaking && <Voices partners={voices} withProduct={false} />}
       </div>
     </section>
   );

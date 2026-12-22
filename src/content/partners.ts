@@ -1,8 +1,10 @@
 /**
  * Les partenaires qui utilisent déjà nos logiciels, et ce qu'ils en disent.
  * Chaque entrée est publiée avec l'accord du partenaire : son nom, son logo et son témoignage.
- * Tant que la liste est vide, la partie « Ils l'utilisent » n'apparaît nulle part sur le site.
- * Aperçu de la mise en page avec des exemples, en local seulement : /apercu/temoignages.
+ * La partie « Ils l'utilisent » est toujours sur le site (accueil, Réalisations, page de chaque logiciel) :
+ * un logiciel sans partenaire affiche « Premiers noms à venir », et le « Merci » annonce les témoignages
+ * tant qu'aucun n'est publié. Il suffit d'ajouter une entrée ici pour qu'elle prenne sa place.
+ * Aperçu de la partie remplie, avec des exemples, en local seulement : /apercu/temoignages.
  */
 
 /** Les logiciels de nos réalisations, par leur adresse (src/content/projects.ts). */
@@ -21,4 +23,8 @@ export type Partner = {
   testimonial?: { quote: string; author?: string; role?: string };
 };
 
-export const partners: readonly Partner[] = [];
+export const partners: readonly Partner[] = [
+  // Ces deux clients étaient déjà cités sur le site (« Utilisé par … »), avec leur accord.
+  { name: "diaby’s shop", product: "boutikflow" },
+  { name: "Pharmacie Médine", product: "ordivex" },
+];
