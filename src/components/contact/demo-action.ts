@@ -13,7 +13,7 @@ export async function sendDemo(_previous: DemoState, formData: FormData): Promis
   const id = Date.now();
   const values = readDemoValues(formData);
   // À un robot, on répond comme si tout allait bien.
-  if (looksLikeBot(formData, id)) return { status: "sent", id, delivered: true, product: values.product };
+  if (looksLikeBot(formData)) return { status: "sent", id, delivered: true, product: values.product };
 
   const errors = validateDemo(values);
   if (Object.keys(errors).length > 0) return { status: "invalid", id, values, errors };

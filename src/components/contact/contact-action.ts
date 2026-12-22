@@ -12,7 +12,7 @@ import { deliverRequest, looksLikeBot } from "./delivery";
 export async function sendContact(_previous: ContactState, formData: FormData): Promise<ContactState> {
   const id = Date.now();
   // À un robot, on répond comme si tout allait bien.
-  if (looksLikeBot(formData, id)) return { status: "sent", id, delivered: true };
+  if (looksLikeBot(formData)) return { status: "sent", id, delivered: true };
 
   const read = readValues(formData);
   // La référence vient d'un champ caché : seul le nom d'une vraie réalisation est retenu.

@@ -36,6 +36,8 @@ Le site a deux formulaires en trois étapes : « Démarrer un projet » (`/conta
 
 Pour Gmail, `SMTP_PASS` est un mot de passe d'application Google (16 lettres), créé une fois la validation en deux étapes activée sur le compte. Après l'avoir collé, relancez le serveur. Sans ces réglages, aucun e-mail ne part : le formulaire propose alors d'envoyer la demande sur WhatsApp, déjà rédigée.
 
+Un message attendu n'arrive pas ? Le site écarte les demandes envoyées par des robots : un champ invisible rempli, ou trois étapes remplies en moins de 2,5 secondes. Chacune laisse une ligne « Demande ignorée, robot probable » dans les journaux du serveur (sur Vercel : onglet Logs), sans aucune donnée du visiteur.
+
 ### Montrer le site à l'équipe (Vercel)
 
 Le site peut être publié sur Vercel, à une adresse en `….vercel.app`. Cette adresse n'est pas référencée par les moteurs de recherche (`next.config.ts`) : seul le vrai domaine le sera.

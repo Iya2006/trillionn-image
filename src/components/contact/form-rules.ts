@@ -35,6 +35,13 @@ export const PERSON_MESSAGES = {
   },
 } as const;
 
+/**
+ * Pièges à robots, lus par le serveur (delivery.ts) : un champ invisible qui doit rester vide, et le temps passé
+ * sur le formulaire, en millisecondes. Le nom du champ est neutre exprès : sous un nom comme « website », un
+ * gestionnaire de mots de passe pourrait le remplir, et la demande d'un vrai client serait ignorée.
+ */
+export const BOT_FIELDS = { trap: "cf_note", elapsed: "cf_elapsed" } as const;
+
 /** Message d'erreur du nom, d'après l'état de validité calculé par le navigateur. */
 export function nameMessage(validity: ValidityState): string {
   if (validity.valueMissing) return PERSON_MESSAGES.name.missing;

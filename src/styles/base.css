@@ -138,8 +138,8 @@
     flex: none;
   }
 
-  /* Très petit téléphone : un libellé trop long passe à la ligne au lieu de sortir de l'écran. */
-  @media (width < 22.5rem) {
+  /* Téléphone : un libellé trop long pour sa place passe à la ligne au lieu de sortir de son cadre. */
+  @media (width < 30rem) {
     .btn {
       text-align: start;
       white-space: normal;

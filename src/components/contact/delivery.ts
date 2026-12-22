@@ -2,6 +2,7 @@ import "server-only";
 
 import { whatsappHref } from "@/config/site";
 import { describeError, mailSettings, sendRequestEmail, type RequestEmail } from "./contact-mail";
+import { BOT_FIELDS } from "./form-rules";
 
 /**
  * La transmission d'une demande (projet ou démonstration) par les voies configurées
@@ -11,14 +12,21 @@ import { describeError, mailSettings, sendRequestEmail, type RequestEmail } from
  * La demande est partie dès qu'une voie l'a acceptée.
  */
 
-/** En dessous de ce délai entre l'affichage et l'envoi, c'est un robot qui remplit le formulaire. */
+/** Trois étapes remplies en moins de temps : c'est un robot. */
 const MIN_FILL_MS = 2500;
 
-/** Pièges à robots : le champ invisible rempli, ou un envoi trop rapide. */
-export function looksLikeBot(formData: FormData, now: number): boolean {
-  const trap = formData.get("website");
-  const startedAt = Number(formData.get("startedAt"));
-  return (typeof trap === "string" && trap !== "") || (startedAt > 0 && now - startedAt < MIN_FILL_MS);
+/**
+ * Pièges à robots : le champ invisible rempli, ou un envoi trop rapide (sans JavaScript, le temps n'est pas
+ * mesuré et ne compte pas). La demande ignorée laisse une trace dans les journaux du serveur, sans aucune
+ * donnée du visiteur : c'est là qu'il faut regarder si un message attendu n'arrive pas.
+ */
+export function looksLikeBot(formData: FormData): boolean {
+  const trapped = Boolean(formData.get(BOT_FIELDS.trap));
+  const elapsed = formData.get(BOT_FIELDS.elapsed);
+  const tooFast = elapsed !== null && Number(elapsed) < MIN_FILL_MS;
+  if (!trapped && !tooFast) return false;
+  console.warn(`[contact] Demande ignorée, robot probable : ${trapped ? "champ invisible rempli" : `remplie en ${Number(elapsed)} ms`}.`);
+  return true;
 }
 
 export type Delivery =

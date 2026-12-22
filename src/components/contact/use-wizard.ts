@@ -5,11 +5,38 @@ import type { Control } from "./form-errors";
 
 type FocusTarget = HTMLElement | "heading";
 
+/** Amène un élément au milieu de l'écran, sauf s'il est déjà visible en entier sous l'en-tête fixe. */
+function showInView(element: Element) {
+  const { top, bottom } = element.getBoundingClientRect();
+  const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  if (top < header || bottom > window.innerHeight) element.scrollIntoView({ block: "center" });
+}
+
+/**
+ * Donne le focus à une réponse du serveur (confirmation, alerte) et l'amène à l'écran. Le focus ne suffit pas :
+ * sur iPhone, la page ne défile pas jusqu'à un titre, et « Merci » resterait caché au-dessus de l'écran.
+ */
+export function focusAnswer(element: HTMLElement | null, area: Element | null | undefined = element) {
+  element?.focus({ preventScroll: true });
+  if (area) showInView(area);
+}
+
+/**
+ * Place le focus sur un champ à corriger. Le message d'une liste de choix se trouve sous la liste : c'est lui
+ * qu'on montre, alors que le navigateur remonterait au premier choix en le laissant hors de vue.
+ */
+function focusControl(control: HTMLElement) {
+  const choices = control.matches("[type=radio]") ? control.closest(".wz-group") : null;
+  control.focus({ preventScroll: choices !== null });
+  // Le message n'est dans la page qu'au prochain affichage.
+  if (choices) requestAnimationFrame(() => showInView(choices.querySelector(".cf-error") ?? control));
+}
+
 /** Place le focus sur un champ, par son nom (pour un groupe de boutons radio, sur le premier). */
 export function focusField(form: HTMLFormElement | null, name: string) {
   const item = form?.elements.namedItem(name);
   const control = item instanceof RadioNodeList ? item[0] : item;
-  if (control instanceof HTMLElement) control.focus();
+  if (control instanceof HTMLElement) focusControl(control);
 }
 
 /*
@@ -71,7 +98,7 @@ export function useWizard(count: number, onLeave: (form: HTMLFormElement) => voi
     if (!target || !form) return;
     pendingFocus.current = null;
     if (target !== "heading") {
-      target.focus();
+      focusControl(target);
       return;
     }
     form.querySelector<HTMLElement>(`[data-step="${step}"] [data-step-heading]`)?.focus({ preventScroll: true });
@@ -86,7 +113,7 @@ export function useWizard(count: number, onLeave: (form: HTMLFormElement) => voi
   /** Affiche une étape ; son titre (ou le champ donné) reçoit le focus. */
   const go = (index: number, target: FocusTarget = "heading") => {
     if (index === step) {
-      if (target !== "heading") target.focus();
+      if (target !== "heading") focusControl(target);
       return;
     }
     if (formRef.current) onLeave(formRef.current);
@@ -126,7 +153,7 @@ export function useWizard(count: number, onLeave: (form: HTMLFormElement) => voi
   /** Étape suivante si les champs de celle-ci sont valides ; sinon, le premier à corriger reçoit le focus. */
   const next = (checkAll: (controls: Control[]) => Control | null) => {
     const invalid = checkAll(controlsOf(step));
-    if (invalid) invalid.focus();
+    if (invalid) focusControl(invalid);
     else go(Math.min(step + 1, count - 1));
   };
 

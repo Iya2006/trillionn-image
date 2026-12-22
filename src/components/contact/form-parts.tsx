@@ -1,11 +1,11 @@
 "use client";
 
-import type { ReactNode, RefObject } from "react";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { BrandIcon } from "@/components/ui/brand-icons";
 import { AlertIcon, ArrowRightIcon, ArrowUpRightIcon, CheckIcon, SpinnerIcon } from "@/components/ui/icons";
 import type { StyleWithVars } from "@/lib/css";
 import type { FieldBind } from "./form-errors";
-import { EMAIL_PATTERN, PERSON_LIMITS, PHONE_PATTERN } from "./form-rules";
+import { BOT_FIELDS, EMAIL_PATTERN, PERSON_LIMITS, PHONE_PATTERN } from "./form-rules";
 
 /**
  * Les pièces communes aux deux assistants (« Démarrer un projet » et « Demander une démonstration ») :
@@ -373,18 +373,43 @@ export function ConsentField({ uid, values, errors, bind }: PersonProps) {
   );
 }
 
-/** Pièges à robots : un champ invisible, ignoré au clavier, et l'heure d'affichage du formulaire. */
-export function BotTrap({ startedRef }: { startedRef: RefObject<HTMLInputElement | null> }) {
+/**
+ * Pièges à robots : un champ invisible, ignoré au clavier et par les gestionnaires de mots de passe, et le temps
+ * passé sur le formulaire. Ce temps est mesuré du début à la fin par l'appareil du visiteur : comparer son
+ * heure à celle du serveur ferait passer pour un robot un téléphone qui avance de quelques secondes.
+ */
+export function BotTrap() {
+  const trapRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const form = trapRef.current?.form;
+    if (!form) return;
+    const shownAt = performance.now();
+    // Au moment où le navigateur rassemble les réponses, on y joint le temps écoulé depuis l'affichage.
+    const onFormData = (event: FormDataEvent) => {
+      event.formData.set(BOT_FIELDS.elapsed, String(Math.round(performance.now() - shownAt)));
+    };
+    form.addEventListener("formdata", onFormData);
+    return () => form.removeEventListener("formdata", onFormData);
+  }, []);
+
   return (
-    <>
-      <div className="cf-trap" aria-hidden="true">
-        <label>
-          Ne pas remplir
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
-      <input ref={startedRef} type="hidden" name="startedAt" />
-    </>
+    <div className="cf-trap" aria-hidden="true">
+      <label>
+        Ne pas remplir
+        <input
+          ref={trapRef}
+          type="text"
+          name={BOT_FIELDS.trap}
+          tabIndex={-1}
+          autoComplete="off"
+          data-1p-ignore=""
+          data-bwignore=""
+          data-form-type="other"
+          data-lpignore="true"
+        />
+      </label>
+    </div>
   );
 }
 

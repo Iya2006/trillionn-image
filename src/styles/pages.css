@@ -607,8 +607,10 @@
       gap: 0.4em;
       padding-inline-start: 1.15rem;
       font-size: 0.9375rem;
-      text-align: start;
-      white-space: normal;
+    }
+
+    .cb-actions .btn-veil {
+      padding-inline-end: 1.15rem;
     }
 
     .cb-actions .btn-arrow,

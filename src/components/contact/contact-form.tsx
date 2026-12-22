@@ -45,7 +45,7 @@ import {
   type Choice,
   type HeadingLevel,
 } from "./form-parts";
-import { focusField, useWizard } from "./use-wizard";
+import { focusAnswer, focusField, useWizard } from "./use-wizard";
 
 const INITIAL: ContactState = { status: "idle" };
 
@@ -97,7 +97,6 @@ export function ContactForm({ initial, level = 3 }: ContactFormProps) {
   const [recap, setRecap] = useState<ContactValues | null>(null);
 
   const uid = useId();
-  const startedRef = useRef<HTMLInputElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
 
@@ -131,16 +130,11 @@ export function ContactForm({ initial, level = 3 }: ContactFormProps) {
       const first = contactFields.find((field) => state.errors[field]);
       if (first) focusField(formRef.current, first);
     } else if (state.status === "sent") {
-      doneRef.current?.focus();
+      focusAnswer(doneRef.current, doneRef.current?.closest(".cf-done"));
     } else if (state.status === "error") {
-      alertRef.current?.focus();
+      focusAnswer(alertRef.current);
     }
   }, [state, formRef]);
-
-  // Horodatage du formulaire affiché (piège à robots). Remis à chaque nouvel affichage.
-  useEffect(() => {
-    if (!sent && startedRef.current) startedRef.current.value = String(Date.now());
-  }, [sent]);
 
   const onNext = () => wizard.next(checkAll);
 
@@ -295,7 +289,7 @@ export function ContactForm({ initial, level = 3 }: ContactFormProps) {
         <ConsentField uid={uid} values={values} errors={errors} bind={bind} />
       </div>
 
-      <BotTrap startedRef={startedRef} />
+      <BotTrap />
 
       {/* Envoi impossible : la demande, déjà rédigée, peut partir sur WhatsApp. */}
       {state.status === "error" && (
