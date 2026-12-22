@@ -134,6 +134,18 @@
     padding-inline-end: 0.4rem;
   }
 
+  .btn > svg {
+    flex: none;
+  }
+
+  /* Très petit téléphone : un libellé trop long passe à la ligne au lieu de sortir de l'écran. */
+  @media (width < 22.5rem) {
+    .btn {
+      text-align: start;
+      white-space: normal;
+    }
+  }
+
   .btn-dark {
     background: var(--nuit);
     color: var(--blanc);
@@ -221,6 +233,7 @@
   .btn-meta {
     font-size: 0.875em;
     font-weight: 500;
+    white-space: nowrap;
     opacity: 0.72;
   }
 

@@ -145,10 +145,9 @@
 
   /* ---------- Les choix ---------- */
 
+  /* Un bloc simple, pas une grille : dans un fieldset en grille, Safari 16 coupe la légende à chaque mot. */
   .wz-group {
-    display: grid;
     min-width: 0;
-    gap: 0.65rem;
     margin: 0;
     padding: 0;
     border: 0;
@@ -157,6 +156,10 @@
   .wz-group > legend {
     margin-bottom: 0.65rem;
     padding: 0;
+  }
+
+  .wz-group > .wz-options + * {
+    margin-top: 0.65rem;
   }
 
   .wz-options {

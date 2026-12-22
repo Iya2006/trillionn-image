@@ -271,6 +271,10 @@
   }
 
   @container (width < 24rem) {
+    .ct-channel {
+      gap: 0.6rem;
+    }
+
     .ct-copy {
       justify-content: center;
       width: 2.5rem;
@@ -287,7 +291,9 @@
     }
   }
 
+  /* L'adresse rétrécit un peu pour tenir sur une ligne dès 360 px ; plus étroit, elle se coupe avant le @. */
   a.ct-channel-value[href^="mailto:"] {
+    font-size: clamp(0.875rem, 5.2cqi, 1rem);
     white-space: normal;
     overflow-wrap: anywhere;
   }

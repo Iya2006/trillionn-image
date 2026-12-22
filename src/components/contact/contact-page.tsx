@@ -59,7 +59,10 @@ export function ContactPage({ project }: { project?: Project }) {
           ) : (
             <>
               <h1 id="pg-title" className="pg-title">
-                <span>Racontez-nous tout.</span> <span>Le reste, c’est notre métier.</span>
+                <span>
+                  <span className="whitespace-nowrap">Racontez-nous</span> tout.
+                </span>{" "}
+                <span>Le reste, c’est notre métier.</span>
               </h1>
               <p className="pg-lead">
                 Un site, une application, un logiciel, une automatisation ou un film&#8239;: décrivez votre projet en

@@ -40,6 +40,8 @@ export function ContactBlock({
 }: ContactBlockProps) {
   const whatsapp = whatsappHref(whatsappText);
   const headingId = id ? `${id}-title` : "ct-title";
+  /** Les deux moitiés de l'adresse : trop longue pour la ligne, elle se coupe avant le @. */
+  const [mailUser, mailDomain] = site.email.split("@");
 
   return (
     <section
@@ -105,7 +107,8 @@ export function ContactBlock({
                 <span className="ct-channel-text">
                   <span className="ct-channel-label">E-mail</span>
                   <a className="ct-channel-value" href={`mailto:${site.email}`}>
-                    {site.email}
+                    {mailUser}
+                    <wbr />@{mailDomain}
                   </a>
                 </span>
                 <CopyButton text={site.email} label="Copier l’adresse e-mail" />
