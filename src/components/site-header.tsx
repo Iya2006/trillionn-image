@@ -18,8 +18,9 @@ const PANEL_ID = "menu-services";
 /**
  * Safari 16 (iPhone 8 et X) ne connaît pas les popovers : le menu et le panneau s'y ouvrent par l'attribut
  * data-open (voir header.css). Partout ailleurs, le navigateur gère l'ouverture et la fermeture.
+ * Le sélecteur est vérifié aussi : là où il manque, matches(":popover-open") échoue et emporte toute la page.
  */
-const supportsPopover = () => "popover" in HTMLElement.prototype;
+const supportsPopover = () => "popover" in HTMLElement.prototype && CSS.supports("selector(:popover-open)");
 
 /** Ferme un popover ouvert ; sans effet s'il est déjà fermé. */
 function hide(panel: HTMLElement | null) {

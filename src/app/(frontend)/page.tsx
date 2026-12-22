@@ -6,6 +6,7 @@ import { Process } from "@/components/process/process";
 import { Projects } from "@/components/projects/projects";
 import { Services } from "@/components/services/services";
 import { site } from "@/config/site";
+import { siteUrl } from "@/config/site-url";
 import { services } from "@/content/services";
 
 /** Pages de réseaux déjà ouvertes : les autres n'ont pas encore d'adresse. */
@@ -17,8 +18,8 @@ const organization = {
   "@type": "Organization",
   name: site.name,
   legalName: `${site.legal.company} ${site.legal.form}`,
-  url: site.url,
-  logo: new URL("/brand/logo-full.png", site.url).toString(),
+  url: siteUrl,
+  logo: new URL("/brand/logo-full.png", siteUrl).toString(),
   description: site.description,
   email: site.email,
   telephone: site.phones[0],

@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Page introuvable (erreur 404) et page en panne : une nuit d'éclipse. L'étincelle
+   du logo passe derrière le X, qui ne se voit plus qu'à contre-jour.
+   ========================================================================== */
+
+@layer components {
+  /* Comme l'en-tête des autres pages, la section remonte sous la barre flottante. */
+  .nf {
+    --focus: var(--or);
+    overflow: clip;
+    margin-top: calc(-1 * var(--header-h));
+    padding-block: calc(var(--header-h) + clamp(0.5rem, 3vw, 2rem)) clamp(3.5rem, 2rem + 5vw, 6rem);
+    background: var(--abysse);
+    color: var(--blanc);
+  }
+
+  /* Le site entier est tombé en panne (global-error.tsx) : ni en-tête ni pied de page, l'éclipse prend l'écran. */
+  .nf-alone > .nf {
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    margin-top: 0;
+    padding-block: 2rem;
+  }
+
+  .nf-grid {
+    display: grid;
+    gap: clamp(0.5rem, 3vw, 1.5rem) clamp(2rem, 4vw, 5rem);
+    align-items: center;
+  }
+
+  /* Téléphone : le dessin au-dessus du texte, assez petit pour que « Retour à l'accueil » reste visible
+     sans défiler, même avec les barres du navigateur. */
+  .nf-eclipse {
+    width: min(100%, 17rem, 32svh);
+    height: auto;
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  @media (width >= 40rem) {
+    .nf-eclipse {
+      width: min(100%, 22rem, 40svh);
+    }
+  }
+
+  @media (width >= 60rem) {
+    .nf-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    }
+
+    .nf-eclipse {
+      order: 1;
+      width: min(100%, 72svh);
+    }
+  }
+
+  .nf-title {
+    font-size: clamp(2.5rem, 1.1rem + 4.6vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .nf-title > span {
+    display: block;
+  }
+
+  .nf-title > span + span {
+    color: var(--or);
+  }
+
+  .nf-text {
+    max-width: 32rem;
+    margin-top: 1.5rem;
+    font-size: var(--text-lead);
+    line-height: 1.55;
+    color: var(--ardoise-clair);
+    text-wrap: pretty;
+  }
+
+  /* D'un seul tenant : « écrivez-nous » ne se coupe pas au trait d'union. */
+  .nf-text a {
+    white-space: nowrap;
+    color: var(--blanc);
+    text-decoration-color: var(--or);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  /* Téléphone : les boutons l'un sous l'autre, à la même largeur, comme dans le bandeau de fin de page. */
+  @media (width < 30rem) {
+    .nf-actions {
+      display: grid;
+    }
+
+    .nf-actions .btn {
+      justify-content: start;
+    }
+
+    .nf-actions .btn-arrow {
+      margin-inline-start: auto;
+    }
+  }
+
+  /* ---------- L'éclipse ---------- */
+
+  .nf-eclipse :is(.nf-halo, .nf-star, .nf-spark) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* L'étincelle a quitté le devant du X. */
+  .nf-spark {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nf-spark {
+      animation: nf-slip 0.75s var(--ease-in-out) 0.45s backwards;
+    }
+
+    .nf-halo {
+      animation: nf-dawn 1.8s var(--ease-out-expo) 1s backwards;
+    }
+
+    .nf-star {
+      animation: nf-burst 1.5s var(--ease-out-expo) 1s backwards;
+    }
+
+    .nf-rim {
+      animation: nf-light 1.2s var(--ease-out) 1s backwards;
+    }
+  }
+
+  @keyframes nf-slip {
+    from {
+      opacity: 1;
+    }
+
+    70% {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+      scale: 0;
+    }
+  }
+
+  @keyframes nf-dawn {
+    from {
+      opacity: 0;
+      scale: 0.3;
+    }
+  }
+
+  @keyframes nf-burst {
+    from {
+      rotate: -45deg;
+      scale: 0;
+    }
+  }
+
+  @keyframes nf-light {
+    from {
+      opacity: 0;
+    }
+  }
+}

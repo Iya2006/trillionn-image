@@ -1,6 +1,6 @@
 /**
  * Configuration centrale du site TrillionX.
- * Les informations encore vides (liens des réseaux, RCCM, NIF, hébergeur) ou marquées « À VALIDER »
+ * Les informations encore vides (liens des réseaux, RCCM, NIF) ou marquées « À VALIDER »
  * sont provisoires : les remplacer ici suffit, elles sont reprises partout sur le site.
  */
 
@@ -34,8 +34,8 @@ const socials: Social[] = [
 export const site = {
   name: "TrillionX",
   /**
-   * Nom de domaine choisi par TrillionX le 19 décembre 2026 (référencement, aperçus de partage).
-   * Le site n'est pas encore hébergé ; à la mise en ligne, www.trillionx.com redirigera ici.
+   * Nom de domaine choisi par TrillionX le 19 décembre 2026. Il n'est pas encore relié au site : en ligne,
+   * l'adresse utilisée est celle de Vercel (voir site-url.ts). Une fois relié, www.trillionx.com redirigera ici.
    */
   url: "https://trillionx.com",
   tagline: "Sites web, applications, logiciels de gestion, automatisation et motion design.",
@@ -82,10 +82,10 @@ export const site = {
     address: ["Kipé Centre Émetteur", "Commune de Ratoma", "Conakry, Guinée"],
     /** Responsable de la publication. */
     director: { name: "Alseny Camara", role: "gérant" },
-    /** Hébergeur du site (nom et adresse) : connu à la mise en ligne. Vide = « précisé à la mise en ligne ». */
-    host: "",
+    /** Hébergeur du site, nom et adresse (d'après vercel.com/legal/privacy-notice, décembre 2026). Vide = « précisé à la mise en ligne ». */
+    host: "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis",
     /** Dernière mise à jour des pages légales. */
-    updated: "19 décembre 2026",
+    updated: "22 décembre 2026",
   },
 };
 

@@ -8,12 +8,12 @@ Cette branche (`IYA-plateforme`) reconstruit le site en plateforme dynamique. La
 
 | Étape | Contenu | État |
 | --- | --- | --- |
-| 1 | Direction artistique et page d'accueil animée | En validation |
+| 1 | Direction artistique et page d'accueil animée | Fait |
 | 2 | Base de données PostgreSQL et Payload CMS (administration sur `/admin`) | À venir |
-| 3 | Toutes les pages et transitions | À venir |
-| 4 | Commentaires, avis clients, formulaire de contact | À venir |
-| 5 | Tests, accessibilité, performance, sécurité | À venir |
-| 6 | Mise en ligne (Docker, HTTPS, sauvegardes) | À venir |
+| 3 | Toutes les pages : accueil, services, réalisations, contact, démonstration, pages légales | Fait |
+| 4 | Formulaires, avis clients, commentaires | Formulaires et partie partenaires : fait. Commentaires : avec l'administration |
+| 5 | Tests, accessibilité, performance, sécurité | Fait pour le site, à refaire avec l'administration |
+| 6 | Mise en ligne (nom de domaine, HTTPS, sauvegardes) | En ligne sur Vercel, nom de domaine à relier |
 
 La direction artistique est décrite dans [docs/direction-artistique.md](docs/direction-artistique.md).
 
@@ -40,7 +40,7 @@ Un message attendu n'arrive pas ? Le site écarte les demandes envoyées par des
 
 ### Montrer le site à l'équipe (Vercel)
 
-Le site peut être publié sur Vercel, à une adresse en `….vercel.app`. Cette adresse n'est pas référencée par les moteurs de recherche (`next.config.ts`) : seul le vrai domaine le sera.
+Le site peut être publié sur Vercel, à une adresse en `….vercel.app`. Cette adresse n'est pas référencée par les moteurs de recherche (`next.config.ts`) : seul le vrai domaine le sera. Les liens de partage utilisent l'adresse de Vercel, puis d'eux-mêmes le nom de domaine, dès qu'il est relié au projet (`src/config/site-url.ts`).
 
 ```bash
 npx vercel login         # une fois, connexion au compte Vercel
@@ -66,19 +66,22 @@ Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses
 | Le détail d'une réalisation, d'après sa brochure (BoutikFlow, OrdiveX, SmartSchool) | `src/content/details/` (un fichier par logiciel), captures dans `public/realisations/<logiciel>/` |
 | La fiche PDF qu'on télécharge depuis la page d'un logiciel | dossier `public/fiches/` ; son nom et son poids affiché se règlent dans `brochure` du fichier de détail |
 | Les captures principales d'une réalisation (grande capture, téléphone, film) | `src/content/projects.ts`, images dans `public/realisations/` |
-| Les partenaires qui utilisent nos logiciels, et leurs témoignages | `src/content/partners.ts`, logos dans `public/partenaires/`. La section reste cachée tant que la liste est vide ; aperçu avec des exemples sur http://localhost:3000/apercu/temoignages (en local seulement) |
+| Les partenaires qui utilisent nos logiciels, et leurs témoignages | `src/content/partners.ts`, logos dans `public/partenaires/`. La partie est toujours visible : un logiciel sans partenaire affiche « Premiers noms à venir », et les témoignages sont annoncés tant qu'aucun n'est publié. Aperçu de la partie remplie, avec des exemples, sur http://localhost:3000/apercu/temoignages (avec `npm run dev` seulement) |
 | Les questions du formulaire de projet | `src/components/contact/contact-schema.ts`, tranches de budget dans `src/config/site.ts` |
 | Les questions du formulaire de démonstration, logiciel par logiciel | `src/components/contact/demo-schema.ts` |
 | Les étapes de la méthode | `src/content/process.ts` |
 | Les questions fréquentes | `src/content/faq.ts` |
 | Les outils sous le film de l'accueil | `src/content/tools.ts` |
 | Couleurs, typographie, rythmes d'animation | `src/styles/tokens.css` |
+| La page affichée quand une adresse n'existe pas (erreur 404) | `src/app/(frontend)/not-found.tsx` |
+| L'écran affiché si une page tombe en panne dans le navigateur | `src/components/not-found/incident.tsx` |
+| L'image et le texte affichés quand on partage le lien du site (WhatsApp, Facebook) | `public/og.png` (1200 × 630 pixels, moins de 300 Ko), texte dans `src/config/site.ts` (`description`) |
 | Images et logos du site | dossier `public/` |
 | Le logo à envoyer ou imprimer (SVG, PNG, photos de profil) | dossier `logo/`, voir `logo/LISEZ-MOI.md` |
 
 À l'étape 2, ces contenus passeront dans l'administration : plus besoin de toucher au code pour publier.
 
-Les valeurs encore à fournir sont vides ou marquées `À VALIDER` dans `src/config/site.ts` : liens des réseaux sociaux, numéros RCCM et NIF, hébergeur, tranches de budget au-delà de 10 millions (le minimum de 8 millions est fixé).
+Les valeurs encore à fournir sont vides ou marquées `À VALIDER` dans `src/config/site.ts` : liens des réseaux sociaux, numéros RCCM et NIF, tranches de budget au-delà de 10 millions (le minimum de 8 millions est fixé).
 
 ## Branches
 

@@ -720,7 +720,8 @@
         justify-self: center;
       }
 
-      /* Les onglets : l'étape en cours est foncée, sa barre se remplit. */
+      /* Les onglets : l'étape en cours est foncée, son numéro bleu, et sa barre se remplit.
+         Les autres sont en ardoise : plus discrètes, mais toujours lisibles (5,9:1). */
       .pc-tabs {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -731,26 +732,29 @@
       }
 
       .pc-tab {
+        --range: contain var(--a) contain var(--d);
         display: grid;
         gap: 0.2rem;
         font-size: 0.8125rem;
         font-weight: 600;
-        opacity: 0.42;
+        color: var(--ardoise);
         animation: pc-on auto linear none;
         animation-timeline: --pc;
-        animation-range: contain var(--a) contain var(--d);
+        animation-range: var(--range);
       }
 
       .pc-tab:first-child {
-        animation-range: cover 0% contain var(--d);
+        --range: cover 0% contain var(--d);
       }
 
       .pc-tab:last-child {
-        animation-range: contain var(--a) cover 100%;
+        --range: contain var(--a) cover 100%;
       }
 
       .pc-tab-n {
-        color: var(--accent);
+        animation: pc-on-n auto linear none;
+        animation-timeline: --pc;
+        animation-range: var(--range);
       }
 
       .pc-tab-bar {
@@ -758,7 +762,7 @@
         height: 3px;
         margin-top: 0.45rem;
         border-radius: 3px;
-        background: var(--nuit);
+        background: currentColor;
         transform-origin: 0 50%;
         animation: pc-grow auto linear both;
         animation-timeline: --pc;
@@ -895,7 +899,14 @@
 @keyframes pc-on {
   from,
   to {
-    opacity: 1;
+    color: var(--nuit);
+  }
+}
+
+@keyframes pc-on-n {
+  from,
+  to {
+    color: var(--accent);
   }
 }
 

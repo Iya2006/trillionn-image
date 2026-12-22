@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { site } from "@/config/site";
+import { siteUrl } from "@/config/site-url";
 import "./globals.css";
 
 /** Titres et texte courant : une seule famille, comme un studio qui signe tout. */
@@ -25,7 +26,7 @@ const gochiHand = Gochi_Hand({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${site.name} | Sites web, applications, logiciels, automatisation et motion design`,
     template: `%s | ${site.name}`,
@@ -36,8 +37,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: site.locale,
     siteName: site.name,
-    url: "/",
-    images: ["/og.png"],
+    // Pas de « url » : chaque page partagée garde sa propre adresse (ici, toutes annonceraient l'accueil).
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "TrillionX. Faites décoller votre entreprise." }],
   },
   twitter: { card: "summary_large_image" },
   icons: {

@@ -1,6 +1,6 @@
 # Direction artistique TrillionX
 
-Version 3.1, 19 décembre 2026 (nuit). Référence pour le site et pour tous les supports : vidéos, présentations, réseaux sociaux.
+Version 3.2, 22 décembre 2026. Référence pour le site et pour tous les supports : vidéos, présentations, réseaux sociaux.
 
 La version 2 gardait l'idée et les couleurs de la version 1 (15 décembre 2026) et changeait la présentation : fond porcelaine, cartes blanches, un seul bleu pour le texte en couleur et une seule police pour les titres et le texte. La version 3 ajoute un sixième métier, l'automatisation et le CRM, harmonise les boutons, anime l'accroche de l'accueil et crée les pages Réalisations et Contact. Le niveau de finition visé est celui d'andromis.fr. Ce site sert d'exemple de qualité, pas de modèle à copier (voir `docs/analyse-andromis.md`).
 
@@ -55,7 +55,7 @@ Les réalisations gardent les couleurs de chaque produit (BoutikFlow, OrdiveX, S
 - **Instrument Sans, pour les titres et le texte.** Police variable. Titres en graisse 600 à 650, avec un interlettrage resserré (−0,045 em pour les grands titres). Texte en 400, boutons en 600. Anybody, la police des titres de la version 1, n'est plus utilisée.
 - **Les titres de section tiennent en deux phrases courtes**, une par ligne. La seconde est en bleu accent, comme le titre d'accueil. Exemples : « Six métiers. / Tout est fait maison. », « Des preuves. / Pas des promesses. », « Du premier échange / à la mise en ligne. », « Ils tournent déjà. / À vous de jouer. ». On colore toujours une phrase entière, jamais un mot isolé.
 - **Typographie française.** Une espace insécable précède le deux-points ; une espace fine insécable précède « ; », « ! » et « ? » et se place à l'intérieur des guillemets. Aucun signe ne se retrouve seul en début de ligne.
-- **Gochi Hand, pour l'écriture à la main.** Réservée aux illustrations : les légendes des cartes du pied de page et les post-it de l'illustration de la méthode. Jamais pour un titre, un bouton ou le texte courant. Elle n'est pas préchargée : elle ne retarde pas l'affichage du haut de la page.
+- **Gochi Hand, pour l'écriture à la main.** Réservée aux illustrations : les légendes des cartes du pied de page et les post-it de l'illustration de la méthode. Le « Merci » des partenaires est un dessin (un tracé), pas une police. Jamais pour un titre, un bouton ou le texte courant. Elle n'est pas préchargée : elle ne retarde pas l'affichage du haut de la page.
 - Les polices sont téléchargées une fois, à la construction du site, puis servies par notre propre serveur. Le visiteur ne contacte pas Google. Des polices de secours calibrées évitent que la page saute pendant le chargement.
 - Échelle fluide, qui s'adapte à l'écran :
 
@@ -125,6 +125,16 @@ La section reste à l'écran pendant que le visiteur fait défiler. Les quatre �
 
 Les projets se superposent au défilement ; la carte précédente recule doucement. Les films s'ouvrent dans une fenêtre, avec le son, à la demande du visiteur.
 
+### Les partenaires : l'étincelle écrit « Merci »
+
+À gauche, qui utilise quel logiciel ; à droite, une affiche au bleu accent où l'étincelle du logo écrit « Merci » d'un seul trait, à la main, puis bondit pour devenir le point du « i ». Le trait est doré derrière elle, puis blanc. L'entrée ne joue qu'une fois ; au survol, l'étincelle pivote. Sur la page d'un logiciel, l'affiche prend les couleurs du produit. « Merci » est la voix de TrillionX, pas une citation : les témoignages des partenaires viennent en dessous, avec leurs guillemets et leur signature.
+
+La partie est toujours présente. Un logiciel sans partenaire porte « Premiers noms à venir » dans un contour pointillé, comme les réseaux sociaux à venir, et l'affiche annonce les témoignages. Aucun nom ni témoignage n'est inventé pour remplir.
+
+### La page introuvable : l'éclipse
+
+Une adresse inconnue mène à une nuit d'éclipse : « Cette page s'est éclipsée. / Pas nous. » L'étincelle quitte le devant du X, passe derrière lui, et sa lumière jaillit par ses quatre creux. Le X ne se voit plus qu'à contre-jour, bordé d'or. L'entrée ne joue qu'une fois ; avec les animations réduites, l'éclipse est déjà là. Si une page tombe en panne dans le navigateur, la même éclipse le dit : « Courte éclipse. / La lumière revient. », avec un bouton pour recharger et un lien WhatsApp.
+
 ### Les pages Réalisations et Contact
 
 Sur la page Réalisations, les écrans des trois logiciels, inclinés comme sur un bureau, sont distribués un à un à côté du titre. Les filtres par secteur (commerce, santé, éducation) ne gardent que les cartes du secteur choisi. En bas de page, les six rubans des métiers se dessinent et rejoignent l'étincelle au rythme du défilement. La page Contact met le formulaire à l'écran dès l'arrivée, à côté des étapes et des moyens de nous joindre.
@@ -154,6 +164,8 @@ En bas du bandeau, le mot TRILLIONX occupe toute la largeur, posé sur le filet 
 | Carte du pied de page | 0,62 s pour se soulever ; à l'entrée, 0,78 s, avec 95 ms d'écart entre deux cartes | Sortie douce |
 | Enveloppe | 0,55 s | Léger rebond |
 | Signal de l'automatisation (pied de page) | 1,4 s par passage, 0,18 s d'écart entre les branches | Linéaire |
+| « Merci » des partenaires | 2,6 s : 1,75 s pour écrire, 0,5 s de bond, puis l'étincelle s'allume | Départ et arrivée en douceur |
+| Éclipse de la page introuvable | 2,8 s : l'étincelle se retire en 0,75 s, puis la lumière jaillit | Accélération puis freinage, puis sortie exponentielle |
 | Bouton WhatsApp | 0,35 s pour apparaître, 0,3 s pour se retirer | Sortie douce |
 | Lettres du grand mot | 1 s à l'entrée, avec 60 ms d'écart ; 0,5 s au survol | Sortie exponentielle, puis sortie douce |
 | Parcours de la méthode | Suit le défilement : environ 70 % de hauteur d'écran par étape | Linéaire |
