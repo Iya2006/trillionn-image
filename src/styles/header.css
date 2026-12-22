@@ -268,12 +268,14 @@
     display: none;
   }
 
+  /* Une seule colonne : sans ces deux règles, la liste garderait les colonnes du grand panneau. */
+  .nav-list[popover] .mega-in {
+    display: block;
+  }
+
   .nav-list[popover] .mega-list {
-    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.125rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   .nav-list[popover] .mega-link {
@@ -292,6 +294,11 @@
 
   .nav-list[popover] .mega-foot {
     padding: 0.25rem 0.75rem 0;
+  }
+
+  /* « Réalisations » suit juste après dans le menu : le lien du panneau ferait doublon. */
+  .nav-list[popover] .mega-foot .btn-link + .btn-link {
+    display: none;
   }
 
   @media (prefers-reduced-motion: no-preference) {

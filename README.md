@@ -45,7 +45,7 @@ npx vercel login         # une fois, connexion au compte Vercel
 npx vercel deploy --prod # publie la version de l'ordinateur
 ```
 
-Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses secrets, `node_modules/` et les vidéos de référence. Pour que le formulaire envoie aussi ses e-mails depuis Vercel, les variables `SMTP_*` et `CONTACT_TO` se saisissent dans le tableau de bord Vercel (Settings, Environment Variables), jamais dans le code.
+Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses secrets, `node_modules/` et les vidéos de référence. Les formulaires envoient aussi leurs e-mails depuis Vercel : les variables `SMTP_*` y sont enregistrées comme secrets (Settings, Environment Variables), jamais dans le code. Si le mot de passe d'application change, mettez-le à jour là aussi, puis republiez le site.
 
 ## Technologies
 
