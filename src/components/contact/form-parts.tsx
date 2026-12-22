@@ -399,17 +399,17 @@ type FormAlertProps = {
 export function FormAlert({ message, draftHref, alertRef }: FormAlertProps) {
   return (
     <div ref={alertRef} className="cf-alert" role="alert" tabIndex={-1}>
-      <AlertIcon />
-      <div className="cf-alert-body">
+      <div className="cf-alert-text">
+        <AlertIcon />
         <p>{message}</p>
-        {draftHref && (
-          <a className="cf-alert-action" href={draftHref} target="_blank" rel="noopener noreferrer">
-            <BrandIcon name="whatsapp" />
-            Envoyer cette demande sur WhatsApp
-            <span className="sr-only"> (nouvel onglet)</span>
-          </a>
-        )}
       </div>
+      {draftHref && (
+        <a className="cf-alert-action" href={draftHref} target="_blank" rel="noopener noreferrer">
+          <BrandIcon name="whatsapp" />
+          Envoyer sur WhatsApp
+          <span className="sr-only"> (nouvel onglet)</span>
+        </a>
+      )}
     </div>
   );
 }

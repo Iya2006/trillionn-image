@@ -497,9 +497,9 @@
   }
 
   .cf-alert {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
+    display: grid;
+    justify-items: start;
+    gap: 0.85rem;
     padding: 0.9rem 1rem;
     border-radius: 0.9rem;
     background: #fff6f5;
@@ -510,7 +510,13 @@
     line-height: 1.45;
   }
 
-  .cf-alert svg {
+  .cf-alert-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .cf-alert-text svg {
     flex: none;
     width: 1.1rem;
     height: 1.1rem;
@@ -524,12 +530,6 @@
   .cf-alert:focus-visible {
     outline: 3px solid var(--erreur);
     outline-offset: 3px;
-  }
-
-  .cf-alert-body {
-    display: grid;
-    justify-items: start;
-    gap: 0.75rem;
   }
 
   /* Le secours : la demande, déjà rédigée, part sur WhatsApp. Vert WhatsApp, texte bleu nuit (8,7:1). */
@@ -550,10 +550,18 @@
       box-shadow 0.3s var(--ease-out);
   }
 
-  .cf-alert .cf-alert-action svg {
+  .cf-alert-action svg {
+    flex: none;
     width: 1.15rem;
     height: 1.15rem;
-    margin-top: 0;
+  }
+
+  /* Carte étroite (téléphone) : le bouton prend toute la largeur. */
+  @container wz (width < 27rem) {
+    .cf-alert-action {
+      justify-self: stretch;
+      justify-content: center;
+    }
   }
 
   @media (hover: hover) {
