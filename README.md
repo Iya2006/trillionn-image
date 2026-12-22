@@ -1,8 +1,12 @@
 # Plateforme TrillionX
 
-Site de TrillionX : sites web, applications web et mobiles, logiciels de gestion et motion design.
+Site de TrillionX : sites web, applications web et mobiles, logiciels de gestion, automatisation et CRM, motion design.
 
-Cette branche (`IYA-plateforme`) reconstruit le site en plateforme dynamique. La version Astro reste intacte sur la branche `IYA`.
+**Voir le site en ligne : https://trillionx-six.vercel.app**
+
+Les formulaires y sont actifs : chaque demande envoyée arrive vraiment dans la boîte e-mail de TrillionX.
+
+Le site a été reconstruit avec Next.js pour devenir une plateforme dynamique. La version précédente, en Astro, reste intacte sur la branche `IYA`.
 
 ## Avancement
 
@@ -85,6 +89,6 @@ Les valeurs encore à fournir sont vides ou marquées `À VALIDER` dans `src/con
 
 ## Branches
 
-- `main` : version stable
+- `main` : version stable, celle qu'on voit en ouvrant le dépôt
+- `IYA-plateforme` : branche de travail, où les nouveautés arrivent avant de passer sur `main`
 - `IYA` : site Astro (version précédente)
-- `IYA-plateforme` : plateforme Next.js (cette version)
