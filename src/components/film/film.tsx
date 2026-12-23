@@ -62,8 +62,9 @@ export function Film({ children }: { children: ReactNode }) {
       timeline.pause(wantsRef.current && !visible ? FIRST_PLAY_FROM : POSTER_TIME);
 
       const observer = new IntersectionObserver(
-        ([entry]) => {
-          inViewRef.current = entry?.isIntersecting ?? false;
+        (entries) => {
+          // Un téléphone chargé peut livrer « sorti » et « revenu » d'un coup : seul le dernier avis compte.
+          inViewRef.current = entries.at(-1)?.isIntersecting ?? false;
           sync();
         },
         { threshold: 0.25 },

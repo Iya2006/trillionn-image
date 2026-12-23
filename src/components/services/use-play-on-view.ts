@@ -42,7 +42,7 @@ export function usePlayOnView(target: RefObject<SVGSVGElement | null>, build: Bu
         // À moins d'un demi-écran : on prépare (l'état de départ est posé avant que l'illustration soit visible).
         const approach = new IntersectionObserver(
           (entries) => {
-            if (!entries[0]?.isIntersecting) return;
+            if (!entries.some((entry) => entry.isIntersecting)) return;
             approach.disconnect();
             prepare();
           },
@@ -51,7 +51,7 @@ export function usePlayOnView(target: RefObject<SVGSVGElement | null>, build: Bu
         // Visible au tiers : on joue.
         const visible = new IntersectionObserver(
           (entries) => {
-            if (!entries[0]?.isIntersecting) return;
+            if (!entries.some((entry) => entry.isIntersecting)) return;
             visible.disconnect();
             seen = true;
             play();
