@@ -1,7 +1,7 @@
 /* ==========================================================================
    Pied de page : le jeu de cartes du studio
    Une carte par métier, et une pour nous écrire, glissées derrière le bandeau du bas comme
-   dans une poche. Tout est dans les bleus de la marque.
+   dans une poche. Elles portent les couleurs de la palette, une par carte.
    Modèle d'origine : references/footers/tuck-pile-footer.tsx
    ========================================================================== */
 
@@ -118,18 +118,17 @@
 
   /* Un fond clair, un fond foncé : deux voisines se détachent toujours. */
   .pile-card {
-    --c-bg: #e3e9ff;
+    --c-bg: var(--aube);
     --c-ink: var(--nuit);
   }
 
-  .pile-card--app,
-  .pile-card--contact {
+  .pile-card--app {
     --c-bg: var(--accent);
     --c-ink: var(--blanc);
   }
 
   .pile-card--mobile {
-    --c-bg: var(--accent-clair);
+    --c-bg: var(--pervenche);
   }
 
   .pile-card--gestion {
@@ -137,12 +136,16 @@
   }
 
   .pile-card--auto {
-    --c-bg: #1c3bc4;
+    --c-bg: var(--acier);
     --c-ink: var(--blanc);
   }
 
   .pile-card--motion {
-    --c-bg: #c2cefb;
+    --c-bg: var(--orchidee);
+  }
+
+  .pile-card--contact {
+    --c-bg: var(--accent-clair);
   }
 
   .pile-card:focus-visible {
@@ -174,7 +177,7 @@
     overflow: hidden;
     border-radius: calc(var(--cw) * 0.075);
     background: var(--c-bg);
-    box-shadow: 0 1rem 2.25rem -1rem rgb(3 8 13 / 0.7);
+    box-shadow: 0 1rem 2.25rem -1rem rgb(4 13 24 / 0.7);
   }
 
   .pile-face > svg {
@@ -298,7 +301,7 @@
     z-index: 2;
     padding-block: clamp(3rem, 2rem + 3vw, 4.5rem) 2rem;
     background: var(--abysse);
-    box-shadow: 0 -1.5rem 3rem -1.5rem rgb(3 8 13 / 0.8);
+    box-shadow: 0 -1.5rem 3rem -1.5rem rgb(4 13 24 / 0.8);
   }
 
   .ftr-grid {

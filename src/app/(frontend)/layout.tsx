@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     // Pas de « url » : chaque page partagée garde sa propre adresse (ici, toutes annonceraient l'accueil).
     // « ?v= » : à augmenter quand l'image change, sinon WhatsApp et Facebook gardent l'ancienne en mémoire.
-    images: [{ url: "/og.png?v=4", width: 1200, height: 630, alt: "TrillionX. Faites décoller votre entreprise." }],
+    images: [{ url: "/og.png?v=5", width: 1200, height: 630, alt: "TrillionX. Faites décoller votre entreprise." }],
   },
   twitter: { card: "summary_large_image" },
   icons: {

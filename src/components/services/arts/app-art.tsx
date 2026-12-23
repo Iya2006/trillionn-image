@@ -69,7 +69,7 @@ export function AppArt() {
           width="22"
           height={height}
           rx="6"
-          fill={height === BEST ? "var(--app)" : "#cdbdff"}
+          fill={height === BEST ? "var(--app)" : "#c5c2ee"}
         />
       ))}
     </svg>

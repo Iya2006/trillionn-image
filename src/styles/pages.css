@@ -11,7 +11,8 @@
     margin-top: calc(-1 * var(--header-h));
     padding-block: calc(var(--header-h) + clamp(1.5rem, 0.75rem + 3vw, 3.5rem)) clamp(2.5rem, 1.5rem + 4vw, 5rem);
     background:
-      radial-gradient(60rem 28rem at 15% -8rem, rgb(47 91 255 / 0.08), rgb(47 91 255 / 0) 70%),
+      radial-gradient(54rem 30rem at 6% -10rem, rgb(134 168 207 / 0.34), rgb(134 168 207 / 0) 72%),
+      radial-gradient(50rem 26rem at 96% -10rem, rgb(225 203 215 / 0.62), rgb(225 203 215 / 0) 72%),
       var(--porcelaine);
   }
 
@@ -144,8 +145,8 @@
     border-radius: 0.8rem;
     background: var(--blanc);
     box-shadow:
-      0 0 0 1px rgb(15 28 39 / 0.08),
-      0 30px 60px -30px rgb(15 28 39 / 0.45);
+      0 0 0 1px rgb(14 32 48 / 0.08),
+      0 30px 60px -30px rgb(14 32 48 / 0.45);
   }
 
   .ws-win .wk-screen-bar {
@@ -286,7 +287,7 @@
       radial-gradient(40rem 26rem at 0% 0%, var(--p-glow), var(--p-bg) 64%),
       var(--p-bg);
     color: var(--p-text);
-    box-shadow: 0 0 0 1px rgb(15 28 39 / 0.08);
+    box-shadow: 0 0 0 1px rgb(14 32 48 / 0.08);
   }
 
   .wk-sector {
@@ -312,7 +313,7 @@
     border-radius: 0.8rem 0.8rem 0 0;
     background: var(--blanc);
     box-shadow:
-      0 0 0 1px rgb(15 28 39 / 0.1),
+      0 0 0 1px rgb(14 32 48 / 0.1),
       0 24px 60px -20px rgb(0 0 0 / 0.5);
   }
 
@@ -481,8 +482,8 @@
     padding: clamp(2rem, 1rem + 4vw, 4.5rem);
     border-radius: var(--radius-panel);
     background:
-      radial-gradient(44rem 34rem at 82% 60%, rgb(112 142 255 / 0.62), rgb(112 142 255 / 0) 70%),
-      var(--accent);
+      radial-gradient(56rem 26rem at 86% 112%, var(--horizon)),
+      var(--aplat);
     color: var(--blanc);
     --focus: var(--blanc);
   }
@@ -588,7 +589,9 @@
     width: max(58rem, 74%);
     height: auto;
     translate: 0 -50%;
-    fill: rgb(255 255 255 / 0.08);
+    fill: rgb(134 168 207 / 0.13);
+    /* Il s'efface dans la lumière du bas. */
+    mask-image: linear-gradient(#000 48%, rgb(0 0 0 / 0) 78%);
   }
 
   /* Écran étroit : le texte prend toute la largeur. La lumière passe dans le coin, au-dessus du titre,
@@ -596,8 +599,8 @@
   @media (width < 56rem) {
     .cb-panel {
       background:
-        radial-gradient(20rem 13rem at 100% 0%, rgb(112 142 255 / 0.55), rgb(112 142 255 / 0) 72%),
-        var(--accent);
+        radial-gradient(30rem 8rem at 74% -1.5rem, var(--horizon)),
+        var(--aplat);
     }
 
     .cb-x {
@@ -606,6 +609,7 @@
       left: 50%;
       width: 60rem;
       translate: -50% 45%;
+      mask-image: none;
     }
   }
 }

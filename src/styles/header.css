@@ -21,9 +21,8 @@
     height: calc(var(--header-h) - 0.75rem);
     padding: 0 0.5rem 0 1.25rem;
     border-radius: 1.4rem;
-    /* Assez opaque pour rester blanche au-dessus des sections sombres (film, contact, pied de page). */
-    background: rgb(255 255 255 / 0.92);
-    backdrop-filter: saturate(1.6) blur(16px);
+    /* Opaque : elle reste vraiment blanche au-dessus du ciel de l'accueil et du pied de page. */
+    background: var(--blanc);
     box-shadow: var(--ombre-flottante);
     pointer-events: auto;
   }
@@ -248,7 +247,7 @@
       color: var(--nuit);
       box-shadow:
         0 0 0 1px var(--filet),
-        0 28px 56px -20px rgb(15 28 39 / 0.35);
+        0 28px 56px -20px rgb(14 32 48 / 0.35);
     }
 
     /* Ouvert par le navigateur ou, là où les popovers n'existent pas (Safari 16), par data-open. Les deux
@@ -368,7 +367,7 @@
     color: var(--nuit);
     box-shadow:
       0 0 0 1px var(--filet),
-      0 36px 70px -28px rgb(15 28 39 / 0.38);
+      0 36px 70px -28px rgb(14 32 48 / 0.38);
   }
 
   /* Pont invisible au-dessus du panneau : la souris passe du bouton au panneau sans le refermer. */
@@ -472,7 +471,7 @@
     color: var(--ardoise);
   }
 
-  /* La carte mise en avant : l'automatisation, notre nouveau métier. Le bleu et le X de l'accueil. */
+  /* La carte mise en avant : l'automatisation, notre nouveau métier. Le marine et le X de l'accueil. */
   .mega-feature {
     --focus: var(--accent);
     position: relative;
@@ -483,7 +482,9 @@
     padding: 1.35rem;
     overflow: hidden;
     border-radius: 1.15rem;
-    background: var(--accent);
+    background:
+      radial-gradient(24rem 11rem at 88% -2rem, var(--horizon)),
+      var(--aplat);
     color: var(--blanc);
     text-decoration: none;
   }
@@ -495,7 +496,7 @@
     z-index: -1;
     width: 30rem;
     translate: -50% -38%;
-    fill: rgb(255 255 255 / 0.1);
+    fill: rgb(134 168 207 / 0.16);
   }
 
   .mega-new {

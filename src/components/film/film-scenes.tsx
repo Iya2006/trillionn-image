@@ -15,6 +15,7 @@ const tone = (id: "web" | "app" | "mobile" | "gestion" | "motion"): StyleWithVar
   "--c-fg": `var(--${id}-fg)`,
   "--c-ink": `var(--${id}-ink)`,
   "--c-soft": `var(--${id}-soft)`,
+  "--c-clair": `var(--${id}-clair)`,
 });
 
 function SceneCopy({
@@ -53,7 +54,7 @@ function SceneCopy({
 function Cursor({ className }: { className: string }) {
   return (
     <svg className={className} viewBox="0 0 16 22" aria-hidden="true">
-      <path d="M1 1v17.5l4.6-4.4 3 6.6 3-1.3-3-6.4h6.2Z" fill="#fff" stroke="#0f1c27" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M1 1v17.5l4.6-4.4 3 6.6 3-1.3-3-6.4h6.2Z" fill="#fff" stroke="var(--nuit)" strokeWidth="1.4" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -88,16 +89,17 @@ function IntroScene() {
             <stop offset="1" stopColor="#ffffff" />
           </linearGradient>
           <radialGradient id="film-light">
-            <stop offset="0" stopColor="#5b7cff" stopOpacity="0.75" />
-            <stop offset="0.35" stopColor="#2f5bff" stopOpacity="0.32" />
-            <stop offset="1" stopColor="#2f5bff" stopOpacity="0" />
+            <stop offset="0" stopColor="#e1cbd7" stopOpacity="0.8" />
+            <stop offset="0.3" stopColor="#c38eb4" stopOpacity="0.4" />
+            <stop offset="0.62" stopColor="#86a8cf" stopOpacity="0.16" />
+            <stop offset="1" stopColor="#86a8cf" stopOpacity="0" />
           </radialGradient>
         </defs>
-        {/* La lumière bleue, derrière les rubans et le X. */}
+        {/* La lumière du jour qui se lève, derrière les rubans et le X. */}
         <circle className="intro-light" cx="320" cy="320" r="300" fill="url(#film-light)" />
         <g className="intro-ribbons" fill="none" strokeLinecap="round" strokeWidth="13">
           {RIBBONS.map((ribbon) => (
-            <path key={ribbon.key} className="intro-ribbon" d={ribbon.d} stroke={`var(--${ribbon.key})`} />
+            <path key={ribbon.key} className="intro-ribbon" d={ribbon.d} stroke={`var(--${ribbon.key}-clair)`} />
           ))}
         </g>
         <polygon className="intro-x" points={X_POINTS} transform="translate(226.4 241.7) scale(0.9)" fill="url(#film-x-fill)" />
@@ -453,7 +455,11 @@ const TRACKS = [
 
 function MotionScene() {
   return (
-    <div className="scn scn-deep scn-motion" data-scene="motion" style={tone("motion")}>
+    <div
+      className="scn scn-deep scn-motion"
+      data-scene="motion"
+      style={{ ...tone("motion"), "--c": "var(--motion-clair)", "--c-fg": "var(--nuit)" } as StyleWithVars}
+    >
       <div className="ed-win">
         <div className="ed-top">
           <i />

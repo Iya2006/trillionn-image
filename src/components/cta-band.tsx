@@ -24,7 +24,7 @@ type CtaBandProps = {
 
 /**
  * Bandeau de fin de page : une phrase, l'action principale (le contact) et une seconde piste.
- * Le fond reprend celui de l'accueil : le bleu de la marque et le X du logo, ton sur ton.
+ * Le fond reprend celui de l'accueil : la nuit, la lumière du matin à l'horizon et le X du logo, ton sur ton.
  */
 export function CtaBand({
   title,

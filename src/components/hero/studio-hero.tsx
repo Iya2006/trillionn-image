@@ -10,11 +10,11 @@ import { ToolStrip } from "./tool-strip";
 /**
  * Accueil « studio » : la promesse, centrée, puis le film qui montre nos métiers à l'œuvre
  * et, dessous, les outils que nous utilisons.
- * Le fond est le bleu de la marque. Son seul décor est le X du logo, très grand et ton sur ton,
- * qui s'ouvre derrière le titre et dont le film cache le centre.
+ * Le fond est un ciel, de la nuit au lever du jour, aux couleurs de la palette. Son seul décor est le X
+ * du logo, très grand et ton sur ton, qui s'ouvre derrière le titre et dont le film cache le centre.
  */
 
-/** Le titre, une phrase par ligne. La dernière est écrite dans le bleu de la marque. */
+/** Le titre, une phrase par ligne. La dernière est écrite en bleu clair. */
 const TITLE = ["Faites décoller", "votre entreprise.", "On s’occupe du moteur."];
 
 export function StudioHero() {
@@ -49,10 +49,12 @@ export function StudioHero() {
           <div className="sh-field" aria-hidden="true">
             <svg className="sh-x" viewBox="0 0 208 174" focusable="false">
               <defs>
-                {/* Net près du film, presque effacé en haut : les bras montent comme deux faisceaux. */}
+                {/* Net au-dessus du film, effacé en haut et dans la lumière de l'horizon : les bras montent
+                    comme deux faisceaux. */}
                 <linearGradient id="sh-x-fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0.04" stopColor="#ffffff" stopOpacity="0.02" />
-                  <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.13" />
+                  <stop offset="0" stopColor="var(--pervenche)" stopOpacity="0" />
+                  <stop offset="0.27" stopColor="var(--pervenche)" stopOpacity="0.2" />
+                  <stop offset="0.42" stopColor="var(--pervenche)" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <polygon points={X_POINTS} fill="url(#sh-x-fill)" />

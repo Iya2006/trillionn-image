@@ -40,7 +40,7 @@ export function MobileArt() {
       {CARDS.map((card) => (
         <g className={card.tap ? "m-card m-card-tap" : "m-card"} key={card.y}>
           <rect x="144" y={card.y} width="112" height="46" rx="12" fill="var(--givre)" />
-          <circle cx="164" cy={card.y + 23} r="11" fill={card.tap ? "var(--mobile)" : "#ffc3b6"} />
+          <circle cx="164" cy={card.y + 23} r="11" fill={card.tap ? "var(--mobile)" : "#ddc4e6"} />
           <rect x="183" y={card.y + 14} width="56" height="7" rx="3.5" fill="var(--nuit)" fillOpacity="0.78" />
           <rect x="183" y={card.y + 27} width="38" height="6" rx="3" fill="var(--ardoise-clair)" />
         </g>

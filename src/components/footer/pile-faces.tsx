@@ -4,16 +4,16 @@ import { NovaRoom } from "@/components/illustrations/nova-room";
 import type { StyleWithVars } from "@/lib/css";
 
 /**
- * Les dessins des cartes du pied de page, au format 200 × 320 : un objet par métier, dans les seuls
- * bleus de la marque. Le nom du métier est écrit au-dessus (footer.css) : les dessins commencent à 84.
+ * Les dessins des cartes du pied de page, au format 200 × 320 : un objet par métier, aux couleurs de
+ * la palette. Le nom du métier est écrit au-dessus (footer.css) : les dessins commencent à 84.
  * Au repos, seul le haut de chaque carte dépasse du bandeau ; le reste se découvre au survol.
  */
 
 const BLANC = "#ffffff";
-const BRUME = "#e3e9ff";
-const CIEL = "#c2cefb";
-const AZUR = "#9db1ff";
-const VIF = "#4a6cf4";
+const BRUME = "#e6ecf6";
+const CIEL = "#c3d3e8";
+const AZUR = "#9ab6da";
+const VIF = "#5a86c2";
 const BLEU = "var(--accent)";
 const NUIT = "var(--nuit)";
 
@@ -233,7 +233,7 @@ export function MotionFace() {
   return (
     <Face>
       <g transform="translate(6 46)">
-        <rect x="12" y="171" width="164" height="2" rx="1" fill={AZUR} />
+        <rect x="12" y="171" width="164" height="2" rx="1" fill={BLANC} fillOpacity={0.7} />
         {GHOSTS.map((ghost, index) =>
           ghost.squash ? (
             <ellipse key={index} cx={ghost.x} cy="165" rx="13" ry="7" fill={BLANC} fillOpacity={0.95 - index * 0.08} />
@@ -243,7 +243,7 @@ export function MotionFace() {
         )}
         <g className="pile-ball-x">
           <g className="pile-ball-y">
-            <circle className="pile-ball" cx="40" cy="50" r="10" fill={BLEU} />
+            <circle className="pile-ball" cx="40" cy="50" r="10" fill="var(--marine)" />
           </g>
         </g>
       </g>

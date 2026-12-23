@@ -129,7 +129,7 @@
   }
 
   /* ---------- Le remerciement ----------
-     Couleurs du produit, ou bleu TrillionX, avec le X du logo en grand, ton sur ton. */
+     Couleurs du produit, ou marine TrillionX, avec le X du logo en grand, ton sur ton. */
 
   .pa-thanks {
     position: relative;
@@ -140,7 +140,7 @@
     padding: clamp(1.75rem, 1rem + 2.4vw, 3rem);
     overflow: clip;
     border-radius: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
-    background: var(--p-bg, var(--accent));
+    background: var(--p-bg, var(--aplat));
     color: var(--p-text, var(--blanc));
   }
 

@@ -55,14 +55,14 @@ export function WebArt() {
         <rect x="236" y="110" width="108" height="80" rx="11" />
       </clipPath>
       <g className="w-photo" clipPath={`url(#${photoId})`}>
-        <rect x="236" y="110" width="108" height="80" fill="#c3cfff" />
-        <path className="w-relief" d="M226 176l42-40 26 24 22-18 40 40v24H226Z" fill="#7d97ff" />
+        <rect x="236" y="110" width="108" height="80" fill="#e1cbd7" />
+        <path className="w-relief" d="M226 176l42-40 26 24 22-18 40 40v24H226Z" fill="#86a8cf" />
         <path className="w-relief" d="M226 192c30-22 60-26 130-6v20H226Z" fill="var(--web)" />
       </g>
       {CARDS.map((x) => (
         <g className="w-card" key={x}>
           <rect x={x} y="216" width="100" height="52" rx="12" fill="var(--givre)" />
-          <rect x={x + 12} y="229" width="26" height="26" rx="7" fill="#b9c7ff" />
+          <rect x={x + 12} y="229" width="26" height="26" rx="7" fill="#b5cae8" />
           <rect x={x + 46} y="233" width="42" height="7" rx="3.5" fill="var(--ardoise-clair)" />
           <rect x={x + 46} y="246" width="28" height="6" rx="3" fill="var(--ligne)" />
         </g>

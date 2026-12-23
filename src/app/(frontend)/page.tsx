@@ -42,8 +42,8 @@ const organization = {
   knowsAbout: services.map((service) => service.title),
 };
 
-/** L'accueil s'ouvre sur le bleu de la marque : la barre du navigateur, sur téléphone, prend la même couleur. */
-export const viewport: Viewport = { themeColor: "#2448e0" };
+/** L'accueil s'ouvre sur un ciel de nuit : la barre du navigateur, sur téléphone, prend la même couleur. */
+export const viewport: Viewport = { themeColor: "#0e2030" };
 
 export default function HomePage() {
   return (

@@ -29,8 +29,8 @@ const ORIGINS: Record<Exclude<SceneName, "intro">, string> = {
   outro: "57.8% 41.1%", // le cœur du X
 };
 
-/** Couleurs animées en JavaScript : mêmes valeurs que tokens.css. */
-const COLOR = { app: "#7b4dff", mobile: "#ff5a3c", gestion: "#12c59a", white: "#ffffff" };
+/** Couleurs animées en JavaScript : mêmes valeurs que tokens.css (--app-clair, --motion, --gestion). */
+const COLOR = { app: "#b5b3ef", alerte: "#a0547d", gestion: "#017ca7", white: "#ffffff" };
 
 /** Durée d'un tour complet du film, en secondes (les passages se chevauchent). */
 export const FILM_LENGTH = Object.values(DURATIONS).reduce((sum, duration) => sum + duration, 0) - REVEAL * (Object.keys(DURATIONS).length - 1);
@@ -181,8 +181,8 @@ export function buildFilmTimeline(root: HTMLElement) {
     const alertBar = element.querySelector(".st-alert .st-qty i");
     c.fromTo(
       alertBar,
-      { scaleX: 0, backgroundColor: COLOR.mobile },
-      { scaleX: 0.12, backgroundColor: COLOR.mobile, transformOrigin: "0 50%", duration: 0.9 },
+      { scaleX: 0, backgroundColor: COLOR.alerte },
+      { scaleX: 0.12, backgroundColor: COLOR.alerte, transformOrigin: "0 50%", duration: 0.9 },
       0.75,
     );
     c.fromTo(element.querySelector(".st-flag"), { opacity: 1 }, { opacity: 0, duration: 0.6 }, 2.45);

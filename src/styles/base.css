@@ -102,10 +102,10 @@
   }
 
   /* Boutons : une seule famille, trois rangs.
-     1. Action principale : pilule nuit (blanche sur fond sombre), sa flèche dans une pastille.
+     1. Action principale : pilule marine (blanche sur fond sombre), sa flèche dans une pastille.
      2. Action secondaire : pilule blanche cernée d'un filet (translucide sur fond sombre).
      3. Lien d'action : texte et icône, souligné au survol.
-     Au repos tout reste en nuit et blanc ; au survol, la pastille prend le bleu de la marque. */
+     Au repos tout reste en marine et blanc ; au survol, la pastille prend la pervenche. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -147,13 +147,13 @@
   }
 
   .btn-dark {
-    background: var(--nuit);
+    background: var(--aplat);
     color: var(--blanc);
   }
 
   .btn-dark:hover {
-    background: #1b2c3b;
-    box-shadow: 0 14px 30px -14px rgb(15 28 39 / 0.7);
+    background: var(--aplat-survol);
+    box-shadow: 0 14px 30px -14px rgb(15 31 71 / 0.7);
   }
 
   .btn-light {
@@ -189,6 +189,12 @@
     color: var(--blanc);
   }
 
+  .btn-dark:hover .btn-arrow,
+  .btn-dark:focus-visible .btn-arrow {
+    background: var(--pervenche);
+    color: var(--marine);
+  }
+
   .btn-arrow svg {
     width: 0.95rem;
     height: 0.95rem;
@@ -208,7 +214,7 @@
   .btn-line:hover {
     box-shadow:
       inset 0 0 0 1px var(--ardoise-clair),
-      0 10px 24px -16px rgb(15 28 39 / 0.45);
+      0 10px 24px -16px rgb(14 32 48 / 0.45);
   }
 
   .btn-line svg,

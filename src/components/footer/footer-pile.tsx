@@ -79,7 +79,7 @@ function placementVars({ cx, ncx, rest, nrest, tilt, nz }: Placement, index: num
 export function FooterPile() {
   return (
     <RevealOnView className="pile" introMs={INTRO_MS} threshold={0.35}>
-      <ul className="pile-stage" role="list" aria-label="Nos métiers">
+      <ul className="pile-stage" role="list" aria-label="Nos services">
         {CARDS.map((card, index) => (
           <li key={card.id}>
             <Link

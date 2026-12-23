@@ -32,8 +32,8 @@
       var(--p-bg);
     color: var(--p-text);
     box-shadow:
-      0 0 0 1px rgb(15 28 39 / 0.08),
-      0 30px 60px -36px rgb(15 28 39 / 0.45);
+      0 0 0 1px rgb(14 32 48 / 0.08),
+      0 30px 60px -36px rgb(14 32 48 / 0.45);
     overflow: clip;
   }
 
@@ -141,7 +141,7 @@
     overflow: clip;
     background: var(--blanc);
     box-shadow:
-      0 0 0 1px rgb(15 28 39 / 0.1),
+      0 0 0 1px rgb(14 32 48 / 0.1),
       0 34px 60px -30px rgb(0 0 0 / 0.55);
   }
 

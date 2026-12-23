@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Accueil « studio » : la promesse sur un champ bleu, le bleu de la marque, puis le film
-   (voir film.css) posé à cheval entre ce bleu et la suite de la page, et les outils que nous
-   utilisons. La section remonte sous l'en-tête flottant pour que son fond l'entoure.
+   Accueil « studio » : la promesse sur un ciel, de la nuit au lever du jour, puis le film
+   (voir film.css) posé devant l'horizon, et les outils que nous utilisons. La section remonte
+   sous l'en-tête flottant pour que son fond l'entoure.
 
    Le décor tient en une forme : le X du logo, très grand et ton sur ton, dont les bras
    s'ouvrent derrière le titre. Son centre est caché par le film.
@@ -26,7 +26,7 @@
     text-align: center;
   }
 
-  /* ---------- Le texte, devant le champ bleu ---------- */
+  /* ---------- Le texte, devant le ciel ---------- */
 
   .sh-head {
     position: relative;
@@ -84,7 +84,7 @@
     margin-top: 1.75rem;
   }
 
-  /* ---------- Le film, à cheval sur le bleu ----------
+  /* ---------- Le film, devant l'horizon ----------
      Sur un écran bas, il se réduit pour tenir en entier sous l'en-tête. */
   .sh-film {
     position: relative;
@@ -96,38 +96,53 @@
     container-type: inline-size;
   }
 
-  /* Le champ bleu part du milieu du film et monte jusqu'en haut de la section, qui le coupe. */
+  /* Le ciel part du milieu du film et monte jusqu'en haut de la section, qui le coupe.
+     De bas en haut : l'aube, qui naît de la page sans arête, l'orchidée, la pervenche, le marine, la nuit.
+     --l règle sa hauteur sur la largeur du film, avec un minimum pour les téléphones. Le texte
+     commence là où le ciel est déjà sombre : il garde 4,5:1 au moins sur tous les écrans. */
   .sh-field {
+    --l: max(1cqi, 0.36rem);
     position: absolute;
-    bottom: 38%;
+    bottom: 30%;
     left: 50%;
     z-index: -1;
     width: 100vw;
     height: 120rem;
     translate: -50% 0;
     overflow: clip;
-    background: var(--accent);
+    background: linear-gradient(
+      to top,
+      var(--porcelaine) 0,
+      #efe6ee calc(4 * var(--l)),
+      var(--aube) calc(9 * var(--l)),
+      #cfb0ca calc(16 * var(--l)),
+      #a9a5cb calc(24 * var(--l)),
+      #7a9bc8 calc(32 * var(--l)),
+      #446a9d calc(41 * var(--l)),
+      #223e71 calc(50 * var(--l)),
+      var(--marine) calc(62 * var(--l)),
+      var(--minuit) calc(102 * var(--l))
+    );
     pointer-events: none;
   }
 
-  /* La lumière du moteur, centrée derrière le film. Elle grandit avec lui et s'éteint avant le texte,
-     qui garde ainsi son contraste (4,5:1 au moins) sur tous les écrans. */
+  /* Le jour qui se lève derrière le film : une lueur au ras de son bord, la plus vive en son milieu. */
   .sh-field::before {
     content: "";
     position: absolute;
-    bottom: -46cqi;
+    bottom: calc(14 * var(--l));
     left: 50%;
-    width: 156cqi;
-    height: 106cqi;
+    width: 150cqi;
+    height: calc(48 * var(--l));
     translate: -50% 0;
-    background: radial-gradient(closest-side, rgb(112 142 255 / 0.8), rgb(90 122 255 / 0.36) 45%, rgb(90 122 255 / 0));
+    background: radial-gradient(closest-side, var(--horizon));
   }
 
   .sh-x {
     position: absolute;
     bottom: 0;
     left: 50%;
-    width: max(182rem, 200vw);
+    width: max(112rem, 200vw);
     height: auto;
     translate: -50% 50%;
   }

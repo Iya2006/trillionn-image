@@ -97,7 +97,7 @@
     overflow: clip;
     color: var(--nuit);
     background: var(--web-soft);
-    --pc-shadow: 0 1.4em 2.8em -1.4em rgb(28 59 196 / 0.45);
+    --pc-shadow: 0 1.4em 2.8em -1.4em rgb(26 52 99 / 0.42);
   }
 
   .pc-canvas svg {
@@ -373,7 +373,7 @@
     min-height: 5em;
     border-radius: 0.6em;
     overflow: clip;
-    background: #e3e9ff;
+    background: #e6ecf6;
   }
 
   /* La photo remplit son cadre ; elle garde ses propres traits, à la différence des icônes. */
@@ -408,7 +408,7 @@
     width: 1.6em;
     height: 1.6em;
     border-radius: 0.45em;
-    background: #9db1ff;
+    background: var(--web-clair);
   }
 
   .nv-card i {

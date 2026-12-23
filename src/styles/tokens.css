@@ -3,53 +3,78 @@
    ========================================================================== */
 
 :root {
-  /* Marque */
-  --nuit: #0f1c27;
-  --abysse: #08121b;
-  --blanc: #ffffff;
-  --givre: #f1f4f7;
-  --brume: #e6ebf0;
-  --ligne: #d5dde5;
-  --ardoise: #586675;
-  --ardoise-clair: #a9b6c3;
+  /* 1. La palette (décembre 2026) : un ciel, de la nuit au lever du jour.
+        Ses valeurs brutes ne servent qu'ici et dans les lumières ; ailleurs, on emploie les rôles. */
+  --marine: #0f1f47;
+  --minuit: #0e2030;
+  --acier: #26425a;
+  --pervenche: #86a8cf;
+  --orchidee: #c38eb4;
+  --aube: #e1cbd7;
 
-  /* Version « studio » (v2) : un fond porcelaine, des cartes blanches cernées d'un filet,
-     et un seul accent pour le texte, le bleu électrique du logo. */
-  --porcelaine: #f7f9fc;
-  --filet: #e3e8ef;
-  --accent: #2448e0;
-  /* Le même bleu, éclairci : seconde phrase des titres, icônes et repères sur fond sombre ou bleu. */
-  --accent-clair: #b4c3ff;
+  /* 2. Les rôles */
+  /* Textes, traits et fonds sombres. */
+  --nuit: var(--minuit);
+  --abysse: #081523;
+  /* La surface signature : le ciel de l'accueil, les blocs de contact, l'action principale. */
+  --aplat: var(--marine);
+  --aplat-survol: #173463;
+  /* La lumière de l'horizon, de l'aube au bleu, à poser dans un radial-gradient(). Sa pente s'adoucit
+     vers le bord : on voit une lueur, jamais la forme d'une tache. */
+  --horizon:
+    rgb(225 203 215 / 0.92), rgb(214 180 204 / 0.8) 16%, rgb(195 142 180 / 0.6) 32%, rgb(166 148 192 / 0.4) 48%,
+    rgb(134 168 207 / 0.22) 64%, rgb(134 168 207 / 0.08) 82%, rgb(134 168 207 / 0);
+  /* L'accent, une pervenche assombrie : seconde phrase des titres, liens, choix actif. 6,5:1 sur blanc. */
+  --accent: #315ea1;
+  /* Le même accent sur fond sombre : 8,9:1 sur le marine. */
+  --accent-clair: #a7c4e6;
   /* Erreurs de formulaire : 6,6:1 sur blanc. */
   --erreur: #b42318;
-  --ombre-flottante: 0 0 0 1px rgb(15 28 39 / 0.06), 0 18px 40px -22px rgb(15 28 39 / 0.28);
 
-  /* Métiers : couleur, texte posé dessus, texte coloré sur blanc, teinte douce */
-  --web: #2f5bff;
+  /* Les neutres, teintés du même bleu */
+  --blanc: #ffffff;
+  --porcelaine: #f7f9fc;
+  --givre: #f0f3f8;
+  --brume: #e5eaf1;
+  --filet: #e2e8f0;
+  --ligne: #d4dce6;
+  --ardoise: #556270;
+  --ardoise-clair: #a9b6c5;
+  --ombre-flottante: 0 0 0 1px rgb(14 32 48 / 0.06), 0 18px 40px -22px rgb(14 32 48 / 0.28);
+
+  /* 3. Les six métiers : six heures du même crépuscule, du bleu lagon au rose.
+        Couleur, texte posé dessus, texte coloré sur blanc, teinte douce, et la version claire
+        pour les fonds sombres. Même clarté et même densité pour les six : aucun ne crie plus fort. */
+  --web: #4672b2;
   --web-fg: #ffffff;
-  --web-ink: #2448e0;
-  --web-soft: #e4eaff;
-  --app: #7b4dff;
+  --web-ink: #315ea1;
+  --web-soft: #e6effc;
+  --web-clair: #99bdf1;
+  --app: #6d66b0;
   --app-fg: #ffffff;
-  --app-ink: #6a3cf0;
-  --app-soft: #ede6ff;
-  --mobile: #ff5a3c;
-  --mobile-fg: #0f1c27;
-  --mobile-ink: #be3118;
-  --mobile-soft: #ffe7e1;
-  --gestion: #12c59a;
-  --gestion-fg: #0f1c27;
-  --gestion-ink: #08775d;
-  --gestion-soft: #dcf6ee;
-  --motion: #ff3ea5;
-  --motion-fg: #0f1c27;
-  --motion-ink: #c2187a;
-  --motion-soft: #ffe3f1;
-  /* Automatisation et CRM (décembre 2026) : le cyan comble l'écart entre le vert et le bleu. */
-  --auto: #00b4d8;
-  --auto-fg: #0f1c27;
-  --auto-ink: #006d84;
-  --auto-soft: #dcf5fa;
+  --app-ink: #544e8d;
+  --app-soft: #ededfc;
+  --app-clair: #b5b3ef;
+  --mobile: #8d5b9c;
+  --mobile-fg: #ffffff;
+  --mobile-ink: #6f447c;
+  --mobile-soft: #f4ebf7;
+  --mobile-clair: #d2aade;
+  --gestion: #017ca7;
+  --gestion-fg: #ffffff;
+  --gestion-ink: #006084;
+  --gestion-soft: #e2f1fa;
+  --gestion-clair: #81c5e8;
+  --auto: #00818c;
+  --auto-fg: #ffffff;
+  --auto-ink: #00646d;
+  --auto-soft: #e0f3f5;
+  --auto-clair: #74cbd4;
+  --motion: #a0547d;
+  --motion-fg: #ffffff;
+  --motion-ink: #803e62;
+  --motion-soft: #fae9f1;
+  --motion-clair: #e4a5c4;
 
   /* Mise en page */
   --container: 82rem;
@@ -57,7 +82,7 @@
   /* Hauteur réservée à l'en-tête flottant : 0,75rem de marge et une barre de 4,25rem. */
   --header-h: 5rem;
   --section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
-  --focus: var(--web);
+  --focus: var(--accent);
 
   /* Mouvement */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

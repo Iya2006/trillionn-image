@@ -457,7 +457,7 @@
       radial-gradient(28rem 18rem at 0% 0%, var(--p-glow), var(--p-bg) 64%),
       var(--p-bg);
     color: var(--p-text);
-    box-shadow: 0 0 0 1px rgb(15 28 39 / 0.08);
+    box-shadow: 0 0 0 1px rgb(14 32 48 / 0.08);
   }
 
   .pt-sector {
@@ -480,7 +480,7 @@
     border-radius: 0.6rem 0.6rem 0 0;
     background: var(--blanc);
     box-shadow:
-      0 0 0 1px rgb(15 28 39 / 0.1),
+      0 0 0 1px rgb(14 32 48 / 0.1),
       0 20px 44px -16px rgb(0 0 0 / 0.5);
   }
 
@@ -595,7 +595,7 @@
   .sl-link:hover {
     box-shadow:
       0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
-      0 16px 32px -22px rgb(15 28 39 / 0.4);
+      0 16px 32px -22px rgb(14 32 48 / 0.4);
   }
 
   .sl-ico {
