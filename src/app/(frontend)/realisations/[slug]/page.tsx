@@ -148,7 +148,7 @@ export default async function ProjectPage({ params }: PageProps<"/realisations/[
         <div className="wrap">
           <div className="dt-head dt-head--row">
             <h2 id="dt-metiers" className="dt-title">
-              Les métiers mobilisés
+              Nos services sur ce projet
             </h2>
             <p className="dt-lead">{project.name} a été conçu, développé et mis en images par TrillionX.</p>
           </div>

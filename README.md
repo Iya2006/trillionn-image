@@ -36,7 +36,7 @@ npm run typecheck  # vérifie les types TypeScript
 
 ### Recevoir les messages des formulaires
 
-Le site a deux formulaires en trois étapes : « Démarrer un projet » (`/contact`) et « Demander une démonstration » (`/demonstration`). Chaque demande arrive par e-mail, dans la boîte Gmail de TrillionX. Les réglages vont dans un fichier `.env.local` à la racine du projet (modèle commenté : [.env.example](.env.example)). Ce fichier reste sur l'ordinateur : Git l'ignore.
+Le site a deux formulaires en trois étapes : « Démarrer un projet » (`/contact`) et « Demander une démonstration » (`/demonstration`). Chaque demande arrive par e-mail, dans la boîte Gmail de TrillionX. Un projet et une démonstration ont chacun leur présentation ([aperçu des deux e-mails](docs/emails-recus.webp)) : l'objet dit qui demande quoi, puis les réponses sont rangées par sujet. Les réglages vont dans un fichier `.env.local` à la racine du projet (modèle commenté : [.env.example](.env.example)). Ce fichier reste sur l'ordinateur : Git l'ignore.
 
 Pour Gmail, `SMTP_PASS` est un mot de passe d'application Google (16 lettres), créé une fois la validation en deux étapes activée sur le compte. Après l'avoir collé, relancez le serveur. Sans ces réglages, aucun e-mail ne part : le formulaire propose alors d'envoyer la demande sur WhatsApp, déjà rédigée.
 
@@ -65,7 +65,7 @@ Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses
 | Je veux changer… | Fichier |
 | --- | --- |
 | E-mail, téléphone, WhatsApp, domaine, mentions légales | `src/config/site.ts` |
-| Les textes des services (accueil et page de chaque métier) | `src/content/services.ts` |
+| Les textes des services (accueil et page de chaque service) | `src/content/services.ts` |
 | Les réalisations (accueil, galerie et page de chaque projet) | `src/content/projects.ts` |
 | Le détail d'une réalisation, d'après sa brochure (BoutikFlow, OrdiveX, SmartSchool) | `src/content/details/` (un fichier par logiciel), captures dans `public/realisations/<logiciel>/` |
 | La fiche PDF qu'on télécharge depuis la page d'un logiciel | dossier `public/fiches/` ; son nom et son poids affiché se règlent dans `brochure` du fichier de détail |
@@ -73,10 +73,11 @@ Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses
 | Les partenaires qui utilisent nos logiciels, et leurs témoignages | `src/content/partners.ts`, logos dans `public/partenaires/`. La partie est toujours visible : un logiciel sans partenaire affiche « Premiers noms à venir », et les témoignages sont annoncés tant qu'aucun n'est publié. Aperçu de la partie remplie, avec des exemples, sur http://localhost:3000/apercu/temoignages (avec `npm run dev` seulement) |
 | Les questions du formulaire de projet | `src/components/contact/contact-schema.ts`, tranches de budget dans `src/config/site.ts` |
 | Les questions du formulaire de démonstration, logiciel par logiciel | `src/components/contact/demo-schema.ts` |
+| Le contenu et la présentation des e-mails reçus (projet, démonstration) | `src/components/contact/request-mail.ts`, images du bandeau dans `src/components/contact/mail-bands.ts` |
 | Les étapes de la méthode | `src/content/process.ts` |
 | Les questions fréquentes | `src/content/faq.ts` |
 | Les outils sous le film de l'accueil | `src/content/tools.ts` |
-| Couleurs, typographie, rythmes d'animation | `src/styles/tokens.css` |
+| Couleurs, typographie, rythmes d'animation | `src/styles/tokens.css` ; le choix de la palette est expliqué dans [docs/direction-artistique.md](docs/direction-artistique.md) |
 | La page affichée quand une adresse n'existe pas (erreur 404) | `src/app/(frontend)/not-found.tsx` |
 | L'écran affiché si une page tombe en panne dans le navigateur | `src/components/not-found/incident.tsx` |
 | L'image et le texte affichés quand on partage le lien du site (WhatsApp, Facebook) | `public/og.png` (1200 × 630 pixels, moins de 300 Ko), texte dans `src/config/site.ts` (`description`) |

@@ -186,7 +186,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="dt-sec" aria-labelledby="dt-metiers">
         <div className="wrap">
           <h2 id="dt-metiers" className="dt-title">
-            Nos autres métiers
+            Nos autres services
           </h2>
           <ServiceLinks services={others} />
         </div>

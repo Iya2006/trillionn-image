@@ -106,7 +106,7 @@ export function WorkGallery() {
                     </div>
                     <p className="wk-promise">{project.promise}</p>
                     <ProjectProof project={project} />
-                    <ul className="wk-tags" role="list" aria-label="Métiers mobilisés">
+                    <ul className="wk-tags" role="list" aria-label="Services mobilisés">
                       {project.universes.map((universe) => (
                         <li key={universe}>{universeLabels[universe]}</li>
                       ))}

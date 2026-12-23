@@ -5,7 +5,7 @@ import { BrandIcon } from "@/components/ui/brand-icons";
 import { AlertIcon, ArrowRightIcon, ArrowUpRightIcon, CheckIcon, SpinnerIcon } from "@/components/ui/icons";
 import type { StyleWithVars } from "@/lib/css";
 import type { FieldBind } from "./form-errors";
-import { BOT_FIELDS, EMAIL_PATTERN, PERSON_LIMITS, PHONE_PATTERN } from "./form-rules";
+import { BOT_FIELDS, EMAIL_PATTERN, PERSON_LIMITS, PHONE_PATTERN, type Row } from "./form-rules";
 
 /**
  * Les pièces communes aux deux assistants (« Démarrer un projet » et « Demander une démonstration ») :
@@ -263,7 +263,7 @@ export function WizardNav({ step, count, pending, submitLabel, onBack, onNext }:
 }
 
 /** Rappel des choix déjà faits, sur la dernière étape, avec un retour pour les changer. */
-export function Recap({ rows, onEdit }: { rows: { label: string; value: string }[]; onEdit: () => void }) {
+export function Recap({ rows, onEdit }: { rows: Row[]; onEdit: () => void }) {
   if (rows.length === 0) return null;
   return (
     <div className="wz-recap">

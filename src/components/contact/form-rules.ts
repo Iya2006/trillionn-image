@@ -77,6 +77,9 @@ export function emailError(email: string): string | undefined {
   return undefined;
 }
 
+/** Une réponse et son nom, tels qu'on les montre dans le rappel, l'e-mail et le brouillon WhatsApp. */
+export type Row = { label: string; value: string };
+
 /** Une valeur choisie dans une liste : vide, ou l'une des options proposées. */
 export function choiceError(value: string, options: readonly string[]): string | undefined {
   return value && !options.includes(value) ? PERSON_MESSAGES.choice : undefined;

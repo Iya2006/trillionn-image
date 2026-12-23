@@ -41,7 +41,7 @@ export function Services() {
                   <p className="xp-tagline">{service.tagline}</p>
                   <p className="xp-short">{service.short}</p>
                   <Link className="btn-link xp-more" href={`/services/${service.slug}`}>
-                    Découvrir<span className="sr-only"> le métier {service.title}</span>
+                    Découvrir<span className="sr-only"> le service {service.title}</span>
                     <ArrowRightIcon />
                   </Link>
                 </div>

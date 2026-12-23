@@ -9,11 +9,12 @@ import {
   phoneError,
   phoneMessage,
   text,
+  type Row,
 } from "./form-rules";
 
 /**
  * Le formulaire « Demander une démonstration », en trois étapes : le logiciel, l'activité, les
- * coordonnées. Différent du formulaire de projet : ni budget ni délai, mais la structure à équiper.
+ * coordonnées. Différent du formulaire de projet : ni budget ni description, mais la structure à équiper.
  * Partagé par le navigateur et le serveur, qui revérifie tout.
  */
 
@@ -50,21 +51,45 @@ export const DEMO_STEP_OF: Record<DemoField, number> = {
   consent: 2,
 };
 
-type ProductQuestions = { organization: string; size: { label: string; options: readonly string[] } };
+/** Une question du formulaire, et le nom de sa réponse dans le rappel, l'e-mail et le brouillon WhatsApp. */
+type Question = { question: string; label: string };
 
-/** Pour chaque logiciel : comment s'appelle la structure à équiper, et sa taille. */
+type ProductQuestions = {
+  /** La structure à équiper, avec son possessif : le titre de sa partie dans l'e-mail reçu. */
+  owned: string;
+  organization: Question;
+  /** Ce qu'on y compte, toujours nommé : des pharmacies, des points de vente, des élèves. */
+  size: Question & { options: readonly string[] };
+};
+
+/** Pour chaque logiciel : comment s'appelle la structure à équiper, et ce qu'on y compte. */
 export const DEMO_PRODUCTS = {
   boutikflow: {
-    organization: "Nom de votre boutique",
-    size: { label: "Combien de points de vente ?", options: ["Un seul", "2 ou 3", "4 ou plus"] },
+    owned: "Sa boutique",
+    organization: { question: "Nom de votre boutique", label: "Boutique" },
+    size: {
+      question: "Combien de points de vente ?",
+      label: "Nombre de points de vente",
+      options: ["Un seul", "2 ou 3", "4 ou plus"],
+    },
   },
   ordivex: {
-    organization: "Nom de votre pharmacie",
-    size: { label: "Combien de pharmacies ?", options: ["Une seule", "2 ou 3", "4 ou plus"] },
+    owned: "Sa pharmacie",
+    organization: { question: "Nom de votre pharmacie", label: "Pharmacie" },
+    size: {
+      question: "Combien de pharmacies ?",
+      label: "Nombre de pharmacies",
+      options: ["Une seule", "2 ou 3", "4 ou plus"],
+    },
   },
   smartschool: {
-    organization: "Nom de votre école",
-    size: { label: "Combien d’élèves ?", options: ["Moins de 300", "300 à 1\u202f000", "Plus de 1\u202f000"] },
+    owned: "Son école",
+    organization: { question: "Nom de votre école", label: "École" },
+    size: {
+      question: "Combien d’élèves ?",
+      label: "Nombre d’élèves",
+      options: ["Moins de 300", "300 à 1\u202f000", "Plus de 1\u202f000"],
+    },
   },
 } as const satisfies Record<string, ProductQuestions>;
 
@@ -74,8 +99,8 @@ export function isDemoProduct(slug: string): slug is DemoProduct {
   return Object.hasOwn(DEMO_PRODUCTS, slug);
 }
 
-export const PLACE_OPTIONS = ["Dans mes locaux", "En appel vidéo", "Peu importe"];
-export const SLOT_OPTIONS = ["Cette semaine", "La semaine prochaine", "Plus tard"];
+export const PLACE_OPTIONS = ["Dans mes locaux", "En appel vidéo", "Les deux me conviennent"] as const;
+export const SLOT_OPTIONS = ["Cette semaine", "La semaine prochaine", "Plus tard"] as const;
 
 export const DEMO_LIMITS = {
   ...PERSON_LIMITS,
@@ -125,13 +150,13 @@ const MESSAGES = {
   city: `Le lieu doit tenir en ${DEMO_LIMITS.city.max} caractères.`,
 } as const;
 
-export const DEMO_LABELS: Record<DemoField, string> = {
+const LABELS: Record<DemoField, string> = {
   product: "Logiciel",
-  organization: "Structure",
-  city: "Ville",
-  size: "Taille",
-  place: "Lieu souhaité",
-  slot: "Disponibilité",
+  organization: "Nom de la structure",
+  city: "Ville ou quartier",
+  size: "Nombre",
+  place: "Lieu de la démonstration",
+  slot: "Pour quand",
   name: "Nom",
   phone: "Téléphone",
   email: "E-mail",
@@ -139,29 +164,32 @@ export const DEMO_LABELS: Record<DemoField, string> = {
   consent: "Accord",
 };
 
-type Row = { label: string; value: string };
+/** Le nom de chaque réponse, selon le logiciel : « Pharmacie » et « Nombre de pharmacies » pour OrdiveX. */
+export function demoLabels(product: string): Record<DemoField, string> {
+  if (!isDemoProduct(product)) return LABELS;
+  const { organization, size } = DEMO_PRODUCTS[product];
+  return { ...LABELS, organization: organization.label, size: size.label };
+}
 
 function rowsOf(values: DemoValues, fields: DemoField[]): Row[] {
+  const labels = demoLabels(values.product);
   return fields.flatMap((field) => {
     const value = values[field];
-    return typeof value === "string" && value ? [{ label: DEMO_LABELS[field], value }] : [];
+    return typeof value === "string" && value ? [{ label: labels[field], value }] : [];
   });
 }
 
 /** Les réponses sur la démonstration, rappelées à la dernière étape ; « product » est le nom affiché. */
 export function demoRequestRows(values: DemoValues, product: string): Row[] {
   const rows = rowsOf(values, ["organization", "city", "size", "place", "slot"]);
-  return product ? [{ label: DEMO_LABELS.product, value: product }, ...rows] : rows;
-}
-
-/** Les valeurs reprises dans l'e-mail et le brouillon WhatsApp, dans cet ordre (le message vient à part). */
-export function demoRows(values: DemoValues, product: string): Row[] {
-  return [...rowsOf(values, ["name", "phone", "email"]), ...demoRequestRows(values, product)];
+  return product ? [{ label: LABELS.product, value: product }, ...rows] : rows;
 }
 
 export function demoWhatsappDraft(values: DemoValues, product: string): string {
   const lines = [`Bonjour TrillionX, je voudrais une démonstration ${ofName(product)}.`, ""];
-  for (const row of demoRows(values, "")) lines.push(`${row.label}\u00a0: ${row.value}`);
+  for (const row of [...rowsOf(values, ["name", "phone", "email"]), ...demoRequestRows(values, "")]) {
+    lines.push(`${row.label}\u00a0: ${row.value}`);
+  }
   if (values.message) lines.push("", values.message);
   return lines.join("\n");
 }

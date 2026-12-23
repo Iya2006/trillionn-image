@@ -10,6 +10,7 @@ import {
   phoneError,
   phoneMessage,
   text,
+  type Row,
 } from "./form-rules";
 
 /**
@@ -89,12 +90,12 @@ export const EMPTY_VALUES: ContactValues = {
   reference: "",
 };
 
-/** Les deux réponses hors métiers : un projet qui en mêle plusieurs, ou un besoin encore à préciser. */
-export const SEVERAL_SERVICES = "Plusieurs métiers";
+/** Les deux réponses hors services : un projet qui en mêle plusieurs, ou un besoin encore à préciser. */
+export const SEVERAL_SERVICES = "Plusieurs services";
 export const UNSURE_SERVICE = "Je ne sais pas encore";
 
 export const SERVICE_OPTIONS = [...services.map((service) => service.title), SEVERAL_SERVICES, UNSURE_SERVICE];
-export const GOAL_OPTIONS = ["Tout est à créer", "Un existant à refaire", "Un outil à faire évoluer"];
+export const GOAL_OPTIONS = ["Tout créer", "Refaire ce qui existe", "Améliorer ce qui existe"];
 export const TIMELINE_OPTIONS = ["Dès que possible", "Dans 1 à 3 mois", "Plus tard", "Pas de date fixée"];
 export const BUDGET_OPTIONS: readonly string[] = site.budgets;
 
@@ -114,11 +115,14 @@ const MESSAGES = {
   },
 } as const;
 
-/** Nom de chaque champ dans les annonces faites aux lecteurs d'écran, l'e-mail reçu et le brouillon WhatsApp. */
+/**
+ * Nom de chaque champ dans le rappel de la dernière étape, l'e-mail reçu, le brouillon WhatsApp et les annonces
+ * faites aux lecteurs d'écran. Chaque nom se comprend seul, sans la question qui l'accompagnait.
+ */
 export const FIELD_LABELS: Record<ContactField, string> = {
-  service: "Métier",
-  goal: "Point de départ",
-  timeline: "Délai",
+  service: "Service demandé",
+  goal: "Travail à faire",
+  timeline: "Pour quand",
   budget: "Budget",
   message: "Message",
   name: "Nom",
@@ -128,9 +132,7 @@ export const FIELD_LABELS: Record<ContactField, string> = {
   consent: "Accord",
 };
 
-export const REFERENCE_LABEL = "Sur le modèle de";
-
-type Row = { label: string; value: string };
+export const REFERENCE_LABEL = "Projet similaire à";
 
 function rowsOf(values: ContactValues, fields: ContactField[]): Row[] {
   return fields.flatMap((field) => {
@@ -146,18 +148,15 @@ export function projectRows(values: ContactValues): Row[] {
   return rows;
 }
 
-/** Les valeurs reprises dans l'e-mail et dans le brouillon WhatsApp, dans cet ordre (le message vient à part). */
-export function summaryRows(values: ContactValues): Row[] {
-  return [...rowsOf(values, ["name", "company", "phone", "email"]), ...projectRows(values)];
-}
-
 /**
  * La demande mise en forme pour WhatsApp : si l'envoi échoue, le visiteur l'envoie d'un toucher,
  * sans rien retaper.
  */
 export function whatsappDraft(values: ContactValues): string {
   const lines = ["Bonjour TrillionX, je vous écris depuis votre site.", ""];
-  for (const row of summaryRows(values)) lines.push(`${row.label}\u00a0: ${row.value}`);
+  for (const row of [...rowsOf(values, ["name", "company", "phone", "email"]), ...projectRows(values)]) {
+    lines.push(`${row.label}\u00a0: ${row.value}`);
+  }
   lines.push("", values.message);
   return lines.join("\n");
 }

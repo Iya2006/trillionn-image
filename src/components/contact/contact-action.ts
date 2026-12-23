@@ -1,9 +1,9 @@
 "use server";
 
 import { projects } from "@/content/projects";
-import { composeContactEmail } from "./contact-mail";
 import { readValues, validateContact, type ContactState } from "./contact-schema";
 import { deliverRequest, looksLikeBot } from "./delivery";
+import { composeContactEmail } from "./request-mail";
 
 /**
  * Reçoit une demande de projet, la revérifie, puis la transmet (voir delivery.ts).

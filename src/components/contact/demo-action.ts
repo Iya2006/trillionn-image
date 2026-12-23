@@ -1,9 +1,9 @@
 "use server";
 
 import { projects } from "@/content/projects";
-import { composeDemoEmail } from "./contact-mail";
 import { deliverRequest, looksLikeBot } from "./delivery";
 import { readDemoValues, validateDemo, type DemoState } from "./demo-schema";
+import { composeDemoEmail } from "./request-mail";
 
 /**
  * Reçoit une demande de démonstration, la revérifie, puis la transmet (voir delivery.ts).

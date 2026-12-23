@@ -8,6 +8,8 @@ export type Service = {
   slug: string;
   universe: Universe;
   title: string;
+  /** Une commande de ce service, dans une phrase : « Awa demande un site web ». */
+  one: string;
   /** Ligne courte du menu de l'en-tête. */
   menu: string;
   short: string;
@@ -26,6 +28,7 @@ export const services: Service[] = [
     slug: "sites-web",
     universe: "web",
     title: "Sites web",
+    one: "un site web",
     menu: "Vitrines, landing pages et refontes",
     short: "Sites vitrines, landing pages et refontes.",
     tagline: "Un site clair, rapide, qui donne envie de vous contacter.",
@@ -66,6 +69,7 @@ export const services: Service[] = [
     slug: "applications-web",
     universe: "app",
     title: "Applications web",
+    one: "une application web",
     menu: "Plateformes, espaces clients, tableaux de bord",
     short: "Plateformes, espaces clients et tableaux de bord.",
     tagline: "Des outils en ligne que vos équipes et vos clients utilisent vraiment.",
@@ -106,6 +110,7 @@ export const services: Service[] = [
     slug: "applications-mobiles",
     universe: "mobile",
     title: "Applications mobiles",
+    one: "une application mobile",
     menu: "Android et iOS",
     short: "Applications Android et iOS.",
     tagline: "Votre service dans la poche de vos clients.",
@@ -146,6 +151,7 @@ export const services: Service[] = [
     slug: "logiciels-de-gestion",
     universe: "gestion",
     title: "Logiciels de gestion",
+    one: "un logiciel de gestion",
     menu: "Boutiques, pharmacies, écoles",
     short: "Pharmacies, écoles, commerces. Digitalisation sur mesure.",
     tagline: "Fini les cahiers et les tableurs. Votre activité dans un seul outil.",
@@ -186,6 +192,7 @@ export const services: Service[] = [
     slug: "automatisation",
     universe: "auto",
     title: "Automatisation et CRM",
+    one: "une automatisation ou un CRM",
     menu: "Relances, rapports et CRM sur mesure",
     short: "CRM sur mesure, relances, rapports et tâches qui se font toutes seules.",
     tagline: "Le travail répétitif se fait tout seul. Vous gardez le temps pour vos clients.",
@@ -226,6 +233,7 @@ export const services: Service[] = [
     slug: "motion-design",
     universe: "motion",
     title: "Motion design",
+    one: "une vidéo en motion design",
     menu: "Films de présentation et publicités",
     short: "Vidéos de présentation, publicités et animations de logo.",
     tagline: "Votre offre expliquée en quelques secondes, et en images.",

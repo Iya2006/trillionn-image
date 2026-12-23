@@ -47,10 +47,10 @@ export default function PrivacyPage() {
           <ul>
             <li>votre nom et votre numéro de téléphone&nbsp;;</li>
             <li>
-              si vous les donnez, votre e-&#8288;mail, le nom de votre entreprise ou de votre structure, sa ville et sa
-              taille&nbsp;;
+              si vous les donnez, votre e-&#8288;mail, le nom de votre entreprise ou de votre structure, sa ville et le
+              nombre de ses points de vente, de ses pharmacies ou de ses élèves&nbsp;;
             </li>
-            <li>le métier ou le logiciel qui vous intéresse&nbsp;;</li>
+            <li>le service ou le logiciel qui vous intéresse&nbsp;;</li>
             <li>
               si vous les indiquez, votre budget, votre délai, vos disponibilités et le lieu de la
               démonstration&nbsp;;

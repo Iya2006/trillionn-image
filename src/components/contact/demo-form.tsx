@@ -6,7 +6,6 @@ import { whatsappHref } from "@/config/site";
 import type { ProjectShot } from "@/content/projects";
 import { sendDemo } from "./demo-action";
 import {
-  DEMO_LABELS,
   DEMO_LIMITS,
   DEMO_PRODUCTS,
   DEMO_STEPS,
@@ -15,6 +14,7 @@ import {
   PLACE_OPTIONS,
   SLOT_OPTIONS,
   demoFields,
+  demoLabels,
   demoMessageFromValidity,
   demoRequestRows,
   demoWhatsappDraft,
@@ -80,7 +80,7 @@ export function DemoForm({ products, initialProduct = "", level = 2 }: DemoFormP
   const { errors, setErrors, announcement, checkAll, reset, bind } = useFieldErrors({
     fields: demoFields,
     messageFor: demoMessageFromValidity,
-    labels: DEMO_LABELS,
+    labels: demoLabels(product),
     reveal: wizard.reveal,
   });
 
@@ -199,7 +199,7 @@ export function DemoForm({ products, initialProduct = "", level = 2 }: DemoFormP
           level={level}
         />
         <div className="cf-grid">
-          <Shell id={`${uid}-organization`} label={questions?.organization ?? "Nom de votre structure"} error={errors.organization}>
+          <Shell id={`${uid}-organization`} label={questions?.organization.question ?? "Nom de votre structure"} error={errors.organization}>
             <input
               {...fieldAria(uid, "organization", errors.organization)}
               {...bind}
@@ -225,14 +225,14 @@ export function DemoForm({ products, initialProduct = "", level = 2 }: DemoFormP
           </Shell>
         </div>
         {questions && (
-          // Une clé par logiciel : changer de logiciel efface une taille qui ne le concerne plus.
+          // Une clé par logiciel : changer de logiciel efface une réponse qui ne le concerne plus.
           <ChoiceGroup
             key={product}
             id={`${uid}-size`}
             name="size"
             options={asChoices(questions.size.options)}
             variant="chips"
-            legend={questions.size.label}
+            legend={questions.size.question}
             defaultValue={values.size}
             error={errors.size}
             bind={bind}

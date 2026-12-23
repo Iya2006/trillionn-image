@@ -67,13 +67,13 @@ const TIMELINES = asChoices(TIMELINE_OPTIONS);
 const BUDGETS = asChoices(BUDGET_OPTIONS);
 
 type ContactFormProps = {
-  /** Préremplissage : le métier, et la réalisation dont le projet s'inspire (« Un projet similaire ? »). */
+  /** Préremplissage : le service, et la réalisation dont le projet s'inspire (« Un projet similaire ? »). */
   initial?: { service?: string; reference?: string };
   level?: HeadingLevel;
 };
 
 /**
- * Le formulaire « Démarrer un projet », en trois étapes : le métier, le contexte (point de départ,
+ * Le formulaire « Démarrer un projet », en trois étapes : le service, le contexte (travail à faire,
  * délai, budget, description), les coordonnées. Chaque étape est vérifiée avant de passer à la
  * suivante, avec les règles natives des champs ; on revient en arrière sans rien perdre. Le serveur
  * revérifie tout, et l'assistant affiche l'étape du premier champ qu'il a refusé.
@@ -211,7 +211,7 @@ export function ContactForm({ initial, level = 3 }: ContactFormProps) {
           name="goal"
           options={GOALS}
           variant="chips"
-          legend="Votre point de départ"
+          legend={"Que faut-il faire\u202F?"}
           optional
           defaultValue={values.goal}
           error={errors.goal}
