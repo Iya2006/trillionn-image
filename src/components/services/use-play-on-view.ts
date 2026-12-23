@@ -1,7 +1,6 @@
 "use client";
 
 import type { RefObject } from "react";
-import { motionStore } from "@/components/motion/motion-store";
 import { MOTION_OK, gsap, useGSAP } from "@/lib/gsap";
 
 export type Select = (selector: string) => Element[];
@@ -14,7 +13,7 @@ export type BuildTimeline = (tl: gsap.core.Timeline, q: Select, svg: SVGSVGEleme
  * qu'au survol : la jouer à l'arrivée effacerait l'image déjà affichée par le HTML pour la reconstruire.
  * L'animation n'est préparée qu'à l'approche de l'illustration : mesurer les tracés et préparer
  * les morphings coûte du calcul, inutile pendant le chargement de la page.
- * Animations réduites ou mises en pause : l'illustration reste dans son état final, celui du HTML.
+ * Animations réduites : l'illustration reste dans son état final, celui du HTML.
  */
 export function usePlayOnView(target: RefObject<SVGSVGElement | null>, build: BuildTimeline) {
   useGSAP(
@@ -36,10 +35,6 @@ export function usePlayOnView(target: RefObject<SVGSVGElement | null>, build: Bu
         });
 
         const play = () => {
-          if (motionStore.isPaused()) {
-            tl?.progress(1);
-            return;
-          }
           prepare();
           tl?.restart();
         };
@@ -49,7 +44,7 @@ export function usePlayOnView(target: RefObject<SVGSVGElement | null>, build: Bu
           (entries) => {
             if (!entries[0]?.isIntersecting) return;
             approach.disconnect();
-            if (!motionStore.isPaused()) prepare();
+            prepare();
           },
           { rootMargin: "50% 0px" },
         );

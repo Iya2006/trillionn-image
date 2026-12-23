@@ -9,14 +9,14 @@ type FilmPlayerProps = {
   film: ProjectFilm;
   /** Nom du produit : il titre la fenêtre. */
   name: string;
-  /** Classe du bouton qui ouvre le film. */
+  /** Classe du bouton qui ouvre la vidéo. */
   className: string;
-  /** Contenu visible du bouton (image d'aperçu, pastille de lecture, libellé). */
+  /** Contenu visible du bouton (image d'aperçu, pastille de lecture). */
   children: ReactNode;
 };
 
 /**
- * Un bouton qui ouvre le film d'une réalisation dans une fenêtre modale, avec le son.
+ * Un bouton qui ouvre la vidéo d'une réalisation dans une fenêtre modale, avec le son.
  * La vidéo n'existe que pendant que la fenêtre est ouverte : rien n'est téléchargé avant le clic,
  * et la fermeture (bouton, Échap, clic à côté) arrête la lecture.
  */
@@ -82,10 +82,10 @@ export function FilmPlayer({ film, name, className, children }: FilmPlayerProps)
       >
         <div className="rl-dialog-bar">
           <h2 id={titleId} className="rl-dialog-title">
-            {name}, le film <span className="rl-dialog-time">{film.duration}</span>
+            {name} en vidéo <span className="rl-dialog-time">{film.duration}</span>
           </h2>
           <form method="dialog">
-            <button type="submit" className="rl-dialog-close" aria-label="Fermer le film">
+            <button type="submit" className="rl-dialog-close" aria-label="Fermer la vidéo">
               <CloseIcon />
             </button>
           </form>

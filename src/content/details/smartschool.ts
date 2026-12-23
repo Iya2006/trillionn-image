@@ -1082,7 +1082,7 @@ export const smartschool: ProjectDetails = {
             with: [
               "Inscription en ligne en trois étapes — établissement, administrateur, mot de passe — vérifiée par l’équipe SmartSchool avant activation.",
               "Connexion avec un identifiant, un e-mail ou un numéro de téléphone.",
-              "Enseignants et parents se connectent avec leur téléphone, leur e-mail ou leur matricule ; un code d’établissement les oriente s’ils ont des liens avec plusieurs écoles.",
+              "Enseignants et parents se connectent avec leur téléphone, leur e-\u2060mail ou leur matricule ; un code d’établissement les oriente s’ils ont des liens avec plusieurs écoles.",
               "Chacun n’accède qu’aux données de l’établissement auquel il se connecte : les données de chaque école restent séparées.",
             ],
             shots: [
@@ -1205,7 +1205,7 @@ export const smartschool: ProjectDetails = {
         ],
       },
     ],
-    note: "Les captures viennent de SmartSchool, dans un établissement de démonstration peuplé d’élèves fictifs : les numéros de téléphone et les adresses e-mail y sont masqués, et les notes, les bulletins et les incidents montrés sont des données de démonstration. Le catalogue décrit les fonctions disponibles en décembre 2026.",
+    note: "Les captures viennent de SmartSchool, dans un établissement de démonstration peuplé d’élèves fictifs : les numéros de téléphone et les adresses e-\u2060mail y sont masqués, et les notes, les bulletins et les incidents montrés sont des données de démonstration. Le catalogue décrit les fonctions disponibles en décembre 2026.",
   },
 
   cta: {

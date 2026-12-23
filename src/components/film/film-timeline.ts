@@ -1,5 +1,4 @@
 import { gsap } from "@/lib/gsap";
-import type { FilmChapterId } from "./chapters";
 import { MORPH_SQUARE, MORPH_X } from "./shapes";
 
 /**
@@ -22,12 +21,12 @@ const IN = 0.3;
 
 /** Point d'où s'ouvre chaque scène, en pourcentage de la toile (mesuré sur les scènes de film.css). */
 const ORIGINS: Record<Exclude<SceneName, "intro">, string> = {
-  web: "50% 45%", // l'étincelle de l'ouverture
-  app: "88% 73.5%", // la demande de devis reçue
+  web: "50% 45%", // le cœur du X de l'ouverture
+  app: "77.5% 82.8%", // la demande de devis reçue
   mobile: "65.6% 78.4%", // la tâche cochée
-  gestion: "79% 14%", // la notification « Commande prête »
-  motion: "33.4% 32.8%", // le stock réapprovisionné
-  outro: "57.8% 41%", // l'étincelle du X
+  gestion: "71.6% 13.9%", // la notification « Commande prête »
+  motion: "37.3% 33.2%", // le stock réapprovisionné
+  outro: "57.8% 41.1%", // le cœur du X
 };
 
 /** Couleurs animées en JavaScript : mêmes valeurs que tokens.css. */
@@ -39,17 +38,8 @@ export const FILM_LENGTH = Object.values(DURATIONS).reduce((sum, duration) => su
 /** Le premier lancement part d'ici : l'ouverture est à l'écran, les rubans vont se tracer. */
 export const FIRST_PLAY_FROM = 0.5;
 
-/** Image d'arrêt quand le film ne joue pas : l'ouverture complète, rubans tracés et étincelle allumée. */
+/** Image d'arrêt quand le film ne joue pas : l'ouverture complète, rubans tracés et X éclairé. */
 export const POSTER_TIME = 2.5;
-
-/** Moment, après le début d'un chapitre, où sa scène montre tout : son image d'arrêt. */
-export const CHAPTER_SETTLE: Record<FilmChapterId, number> = {
-  web: 4.5,
-  app: 4,
-  mobile: 3.9,
-  gestion: 4,
-  motion: 4.6,
-};
 
 export function buildFilmTimeline(root: HTMLElement) {
   const find = (name: SceneName) => {
@@ -81,33 +71,29 @@ export function buildFilmTimeline(root: HTMLElement) {
     const label = element.querySelector(".scn-copy .scn-label");
     if (label) content.from(label, { y: 16, opacity: 0, duration: 0.6 }, 0);
     const lines = all(element, ".scn-copy .scn-line > span");
-    if (lines.length) content.from(lines, { yPercent: 115, stagger: 0.09 }, 0.05);
+    // 130 % : au-delà de la hauteur d'une ligne, pour que les accents soient cachés eux aussi.
+    if (lines.length) content.from(lines, { yPercent: 130, stagger: 0.09 }, 0.05);
     const chips = all(element, ".scn-chips li");
     if (chips.length) content.from(chips, { y: 14, opacity: 0, duration: 0.5, stagger: 0.06 }, 0.6);
     outer.add(content, IN);
     return { element, outer, content };
   };
 
-  /* ---- 0. Ouverture : les six rubans se croisent au X, l’étincelle s’allume ---- */
+  /* ---- 0. Ouverture : les six rubans se croisent au X, qui s’éclaire ---- */
   const intro = () => {
     const element = find("intro");
     const t = gsap.timeline({ defaults: { ease: "expo.out" } });
     // Au premier lancement l'ouverture est déjà affichée : ce fondu ne sert qu'aux tours suivants.
     t.fromTo(element, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, immediateRender: false }, 0);
     t.from(all(element, ".intro-ribbon"), { drawSVG: "0% 0%", duration: 1.1, ease: "power3.inOut", stagger: 0.08 }, 0.5);
+    // svgOrigin des deux côtés : sans lui, la lumière grandirait depuis le coin du dessin.
     t.fromTo(
-      element.querySelector(".intro-glow"),
-      { scale: 0, opacity: 0 },
-      { scale: 1, opacity: 1, transformOrigin: "50% 50%", duration: 0.8, ease: "back.out(2)" },
-      1.35,
+      element.querySelector(".intro-light"),
+      { scale: 0.4, opacity: 0, svgOrigin: "320 320" },
+      { scale: 1, opacity: 1, svgOrigin: "320 320", duration: 1.3, ease: "power2.out" },
+      1.1,
     );
-    t.fromTo(
-      element.querySelector(".intro-flare"),
-      { scale: 0, rotation: -45, opacity: 0 },
-      { scale: 1, rotation: 0, opacity: 1, transformOrigin: "50% 50%", duration: 0.7 },
-      1.4,
-    );
-    t.fromTo(element.querySelector(".intro-core"), { scale: 0 }, { scale: 1, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(3)" }, 1.4);
+    t.fromTo(element.querySelector(".intro-x"), { opacity: 0.35 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 1.1);
     t.from(all(element, ".intro-tag > span"), { yPercent: 110, opacity: 0, duration: 0.8, stagger: 0.12 }, 1.55);
     t.set(element, { autoAlpha: 0 }, DURATIONS.intro);
     return t;
@@ -122,8 +108,11 @@ export function buildFilmTimeline(root: HTMLElement) {
     c.from(all(element, ".br-text i"), { scaleX: 0, transformOrigin: "0 50%", duration: 0.7, stagger: 0.06 }, 0.7);
     c.from(all(element, ".br-btns > *"), { scale: 0.8, opacity: 0, duration: 0.6, stagger: 0.06, ease: "back.out(2)" }, 0.8);
     c.from(element.querySelector(".br-visual"), { scale: 0.88, opacity: 0, duration: 1 }, 0.65);
-    c.from(element.querySelector(".br-sun"), { scale: 0, duration: 0.8, ease: "back.out(2)" }, 1);
-    c.from(element.querySelector(".br-hill"), { yPercent: 60, opacity: 0, duration: 0.9 }, 0.95);
+    // Le salon se meuble : la fenêtre, le canapé, puis la lampe et la plante.
+    c.from(element.querySelector(".room-window"), { y: 26, opacity: 0, duration: 0.9 }, 0.85);
+    c.from(element.querySelector(".room-sofa"), { x: 46, opacity: 0, duration: 0.9 }, 1);
+    c.from(element.querySelector(".room-lamp"), { y: -30, opacity: 0, duration: 0.8 }, 1.15);
+    c.from(element.querySelector(".room-plant"), { y: 22, opacity: 0, duration: 0.7 }, 1.25);
     c.from(element.querySelector(".br-badge"), { y: 12, opacity: 0, duration: 0.6 }, 1.35);
     c.from(all(element, ".br-card"), { y: 18, opacity: 0, duration: 0.7, stagger: 0.08 }, 1.05);
     // Le curseur rejoint le bouton et clique : la demande arrive.
@@ -162,8 +151,13 @@ export function buildFilmTimeline(root: HTMLElement) {
   /* ---- 3. Applications mobiles : l'application s'ouvre, une notification arrive ---- */
   const mobile = () => {
     const { element, outer, content: c } = stage("mobile");
-    c.from(element.querySelector(".mob-phone:not(.mob-phone--back)"), { y: 140, rotation: 18, opacity: 0, duration: 1.3 }, 0);
-    c.from(element.querySelector(".mob-phone--back"), { y: 160, opacity: 0, duration: 1.3 }, 0.15);
+    c.from(element.querySelector(".mob-phone:not(.mob-phone--back)"), { y: 140, opacity: 0, duration: 1.3 }, 0);
+    c.from(element.querySelector(".mob-phone--back"), { y: 190, opacity: 0, duration: 1.4 }, 0.12);
+    // Le second écran : l'itinéraire se trace, les étapes s'enchaînent.
+    c.from(element.querySelector(".trk-route"), { drawSVG: "0%", duration: 1.3, ease: "power2.inOut" }, 0.9);
+    c.from(element.querySelector(".trk-end"), { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2)" }, 2);
+    c.from(all(element, ".trk-steps li"), { x: -14, opacity: 0, duration: 0.6, stagger: 0.35 }, 1.2);
+    c.from(element.querySelector(".trk-btn"), { y: 14, opacity: 0, duration: 0.6 }, 1.5);
     c.from(all(element, ".mob-status, .mob-hello, .mob-q"), { y: 10, opacity: 0, duration: 0.6, stagger: 0.06 }, 0.6);
     c.from(all(element, ".mob-tile"), { scale: 0.6, opacity: 0, duration: 0.6, stagger: 0.07, ease: "back.out(2)" }, 0.8);
     c.from(all(element, ".mob-sec, .mob-list li"), { x: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, 1.05);
@@ -213,7 +207,6 @@ export function buildFilmTimeline(root: HTMLElement) {
     c.from(element.querySelector(".ed-box"), { scale: 0.6, opacity: 0, duration: 0.6 }, 0.85);
     c.to(shape, { morphSVG: MORPH_SQUARE, rotation: 90, fill: COLOR.app, transformOrigin: "50% 50%", duration: 0.9, ease: "expo.inOut" }, 1.6);
     c.to(shape, { morphSVG: MORPH_X, rotation: 180, fill: COLOR.white, duration: 0.95, ease: "expo.inOut" }, 2.7);
-    c.from(element.querySelector(".ed-spark"), { scale: 0, rotation: -90, transformOrigin: "50% 50%", duration: 0.7, ease: "back.out(3)" }, 3.55);
     c.from(element.querySelector(".ed-bezier"), { drawSVG: "0%", duration: 1, ease: "power2.inOut" }, 0.6);
     c.from(all(element, ".ed-knob, .ed-handle"), { opacity: 0, duration: 0.4, stagger: 0.05 }, 1.3);
     const bezier = element.querySelector<SVGPathElement>(".ed-bezier");
@@ -230,10 +223,10 @@ export function buildFilmTimeline(root: HTMLElement) {
   /* ---- Fin : « Sur mesure. », puis l'invitation ---- */
   const outro = () => {
     const { element, outer, content: c } = stage("outro");
-    c.from(all(element, ".out-char"), { yPercent: 120, rotation: 8, opacity: 0, duration: 0.8, stagger: 0.035 }, 0);
+    c.from(all(element, ".out-char"), { yPercent: 60, opacity: 0, duration: 0.8, stagger: 0.035 }, 0);
     c.from(element.querySelector(".out-line"), { scaleX: 0, transformOrigin: "0 50%", duration: 0.9, ease: "power3.inOut" }, 0.55);
     c.to(all(element, ".out-word, .out-line"), { y: -30, opacity: 0, duration: 0.5, ease: "power2.in" }, 1.9);
-    c.from(all(element, ".out-end .scn-line > span"), { yPercent: 115, stagger: 0.09 }, 2.2);
+    c.from(all(element, ".out-end .scn-line > span"), { yPercent: 130, stagger: 0.09 }, 2.2);
     c.from(element.querySelector(".out-btn"), { scale: 0.8, opacity: 0, duration: 0.7, ease: "back.out(2)" }, 2.65);
     // Fondu au noir avant que le film ne reprenne à l'ouverture.
     outer.to(element, { autoAlpha: 0, duration: 0.6, ease: "power2.in" }, DURATIONS.outro - 0.6);

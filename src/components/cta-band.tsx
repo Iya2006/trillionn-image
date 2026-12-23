@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Fragment } from "react";
+import { X_POINTS } from "@/components/brand/x-mark";
 import { BrochureLink } from "@/components/detail/brochure-link";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import { contactHref, phoneHref } from "@/config/site";
 import type { ProjectDetails } from "@/content/details";
-import { universeKeys } from "@/content/universes";
 
 type CtaBandProps = {
   /** Le titre en deux phrases ; la seconde est mise en couleur. */
@@ -22,15 +22,9 @@ type CtaBandProps = {
   phones?: readonly string[];
 };
 
-/** Les six rubans des métiers, qui se rejoignent dans l'étincelle du logo. */
-const RIBBONS = universeKeys.map((key, index) => {
-  const y = 40 + index * 64;
-  return { key, d: `M0 ${y}C220 ${y} 300 200 520 200` };
-});
-
 /**
  * Bandeau de fin de page : une phrase, l'action principale (le contact) et une seconde piste.
- * Les rubans se dessinent quand le bandeau arrive à l'écran, au rythme du défilement.
+ * Le fond reprend celui de l'accueil : le bleu de la marque et le X du logo, ton sur ton.
  */
 export function CtaBand({
   title,
@@ -45,20 +39,8 @@ export function CtaBand({
     <section className="cb" aria-labelledby="cb-title">
       <div className="wrap">
         <div className="cb-panel">
-          <svg className="cb-ribbons" viewBox="0 0 560 400" aria-hidden="true" focusable="false">
-            {RIBBONS.map((ribbon) => (
-              <path
-                key={ribbon.key}
-                className="cb-ribbon"
-                d={ribbon.d}
-                pathLength={1}
-                stroke={`var(--${ribbon.key})`}
-              />
-            ))}
-            <path
-              className="cb-spark"
-              d="M532 176C534 192 540 198 556 200C540 202 534 208 532 224C530 208 524 202 508 200C524 198 530 192 532 176Z"
-            />
+          <svg className="cb-x" viewBox="0 0 208 174" aria-hidden="true" focusable="false">
+            <polygon points={X_POINTS} />
           </svg>
           <div className="cb-copy">
             <h2 id="cb-title" className="cb-title">

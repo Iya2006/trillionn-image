@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Eclipse } from "./eclipse";
 
 type EclipseNoticeProps = {
-  /** Le titre en deux phrases ; la seconde est en or. */
+  /** Le titre en deux phrases ; la seconde est en bleu clair. */
   title: [string, string];
   text: ReactNode;
   /** Les boutons pour repartir. */

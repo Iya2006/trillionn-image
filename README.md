@@ -58,7 +58,7 @@ Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses
 - [Next.js 16](https://nextjs.org) (React 19, TypeScript)
 - [Tailwind CSS 4](https://tailwindcss.com)
 - [GSAP 3](https://gsap.com) pour les animations orchestrées, animations au défilement en CSS natif
-- Polices Instrument Sans et Gochi Hand, servies par le site lui-même
+- Police Instrument Sans, servie par le site lui-même
 
 ## Où modifier quoi
 
@@ -69,7 +69,7 @@ Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses
 | Les réalisations (accueil, galerie et page de chaque projet) | `src/content/projects.ts` |
 | Le détail d'une réalisation, d'après sa brochure (BoutikFlow, OrdiveX, SmartSchool) | `src/content/details/` (un fichier par logiciel), captures dans `public/realisations/<logiciel>/` |
 | La fiche PDF qu'on télécharge depuis la page d'un logiciel | dossier `public/fiches/` ; son nom et son poids affiché se règlent dans `brochure` du fichier de détail |
-| Les captures principales d'une réalisation (grande capture, téléphone, film) | `src/content/projects.ts`, images dans `public/realisations/` |
+| Les captures principales d'une réalisation (grande capture, téléphone, vidéo) | `src/content/projects.ts`, images dans `public/realisations/` |
 | Les partenaires qui utilisent nos logiciels, et leurs témoignages | `src/content/partners.ts`, logos dans `public/partenaires/`. La partie est toujours visible : un logiciel sans partenaire affiche « Premiers noms à venir », et les témoignages sont annoncés tant qu'aucun n'est publié. Aperçu de la partie remplie, avec des exemples, sur http://localhost:3000/apercu/temoignages (avec `npm run dev` seulement) |
 | Les questions du formulaire de projet | `src/components/contact/contact-schema.ts`, tranches de budget dans `src/config/site.ts` |
 | Les questions du formulaire de démonstration, logiciel par logiciel | `src/components/contact/demo-schema.ts` |

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Partenaires et témoignages (src/components/partners/) : qui utilise nos logiciels, notre
-   « Merci » écrit à la main, et ce qu'ils en disent. Dans la liste, la couleur du logiciel
-   (--p-accent) ne sert qu'aux pastilles et aux guillemets ; le texte reste nuit et ardoise.
+   remerciement, et ce qu'ils en disent. La couleur du logiciel (--p-accent) ne sert
+   qu'aux guillemets des témoignages ; le texte reste nuit et ardoise.
    ========================================================================== */
 
 @layer components {
@@ -9,14 +9,14 @@
     background: var(--blanc);
   }
 
-  /* La liste à gauche, le « Merci » à droite, à la même hauteur ; l'un sous l'autre sur un petit écran. */
+  /* La liste à gauche, le remerciement à droite, à la même hauteur ; l'un sous l'autre sur un petit écran. */
   .pa-duo {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(2rem, 1.25rem + 3vw, 4.5rem);
   }
 
-  /* Une longue liste de noms : le « Merci » garde une hauteur d'affiche et reste en vue à côté. */
+  /* Une longue liste de noms : le remerciement garde une hauteur d'affiche et reste en vue à côté. */
   @media (width >= 60rem) {
     .pa-duo {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -31,7 +31,7 @@
 
   /* ---------- Les noms, par logiciel ---------- */
 
-  /* Une courte liste s'étire à la hauteur du « Merci » ; une longue garde la hauteur de ses noms. */
+  /* Une courte liste s'étire à la hauteur du remerciement ; une longue garde la hauteur de ses noms. */
   .pa-roll {
     display: grid;
     border-bottom: 1px solid var(--filet);
@@ -52,12 +52,8 @@
     }
   }
 
-  /* Le nom du logiciel, et son secteur dessous, alignés après la pastille. */
+  /* Le nom du logiciel, et son secteur dessous. */
   .pa-product {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: 0.75rem;
     font-size: 1.0625rem;
     line-height: 1.35;
     font-weight: 650;
@@ -66,20 +62,11 @@
   }
 
   .pa-sector {
-    grid-column: 2;
+    display: block;
     font-size: 0.9375rem;
     font-weight: 500;
     letter-spacing: 0;
     color: var(--ardoise);
-  }
-
-  .pa-dot {
-    flex: none;
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-    background: var(--p-accent, var(--accent));
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-accent, var(--accent)) 22%, transparent);
   }
 
   .pa-names {
@@ -125,205 +112,69 @@
     color: var(--ardoise);
   }
 
-  /* Une place qui attend son premier nom : le contour pointillé des réseaux sociaux à venir. */
+  /* Une place qui attend son premier nom : écrite comme un nom, en plus léger. */
   .pa-soon {
-    justify-self: start;
-    padding: 0.5rem 1.1rem;
-    border: 1.5px dashed var(--ardoise-clair);
-    border-radius: 999px;
-    font-size: 1rem;
-    line-height: 1.4;
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+    line-height: 1.25;
     font-weight: 500;
+    letter-spacing: -0.03em;
     color: var(--ardoise);
   }
 
-  /* Sur la page d'un logiciel, un seul groupe : le titre, puis les noms, à mi-hauteur du « Merci ». */
+  /* Sur la page d'un logiciel, un seul groupe : le titre, puis les noms, à mi-hauteur du remerciement. */
   .pa-users {
     display: grid;
     align-content: center;
     justify-items: start;
   }
 
-  /* ---------- Le « Merci » ----------
-     Couleurs du produit, ou bleu TrillionX. Jamais currentColor dans color-mix() ici : Safari 16 se ferme. */
+  /* ---------- Le remerciement ----------
+     Couleurs du produit, ou bleu TrillionX, avec le X du logo en grand, ton sur ton. */
 
   .pa-thanks {
+    position: relative;
+    isolation: isolate;
     display: grid;
     align-content: space-between;
-    gap: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+    gap: clamp(3.5rem, 2rem + 5vw, 6.5rem);
     padding: clamp(1.75rem, 1rem + 2.4vw, 3rem);
+    overflow: clip;
     border-radius: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
-    background:
-      radial-gradient(circle, color-mix(in srgb, var(--p-text, var(--blanc)) 16%, transparent) 0.08rem, transparent 0.1rem)
-        0 0 / 1.25rem 1.25rem,
-      var(--p-bg, var(--accent));
+    background: var(--p-bg, var(--accent));
     color: var(--p-text, var(--blanc));
   }
 
-  .pa-merci {
-    max-width: 34rem;
-    margin-inline: -3% 0;
-  }
-
-  .pa-merci-svg {
-    display: block;
-    width: 100%;
+  .pa-x {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    width: 46rem;
     height: auto;
-    overflow: visible;
-  }
-
-  .pa-ink {
-    fill: none;
-    stroke: var(--p-accent, var(--blanc));
-    stroke-width: 11.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .pa-ink--hot {
-    stroke: var(--or-vif);
-    opacity: 0;
-  }
-
-  /* L'étincelle, au bout de son trajet : le point du « i ». */
-  .pa-pen {
-    offset-distance: 100%;
-    offset-rotate: 0deg;
-  }
-
-  .pa-spark {
-    fill: var(--or);
-    transition:
-      scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
-      rotate 0.6s var(--ease-out);
+    translate: 42% 40%;
+    fill: var(--p-text, var(--blanc));
+    opacity: 0.08;
   }
 
   .pa-thanks-title {
-    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
-    line-height: 1.2;
+    font-size: clamp(2rem, 1.4rem + 1.9vw, 3.125rem);
+    line-height: 1.04;
     font-weight: 600;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
+    letter-spacing: -0.045em;
+  }
+
+  .pa-thanks-title > span {
+    display: block;
+  }
+
+  .pa-thanks-title > span + span {
+    color: var(--p-accent, var(--accent-clair));
   }
 
   .pa-thanks-text {
-    max-width: 30rem;
-    margin-top: 0.75rem;
+    max-width: 27rem;
     line-height: 1.55;
-    color: var(--p-muted, #dce4ff);
-  }
-
-  /* Tant que le mot n'est pas arrivé à l'écran (data-phase, posé par reveal-on-view.tsx), la page est blanche ;
-     sans JavaScript ou avec les animations réduites, le mot est écrit d'emblée. */
-  .pa-merci[data-phase="wait"] .pa-merci-svg {
-    visibility: hidden;
-  }
-
-  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .pa-merci:not([data-phase]) .pa-merci-svg {
-      visibility: hidden;
-    }
-  }
-
-  /* L'entrée : l'étincelle écrit le mot (jusqu'à 68 %), bondit au-dessus du « i » et s'y allume.
-     Le trait, sa pointe dorée et l'étincelle avancent ensemble : même durée, même courbe.
-     Propriétés détaillées : le raccourci « animation » sans nom serait effacé à la compilation. */
-  .pa-merci[data-phase="intro"] :is(.pa-ink, .pa-pen, .pa-spark) {
-    animation-duration: 2.6s;
-    animation-fill-mode: both;
-  }
-
-  .pa-merci[data-phase="intro"] .pa-ink {
-    stroke-dasharray: 1 2;
-    animation-name: pa-write;
-  }
-
-  .pa-merci[data-phase="intro"] .pa-ink--hot {
-    stroke-dasharray: 0.05 2;
-    animation-name: pa-glow;
-  }
-
-  .pa-merci[data-phase="intro"] .pa-pen {
-    animation-name: pa-pen;
-  }
-
-  .pa-merci[data-phase="intro"] .pa-spark {
-    animation-name: pa-spark;
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .pa-thanks:hover .pa-merci[data-phase="in"] .pa-spark {
-      scale: 1.25;
-      rotate: 90deg;
-    }
-  }
-
-  @keyframes pa-write {
-    0% {
-      stroke-dashoffset: 1;
-      animation-timing-function: cubic-bezier(0.45, 0.05, 0.4, 0.98);
-    }
-
-    68%,
-    100% {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  @keyframes pa-glow {
-    0% {
-      opacity: 1;
-      stroke-dashoffset: 0.05;
-      animation-timing-function: cubic-bezier(0.45, 0.05, 0.4, 0.98);
-    }
-
-    68% {
-      opacity: 1;
-      stroke-dashoffset: -0.95;
-    }
-
-    82%,
-    100% {
-      opacity: 0;
-      stroke-dashoffset: -0.95;
-    }
-  }
-
-  @keyframes pa-pen {
-    0% {
-      offset-distance: 0%;
-      animation-timing-function: cubic-bezier(0.45, 0.05, 0.4, 0.98);
-    }
-
-    68% {
-      offset-distance: var(--written);
-      animation-timing-function: cubic-bezier(0.35, 0, 0.35, 1);
-    }
-
-    88%,
-    100% {
-      offset-distance: 100%;
-    }
-  }
-
-  @keyframes pa-spark {
-    0%,
-    68% {
-      scale: 0.62;
-      rotate: 0deg;
-      animation-timing-function: cubic-bezier(0.35, 0, 0.35, 1);
-    }
-
-    88% {
-      scale: 0.8;
-      rotate: 180deg;
-      animation-timing-function: cubic-bezier(0.3, 1.9, 0.5, 1);
-    }
-
-    100% {
-      scale: 1;
-      rotate: 180deg;
-    }
+    color: var(--p-muted, rgb(255 255 255 / 0.88));
   }
 
   /* ---------- Les témoignages ---------- */
@@ -392,21 +243,12 @@
   }
 
   .pa-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
     margin-top: 0.6rem;
-    padding: 0.25rem 0.75rem 0.25rem 0.6rem;
+    padding: 0.25rem 0.75rem;
     border-radius: 999px;
     background: var(--givre);
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--nuit);
-  }
-
-  .pa-chip .pa-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    box-shadow: none;
   }
 }

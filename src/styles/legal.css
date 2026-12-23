@@ -1,6 +1,6 @@
 /* ==========================================================================
    Pages légales (mentions légales, confidentialité) : une colonne de lecture,
-   la fiche de l'éditeur en carte blanche, des liens soulignés d'or.
+   la fiche de l'éditeur en carte blanche, des liens soulignés de bleu.
    ========================================================================== */
 
 @layer components {
@@ -41,13 +41,13 @@
   }
 
   .lg li::marker {
-    color: var(--or);
+    color: var(--accent);
   }
 
   .lg a {
     color: var(--nuit);
     text-decoration: underline;
-    text-decoration-color: var(--or);
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
     overflow-wrap: anywhere;

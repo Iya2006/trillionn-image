@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Pied de page : la table du studio
-   Une carte par métier, plus une note, glissées derrière le bandeau du bas comme des
-   tirages dans une poche. Le bord de la poche est le spectre, aux couleurs des six métiers.
+   Pied de page : le jeu de cartes du studio
+   Une carte par métier, et une pour nous écrire, glissées derrière le bandeau du bas comme
+   dans une poche. Tout est dans les bleus de la marque.
    Modèle d'origine : references/footers/tuck-pile-footer.tsx
    ========================================================================== */
 
 @layer components {
   .ftr {
-    --focus: var(--or);
+    --focus: var(--blanc);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -50,6 +50,10 @@
     display: block;
   }
 
+  .ftr-title span + span {
+    color: var(--accent-clair);
+  }
+
   .ftr-intro {
     max-width: 34rem;
     color: var(--ardoise-clair);
@@ -64,57 +68,43 @@
     display: flex;
     flex: 1 0 auto;
     flex-direction: column;
-    width: min(100%, var(--container));
+    width: min(100% - 2 * var(--gutter), var(--container));
     margin-inline: auto;
   }
 
   .pile-stage {
     /* Largeur d'une carte ; sa hauteur vaut 1,6 fois sa largeur. Sept cartes se partagent la table. */
-    --cw: clamp(112px, 16.6cqw, 236px);
+    --cw: clamp(7rem, 17.4cqw, 15rem);
     position: relative;
     flex: 1 0 auto;
-    min-height: calc(var(--cw) * 1.18);
-    margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
-  }
-
-  .pile-hand {
-    font-family: var(--font-hand), "Segoe Print", "Bradley Hand", cursive;
-  }
-
-  /* Tant que le script n'a pas posé data-hand, une police du système : la police manuscrite
-     n'est alors téléchargée qu'à l'approche du pied de page (voir footer-pile.tsx). */
-  @media (scripting: enabled) {
-    .pile:not([data-hand]) .pile-hand {
-      font-family: "Segoe Print", "Bradley Hand", cursive;
-    }
+    min-height: calc(var(--cw) * 1.32);
+    margin: clamp(2rem, 1rem + 3vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
   /* ---- Les cartes ----
-     --up vaut 1 quand la carte est soulevée : survol, focus clavier, épinglée par un clic.
-     La position soulevée est calculée à partir de --up, une seule règle par état suffit. */
+     --up vaut 1 quand la carte est soulevée (survol, focus clavier) : elle monte et se redresse.
+     La position est calculée à partir de --up, une seule règle par état suffit. */
 
   .pile-card {
     --cx: var(--wcx);
     --rest: var(--wrest);
-    --lift: var(--wlift);
+    --z: var(--wz);
+    --lift: 1.46;
     --up: 0;
     position: absolute;
     left: calc(var(--cx) * 100% - var(--cw) / 2);
     bottom: calc((var(--rest) - 1.6) * var(--cw));
     z-index: calc(var(--z) + var(--up) * 40);
+    display: block;
     width: var(--cw);
     height: calc(var(--cw) * 1.6);
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    touch-action: manipulation;
+    color: var(--c-ink);
+    text-decoration: none;
     -webkit-tap-highlight-color: transparent;
-    translate:
-      calc(var(--up) * (var(--dx) * var(--cw) + var(--shift, 0px)))
-      calc(var(--up) * (var(--rest) - var(--lift)) * var(--cw));
-    rotate: calc((var(--rr) + var(--up) * (var(--lr) - var(--rr))) * 1deg + var(--up) * var(--tilt, 0deg));
+    translate: 0 calc(var(--up) * (var(--rest) - var(--lift)) * var(--cw));
+    rotate: calc((1 - var(--up)) * var(--tilt));
     transition:
       translate 0.62s var(--ease-out),
       rotate 0.62s var(--ease-out);
@@ -126,14 +116,46 @@
       z-index 0.62s linear(0, 0.8 2%, 0.8 98%, 1);
   }
 
-  .pile-card:is([aria-pressed="true"], :focus-visible),
-  .pile-card--note:has(+ .pile-sticker:focus-visible) {
+  /* Un fond clair, un fond foncé : deux voisines se détachent toujours. */
+  .pile-card {
+    --c-bg: #e3e9ff;
+    --c-ink: var(--nuit);
+  }
+
+  .pile-card--app,
+  .pile-card--contact {
+    --c-bg: var(--accent);
+    --c-ink: var(--blanc);
+  }
+
+  .pile-card--mobile {
+    --c-bg: var(--accent-clair);
+  }
+
+  .pile-card--gestion {
+    --c-bg: var(--blanc);
+  }
+
+  .pile-card--auto {
+    --c-bg: #1c3bc4;
+    --c-ink: var(--blanc);
+  }
+
+  .pile-card--motion {
+    --c-bg: #c2cefb;
+  }
+
+  .pile-card:focus-visible {
     --up: 1;
+    border-radius: calc(var(--cw) * 0.075);
+  }
+
+  .pile-card:active {
+    --up: 0.12;
   }
 
   @media (hover: hover) {
-    .pile-card:hover,
-    .pile-card--note:has(+ .pile-sticker:hover) {
+    .pile-card:hover {
       --up: 1;
     }
   }
@@ -150,82 +172,44 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-radius: 3px;
-    box-shadow: 0 calc(12px + var(--up) * 14px) calc(24px + var(--up) * 24px) -12px rgb(3 8 13 / 0.75);
-    transition: box-shadow 0.62s var(--ease-out);
+    border-radius: calc(var(--cw) * 0.075);
+    background: var(--c-bg);
+    box-shadow: 0 1rem 2.25rem -1rem rgb(3 8 13 / 0.7);
   }
 
-  .pile-face svg {
+  .pile-face > svg {
     display: block;
     width: 100%;
     height: 100%;
   }
 
+  /* Le nom du métier, sur deux lignes au plus, au-dessus du dessin. */
+  .pile-name {
+    position: absolute;
+    top: calc(var(--cw) * 0.08);
+    left: calc(var(--cw) * 0.09);
+    max-width: calc(var(--cw) * 0.78);
+    font-size: clamp(0.6875rem, calc(var(--cw) * 0.086), 1.25rem);
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
   /* Entrée : avant l'arrivée à l'écran, les cartes attendent dans la poche (sans JavaScript, elles restent posées). */
-  @media (scripting: enabled) {
+  .pile[data-phase="wait"] .pile-card {
+    translate: 0 calc((var(--rest) + 0.12) * var(--cw));
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .pile:not([data-phase]) .pile-card {
       translate: 0 calc((var(--rest) + 0.12) * var(--cw));
     }
   }
 
   .pile[data-phase="intro"] .pile-card {
-    transition-duration: 0.78s;
-    transition-delay: calc(var(--i) * 95ms + 120ms);
-  }
-
-  /* ---- L'enveloppe, cachée sous la note ---- */
-
-  .pile-sticker {
-    --cx: var(--wcx);
-    --up: 0;
-    /* L'enveloppe se pose sur la note dorée : un contour de focus or ne s'y verrait pas. */
-    --focus: var(--nuit);
-    position: absolute;
-    left: calc(var(--cx) * 100% - var(--cw) * 0.42);
-    bottom: calc(var(--cw) * -0.72);
-    z-index: 50;
-    display: block;
-    width: calc(var(--cw) * 0.62);
-    aspect-ratio: 1;
-    border-radius: 0.75rem;
-    visibility: hidden;
-    translate: 0 calc(var(--up) * var(--cw) * -0.84);
-    rotate: calc(-14deg + var(--up) * 8deg);
-    filter: drop-shadow(0 6px 10px rgb(3 8 13 / 0.55));
-    -webkit-tap-highlight-color: transparent;
-    transition:
-      translate 0.55s cubic-bezier(0.3, 1.35, 0.5, 1),
-      rotate 0.55s cubic-bezier(0.3, 1.35, 0.5, 1),
-      visibility 0s 0.55s;
-  }
-
-  .pile-sticker svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .pile-card--note:is([aria-pressed="true"], :focus-visible) + .pile-sticker,
-  .pile-sticker:focus-visible {
-    --up: 1;
-    visibility: visible;
-    transition-delay: 0.12s, 0.12s, 0s;
-  }
-
-  @media (hover: hover) {
-    .pile-card--note:hover + .pile-sticker,
-    .pile-sticker:hover {
-      --up: 1;
-      visibility: visible;
-      transition-delay: 0.12s, 0.12s, 0s;
-    }
-
-    .pile-sticker:hover {
-      translate: 0 calc(var(--cw) * -0.92);
-      rotate: 4deg;
-      transition-delay: 0s;
-    }
+    transition-duration: 0.9s;
+    transition-timing-function: var(--ease-out-expo);
+    transition-delay: calc(var(--i) * 80ms);
   }
 
   /* ---- La carte motion design : la balle rebondit tant que la carte est soulevée ----
@@ -251,75 +235,70 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .pile:not([data-still]) .pile-card--motion:is([aria-pressed="true"], :focus-visible) :is(.pile-ball-x, .pile-ball-y, .pile-ball, .pile-play) {
+    .pile-card--motion:focus-visible :is(.pile-ball-x, .pile-ball-y, .pile-ball, .pile-play) {
       animation: var(--anim) 1.6s linear infinite alternate;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-    .pile:not([data-still]) .pile-card--motion:hover :is(.pile-ball-x, .pile-ball-y, .pile-ball, .pile-play) {
+    .pile-card--motion:hover :is(.pile-ball-x, .pile-ball-y, .pile-ball, .pile-play) {
       animation: var(--anim) 1.6s linear infinite alternate;
     }
   }
 
-  /* ---- La carte automatisation : le signal parcourt les trois branches tant que la carte est soulevée ----
-     Au repos, chaque signal attend à mi-chemin : la carte se lit déjà comme un circuit. */
+  /* ---- La carte automatisation : le signal parcourt les trois branches tant que la carte est soulevée ---- */
 
   .pile-flow {
     stroke-dasharray: 0.2 1.2;
-    stroke-dashoffset: -0.4;
+    stroke-dashoffset: 0.2;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .pile:not([data-still]) .pile-card--auto:is([aria-pressed="true"], :focus-visible) .pile-flow {
+    .pile-card--auto:focus-visible .pile-flow {
       animation: pile-flow 1.4s calc(var(--d) * 0.18s) linear infinite;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-    .pile:not([data-still]) .pile-card--auto:hover .pile-flow {
+    .pile-card--auto:hover .pile-flow {
       animation: pile-flow 1.4s calc(var(--d) * 0.18s) linear infinite;
     }
   }
 
-  /* ---- Petit écran : cartes plus grandes et plus serrées, la note passe devant ---- */
+  /* ---- Petit écran : deux rangs, quatre cartes au fond et trois devant, tous les noms lisibles ---- */
 
-  @container (width < 760px) {
+  @media (width < 48rem) {
+    .pile {
+      width: 100%;
+    }
+  }
+
+  @container (width < 44rem) {
     .pile-stage {
-      --cw: clamp(96px, 27cqw, 172px);
-      min-height: calc(var(--cw) * 1.5);
+      --cw: clamp(6rem, 30cqw, 12rem);
+      min-height: calc(var(--cw) * 1.62);
     }
 
     .pile-card {
       --cx: var(--ncx);
       --rest: var(--nrest);
-      --lift: var(--nlift);
+      --z: var(--nz);
+      --lift: 1.58;
     }
 
-    .pile-card--note {
-      z-index: calc(8 + var(--up) * 40);
-    }
-
-    .pile-sticker {
-      --cx: var(--ncx);
+    .pile-name {
+      font-size: clamp(0.6875rem, calc(var(--cw) * 0.106), 1.25rem);
     }
   }
 
-  /* ---- Le bandeau : la poche, bordée par le spectre ---- */
+  /* ---- Le bandeau : la poche ---- */
 
   .ftr-panel {
     position: relative;
     z-index: 2;
     padding-block: clamp(3rem, 2rem + 3vw, 4.5rem) 2rem;
     background: var(--abysse);
-  }
-
-  .ftr-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 4px;
-    background: var(--spectrum);
+    box-shadow: 0 -1.5rem 3rem -1.5rem rgb(3 8 13 / 0.8);
   }
 
   .ftr-grid {
@@ -368,10 +347,6 @@
     display: block;
   }
 
-  .ftr-tagline span:last-child {
-    color: var(--ardoise-clair);
-  }
-
   .ftr-social {
     margin-top: 1.75rem;
   }
@@ -394,7 +369,7 @@
     color: var(--ardoise-clair);
   }
 
-  .ftr ul {
+  .ftr-panel ul {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -417,14 +392,6 @@
 
   .ftr-area {
     color: var(--ardoise-clair);
-  }
-
-  .ftr-dot {
-    flex: none;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--u);
   }
 
   /* Soulignement qui se trace au survol, puis repart par le côté opposé. */
@@ -450,14 +417,14 @@
 
   /* ---- La signature : TRILLIONX sur toute la largeur, posé sur le filet des mentions ----
      Les lettres montent de sous le filet quand le mot arrive à l'écran (data-phase, posé par
-     reveal-on-view.tsx), puis l'étincelle du logo s'allume au cœur du X. */
+     reveal-on-view.tsx). */
 
   .ftr-sign {
     margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
   }
 
   .ftr-word {
-    /* Coupé en bas seulement : les lettres sortent du filet, le saut au survol peut dépasser en haut. */
+    /* Coupé en bas : les lettres sortent du filet. */
     clip-path: inset(-30% -3% 0);
   }
 
@@ -468,24 +435,10 @@
     overflow: visible;
   }
 
-  .ftr-hit {
-    fill: none;
-    pointer-events: all;
-  }
-
   .ftr-letter {
     fill: var(--blanc);
     transform-box: fill-box;
     transition: translate 0.5s var(--ease-out);
-  }
-
-  .ftr-spark {
-    transform-box: fill-box;
-    transform-origin: center;
-    pointer-events: none;
-    transition:
-      scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1),
-      opacity 0.4s var(--ease-out);
   }
 
   /* Tant que le mot n'est pas arrivé à l'écran, les lettres attendent sous le filet
@@ -494,19 +447,9 @@
     translate: 0 104%;
   }
 
-  .ftr-word[data-phase="wait"] .ftr-spark {
-    opacity: 0;
-    scale: 0;
-  }
-
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .ftr-word:not([data-phase]) .ftr-letter {
       translate: 0 104%;
-    }
-
-    .ftr-word:not([data-phase]) .ftr-spark {
-      opacity: 0;
-      scale: 0;
     }
   }
 
@@ -514,21 +457,6 @@
     transition-duration: 1s;
     transition-timing-function: var(--ease-out-expo);
     transition-delay: calc(var(--i) * 60ms);
-  }
-
-  .ftr-word[data-phase="intro"] .ftr-spark {
-    transition-delay: 0.9s;
-  }
-
-  /* Survol : la lettre sous la souris sautille, l'étincelle s'avive au passage sur le X. */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .ftr-word[data-phase="in"] .ftr-key:hover .ftr-letter {
-      translate: 0 -6%;
-    }
-
-    .ftr-word[data-phase="in"] .ftr-key--x:hover ~ .ftr-spark {
-      scale: 1.4;
-    }
   }
 
   .ftr-sign + .ftr-legal {
@@ -563,11 +491,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .pile-card,
-    .pile-face,
-    .pile-sticker,
     .ftr-label::after,
-    .ftr-letter,
-    .ftr-spark {
+    .ftr-letter {
       transition: none;
     }
   }

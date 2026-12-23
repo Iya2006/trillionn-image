@@ -6,10 +6,6 @@
   /* Marque */
   --nuit: #0f1c27;
   --abysse: #08121b;
-  --or: #f5b443;
-  --or-vif: #ffc24d;
-  --or-clair: #ffe3a3;
-  --coeur: #fff3d3;
   --blanc: #ffffff;
   --givre: #f1f4f7;
   --brume: #e6ebf0;
@@ -22,6 +18,8 @@
   --porcelaine: #f7f9fc;
   --filet: #e3e8ef;
   --accent: #2448e0;
+  /* Le même bleu, éclairci : seconde phrase des titres, icônes et repères sur fond sombre ou bleu. */
+  --accent-clair: #b4c3ff;
   /* Erreurs de formulaire : 6,6:1 sur blanc. */
   --erreur: #b42318;
   --ombre-flottante: 0 0 0 1px rgb(15 28 39 / 0.06), 0 18px 40px -22px rgb(15 28 39 / 0.28);
@@ -37,11 +35,11 @@
   --app-soft: #ede6ff;
   --mobile: #ff5a3c;
   --mobile-fg: #0f1c27;
-  --mobile-ink: #c9361b;
+  --mobile-ink: #be3118;
   --mobile-soft: #ffe7e1;
   --gestion: #12c59a;
   --gestion-fg: #0f1c27;
-  --gestion-ink: #0a7f63;
+  --gestion-ink: #08775d;
   --gestion-soft: #dcf6ee;
   --motion: #ff3ea5;
   --motion-fg: #0f1c27;
@@ -52,18 +50,6 @@
   --auto-fg: #0f1c27;
   --auto-ink: #006d84;
   --auto-soft: #dcf5fa;
-
-  /* Le spectre : filet de marque aux six couleurs, qui passe par l'or */
-  --spectrum: linear-gradient(
-    90deg,
-    var(--web),
-    var(--app),
-    var(--motion),
-    var(--mobile),
-    var(--or),
-    var(--gestion),
-    var(--auto)
-  );
 
   /* Mise en page */
   --container: 82rem;
@@ -83,10 +69,6 @@
 @theme {
   --color-*: initial;
 
-  /* Titre d'accueil : la taille suit la largeur de sa colonne (unité cqi, la colonne est un conteneur).
-     « Nous créons votre » mesure 8,1 fois la taille du texte en largeur 80 : 12cqi le garde sur une ligne. */
-  --text-hero: clamp(2.25rem, 12cqi, 5.75rem);
-  --text-hero--line-height: 1;
   --text-display: clamp(2rem, 1.3rem + 2.9vw, 4rem);
   --text-display--line-height: 1.02;
   --text-title: clamp(1.375rem, 1.12rem + 1vw, 2rem);
@@ -102,7 +84,6 @@
   --color-white: var(--blanc);
   --color-nuit: var(--nuit);
   --color-abysse: var(--abysse);
-  --color-or: var(--or);
   --color-givre: var(--givre);
   --color-ligne: var(--ligne);
   --color-ardoise: var(--ardoise);

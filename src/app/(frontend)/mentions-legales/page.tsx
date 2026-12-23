@@ -119,7 +119,7 @@ export default function LegalNoticePage() {
           </h2>
           <ul>
             <li>Conception, développement, illustrations et animations : {legal.company}.</li>
-            <li>Polices Instrument Sans et Gochi Hand, sous licence libre, servies par le site lui-même.</li>
+            <li>Police Instrument Sans, sous licence libre, servie par le site lui-même.</li>
             <li>
               Logos des réseaux sociaux : tracés repris de Simple Icons, projet publié sous licence CC0. Facebook,
               Instagram, TikTok, X et WhatsApp sont des marques de leurs propriétaires respectifs.

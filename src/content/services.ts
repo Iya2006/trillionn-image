@@ -199,7 +199,7 @@ export const services: Service[] = [
     },
     situations: [
       { title: "Vos équipes recopient les mêmes informations", text: "Une saisie unique, puis les données circulent seules entre vos outils." },
-      { title: "Vos clients attendent une réponse", text: "Confirmations, relances et rappels envoyés au bon moment, par e-mail, SMS ou WhatsApp." },
+      { title: "Vos clients attendent une réponse", text: "Confirmations, relances et rappels envoyés au bon moment, par e-\u2060mail, SMS ou WhatsApp." },
       { title: "Vous perdez la trace de vos prospects", text: "Un CRM qui garde l’historique de chaque client et vous dit qui relancer aujourd’hui." },
     ],
     deliverables: [

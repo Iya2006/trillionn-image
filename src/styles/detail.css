@@ -50,7 +50,7 @@
   .dt-lead a {
     color: var(--nuit);
     font-weight: 600;
-    text-decoration-color: var(--u, var(--or));
+    text-decoration-color: var(--u, var(--accent));
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
   }
@@ -86,7 +86,7 @@
 
   .svc-hero {
     background:
-      radial-gradient(56rem 30rem at 88% 0%, color-mix(in srgb, var(--u) 16%, transparent), transparent 70%),
+      radial-gradient(56rem 30rem at 88% 0%, color-mix(in srgb, var(--u) 16%, var(--porcelaine)), var(--porcelaine) 70%),
       var(--porcelaine);
   }
 
@@ -109,24 +109,6 @@
     line-height: 1;
     font-weight: 650;
     letter-spacing: -0.045em;
-  }
-
-  /* L'icône du métier, sur sa couleur, posée devant le nom comme une initiale. */
-  .svc-ico {
-    display: inline-grid;
-    place-items: center;
-    width: 0.92em;
-    height: 0.92em;
-    margin-right: 0.2em;
-    border-radius: 0.24em;
-    background: var(--u);
-    color: var(--u-fg);
-    vertical-align: -0.1em;
-  }
-
-  .svc-ico svg {
-    width: 0.5em;
-    height: 0.5em;
   }
 
   .svc-tagline {
@@ -173,17 +155,13 @@
     margin-top: 2rem;
   }
 
-  /* Le plan de travail pointillé de la carte du métier, en grand. */
+  /* Le fond uni de la carte du métier, en grand. */
   .svc-stage {
     display: grid;
     place-items: center;
     padding: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
     border-radius: clamp(1.25rem, 1rem + 1vw, 2rem);
-    background:
-      radial-gradient(circle, color-mix(in oklab, var(--u) 30%, transparent) 0.08rem, transparent 0.1rem) 0 0 /
-        1.25rem 1.25rem,
-      var(--u-soft);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--u) 18%, transparent);
+    background: var(--u-soft);
   }
 
   .svc-stage .svc-art {
@@ -237,7 +215,7 @@
 
   .svc-situations li {
     padding-top: 1.25rem;
-    border-top: 3px solid var(--u);
+    border-top: 2px solid var(--u);
   }
 
   .svc-situation-title {
@@ -469,13 +447,14 @@
     position: relative;
     isolation: isolate;
     display: grid;
-    place-items: center;
+    place-items: start center;
     aspect-ratio: 16 / 10;
+    min-height: 0;
     margin-bottom: 0.9rem;
     overflow: clip;
     border-radius: 1.25rem;
     background:
-      radial-gradient(28rem 18rem at 0% 0%, var(--p-glow), transparent 64%),
+      radial-gradient(28rem 18rem at 0% 0%, var(--p-glow), var(--p-bg) 64%),
       var(--p-bg);
     color: var(--p-text);
     box-shadow: 0 0 0 1px rgb(15 28 39 / 0.08);
@@ -486,37 +465,23 @@
     top: 0.85rem;
     left: 0.85rem;
     z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.3rem 0.8rem 0.3rem 0.65rem;
+    padding: 0.35rem 0.85rem;
     border-radius: 999px;
     background: color-mix(in srgb, var(--p-accent) 20%, transparent);
     font-size: 0.8125rem;
     font-weight: 600;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
   }
 
-  .pt-sector::before {
-    content: "";
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    background: var(--p-accent);
-  }
-
-  /* L'écran, incliné comme posé sur un bureau, comme dans la galerie des réalisations. */
+  /* L'écran, bien droit, coupé par le bas de la tuile, comme dans la galerie des réalisations. */
   .pt-screen {
-    width: 76%;
+    width: 86%;
+    margin-top: 18%;
     overflow: clip;
-    border-radius: 0.6rem;
+    border-radius: 0.6rem 0.6rem 0 0;
     background: var(--blanc);
     box-shadow:
       0 0 0 1px rgb(15 28 39 / 0.1),
-      0 30px 50px -24px rgb(0 0 0 / 0.6);
-    transform: perspective(1200px) rotateX(8deg) rotateY(-13deg) rotateZ(2deg);
-    translate: 4% 12%;
+      0 20px 44px -16px rgb(0 0 0 / 0.5);
   }
 
   .pt-screen img {
@@ -582,14 +547,11 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .pt-screen {
-      transition:
-        transform 0.7s var(--ease-out-expo),
-        translate 0.7s var(--ease-out-expo);
+      transition: translate 0.7s var(--ease-out-expo);
     }
 
     .pt-card:hover .pt-screen {
-      transform: perspective(1200px) rotateX(4deg) rotateY(-6deg) rotateZ(1deg);
-      translate: 2% 8%;
+      translate: 0 -0.6rem;
     }
   }
 
@@ -632,7 +594,7 @@
 
   .sl-link:hover {
     box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--u) 50%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
       0 16px 32px -22px rgb(15 28 39 / 0.4);
   }
 
@@ -642,16 +604,16 @@
     width: 2.6rem;
     height: 2.6rem;
     border-radius: 0.8rem;
-    background: var(--u-soft);
-    color: var(--u-ink);
+    background: var(--web-soft);
+    color: var(--accent);
     transition:
       background-color 0.25s var(--ease-out),
       color 0.25s var(--ease-out);
   }
 
   .sl-link:hover .sl-ico {
-    background: var(--u);
-    color: var(--u-fg);
+    background: var(--accent);
+    color: var(--blanc);
   }
 
   .sl-ico svg {
@@ -685,7 +647,7 @@
   }
 
   .sl-link:hover > svg {
-    color: var(--u-ink);
+    color: var(--accent);
     translate: 3px 0;
   }
 
@@ -693,7 +655,7 @@
 
   .pj-hero {
     background:
-      radial-gradient(64rem 40rem at 0% 0%, var(--p-glow), transparent 62%),
+      radial-gradient(64rem 40rem at 0% 0%, var(--p-glow), var(--p-bg) 62%),
       var(--p-bg);
     color: var(--p-text);
   }

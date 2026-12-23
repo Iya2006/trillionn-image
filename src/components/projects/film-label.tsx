@@ -2,8 +2,8 @@ import { PlayIcon } from "@/components/ui/icons";
 import type { Project } from "@/content/projects";
 
 /**
- * Pastille de lecture posée en bas de l'image d'aperçu, sans rien masquer du film.
- * Le nom du produit n'est lu que par les lecteurs d'écran.
+ * Pastille de lecture de la vidéo d'un produit : un triangle et la durée.
+ * Ce que fait le bouton est lu par les lecteurs d'écran.
  */
 export function FilmLabel({ project }: { project: Project }) {
   return (
@@ -11,11 +11,9 @@ export function FilmLabel({ project }: { project: Project }) {
       <span className="rl-play" aria-hidden="true">
         <PlayIcon />
       </span>
-      <span className="rl-film-text">
-        <span className="rl-film-cta">
-          Voir le film<span className="sr-only"> de {project.name}</span>
-        </span>
-        <span className="rl-film-time">{project.film.duration}</span>
+      <span className="rl-film-time">
+        <span className="sr-only">Regarder la présentation vidéo de {project.name}, </span>
+        {project.film.duration}
       </span>
     </span>
   );

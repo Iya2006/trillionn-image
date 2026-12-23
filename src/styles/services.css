@@ -1,7 +1,6 @@
 /* ==========================================================================
    Métiers : six cartes blanches, deux rangées de trois sur grand écran.
-   Chaque carte pose son illustration sur un plan de travail pointillé, à la couleur du métier,
-   comme le canevas du film d'accueil.
+   Chaque carte pose son illustration sur un fond uni, à la teinte claire de son métier.
    ========================================================================== */
 
 @layer components {
@@ -59,10 +58,7 @@
     place-items: center;
     padding: clamp(1rem, 0.6rem + 1vw, 1.5rem);
     border-radius: 1rem;
-    background:
-      radial-gradient(circle, color-mix(in oklab, var(--u) 30%, transparent) 0.08rem, transparent 0.1rem) 0 0 /
-        1.1rem 1.1rem,
-      var(--u-soft);
+    background: var(--u-soft);
   }
 
   .svc-art {

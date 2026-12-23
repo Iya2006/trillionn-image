@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { X_POINTS } from "@/components/brand/x-mark";
 import { SocialLinks } from "@/components/social-links";
 import { BrandIcon } from "@/components/ui/brand-icons";
 import { MailIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
@@ -25,9 +26,9 @@ type ContactBlockProps = {
 };
 
 /**
- * Le bloc de contact, partagé par l'accueil et les pages Contact et Démonstration : un panneau sombre
- * avec, à gauche, le titre et les autres moyens de nous joindre, à droite le formulaire sur une carte
- * blanche.
+ * Le bloc de contact, partagé par l'accueil et les pages Contact et Démonstration : un panneau au bleu
+ * de la marque avec, à gauche, le titre et les autres moyens de nous joindre, à droite le formulaire
+ * sur une carte blanche.
  */
 export function ContactBlock({
   id,
@@ -53,6 +54,9 @@ export function ContactBlock({
     >
       <div className="wrap">
         <div className="ct-panel">
+          <svg className="ct-x" viewBox="0 0 208 174" aria-hidden="true" focusable="false">
+            <polygon points={X_POINTS} />
+          </svg>
           {title && (
             <div className="ct-head">
               <h2 id={headingId} className="ct-title">

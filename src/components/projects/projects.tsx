@@ -12,9 +12,9 @@ import { ProjectProof } from "./project-proof";
 const EAGER = { loading: "eager", fetchPriority: "high" } as const;
 
 /**
- * Le visuel d'un logiciel : sa capture (et sa capture sur téléphone, s'il en a une) et son film,
- * ou le film seul. Sert aux cartes de l'accueil et à l'en-tête de la page du projet (priority).
- * Le film garde son format : vertical, ou paysage (SmartSchool).
+ * Le visuel d'un logiciel : sa capture (et sa capture sur téléphone, s'il en a une) et sa vidéo,
+ * ou la vidéo seule. Sert aux cartes de l'accueil et à l'en-tête de la page du projet (priority).
+ * La vidéo garde son format : vertical, ou paysage (SmartSchool).
  */
 export function ProjectVisual({ project, priority = false }: { project: Project; priority?: boolean }) {
   const { film, shot, phone } = project;

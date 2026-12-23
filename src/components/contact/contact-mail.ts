@@ -24,7 +24,7 @@ export type MailSettings = { host: string; port: number; user: string; pass: str
 /** Délais courts : le visiteur attend la réponse du formulaire (par défaut, nodemailer patiente jusqu'à 10 minutes). */
 const TIMEOUTS = { connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 20_000 } as const;
 
-const COLORS = { nuit: "#0f1c27", or: "#f5b443", ardoise: "#586675", whatsapp: "#25d366" } as const;
+const COLORS = { nuit: "#0f1c27", accent: "#2448e0", voile: "#dfe5ff", ardoise: "#586675", whatsapp: "#25d366" } as const;
 
 export function mailSettings(): MailSettings | null {
   const host = process.env.SMTP_HOST?.trim() ?? "";
@@ -158,15 +158,15 @@ function composeRequestEmail(request: Request, receivedAt: Date): RequestEmail {
     actions.push({
       label: "Répondre par e-mail",
       href: `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(request.replySubject)}`,
-      background: COLORS.nuit,
+      background: COLORS.accent,
       color: "#ffffff",
     });
   }
   actions.push({
     label: "Appeler",
     href: international ? `tel:+${international}` : phoneHref(phone),
-    background: COLORS.or,
-    color: COLORS.nuit,
+    background: COLORS.nuit,
+    color: "#ffffff",
   });
   if (international) {
     actions.push({ label: "WhatsApp", href: `https://wa.me/${international}`, background: COLORS.whatsapp, color: COLORS.nuit });
@@ -204,7 +204,7 @@ function composeRequestEmail(request: Request, receivedAt: Date): RequestEmail {
 
   const messageBlock = message
     ? `<p style="margin:20px 0 8px;font-size:14px;color:${COLORS.ardoise}">Message</p>
-<div style="padding:14px 16px;background:#f6f8fa;border-left:3px solid ${COLORS.or};border-radius:8px;font-size:15px;line-height:1.6">${escapeHtml(message).replace(/\r?\n/g, "<br>")}</div>`
+<div style="padding:14px 16px;background:#f6f8fa;border-left:3px solid ${COLORS.accent};border-radius:8px;font-size:15px;line-height:1.6">${escapeHtml(message).replace(/\r?\n/g, "<br>")}</div>`
     : "";
 
   const html = `<!doctype html>
@@ -212,8 +212,8 @@ function composeRequestEmail(request: Request, receivedAt: Date): RequestEmail {
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(subject)}</title></head>
 <body style="margin:0;padding:24px 12px;background:#eef1f4;font-family:Arial,Helvetica,sans-serif;color:${COLORS.nuit}">
 <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden">
-<div style="padding:22px 24px;background:${COLORS.nuit};color:#ffffff">
-<p style="margin:0 0 6px;font-size:14px;color:${COLORS.or}">${escapeHtml(request.kicker)}</p>
+<div style="padding:22px 24px;background:${COLORS.accent};color:#ffffff">
+<p style="margin:0 0 6px;font-size:14px;color:${COLORS.voile}">${escapeHtml(request.kicker)}</p>
 <h1 style="margin:0;font-size:22px;line-height:1.3">${escapeHtml(name)}</h1>
 </div>
 <div style="padding:20px 24px 24px">

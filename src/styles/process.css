@@ -55,8 +55,9 @@
   }
 
   .pc-step:last-child .pc-num {
-    background: var(--or);
+    background: var(--accent);
     box-shadow: none;
+    color: var(--blanc);
   }
 
   .pc-title {
@@ -80,7 +81,7 @@
     color: var(--ardoise);
   }
 
-  /* ---------- Le projet d'exemple : un plan de travail sombre, mesuré en em ----------
+  /* ---------- Le projet d'exemple : un plan de travail bleu clair, mesuré en em ----------
      Le canevas fait 40 em de large : sa taille de texte suit la largeur du bloc (2,5 % de celle-ci). */
 
   .pc-visual {
@@ -95,10 +96,8 @@
     border-radius: 1.6em;
     overflow: clip;
     color: var(--nuit);
-    background:
-      radial-gradient(circle, rgb(255 255 255 / 0.08) 0.08em, transparent 0.1em) 0 0 / 1.6em 1.6em,
-      radial-gradient(30em 22em at 72% 28%, rgb(47 91 255 / 0.24), transparent 70%),
-      var(--abysse);
+    background: var(--web-soft);
+    --pc-shadow: 0 1.4em 2.8em -1.4em rgb(28 59 196 / 0.45);
   }
 
   .pc-canvas svg {
@@ -140,40 +139,65 @@
     top: 3.2em;
     border-bottom-left-radius: 0.3em;
     background: var(--blanc);
+    box-shadow: var(--pc-shadow);
   }
 
   .pc-bubble--studio {
     right: 2.6em;
     top: 9.4em;
     border-bottom-right-radius: 0.3em;
-    background: var(--web);
+    background: var(--accent);
     color: var(--blanc);
   }
 
-  .pc-notes {
+  /* Ce qui ressort de la conversation : les priorités du client, une par ligne. */
+  .pc-needs {
     position: absolute;
-    left: 2em;
-    right: 2em;
+    left: 2.6em;
+    right: 2.6em;
     bottom: 2.4em;
-    display: flex;
-    justify-content: center;
-    gap: 1.4em;
-    margin: 0;
+    padding: 1em 1.2em 0.35em;
+    border-radius: 1.1em;
+    background: var(--blanc);
+    box-shadow: var(--pc-shadow);
+  }
+
+  .pc-needs > b {
+    display: block;
+    font-size: 0.95em;
+    font-weight: 650;
+  }
+
+  .pc-needs ul {
+    margin: 0.55em 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .pc-note {
-    width: 9.5em;
-    min-height: 7em;
-    padding: 0.9em 1em;
-    border-radius: 0.2em;
-    background: var(--note);
-    font-family: var(--font-hand), "Segoe Print", "Bradley Hand", cursive;
-    font-size: 1.15em;
-    line-height: 1.2;
-    rotate: var(--r);
-    box-shadow: 0 0.7em 1.4em -0.7em rgb(0 0 0 / 0.6);
+  .pc-need {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding-block: 0.55em;
+    border-top: 0.07em solid var(--filet);
+    font-size: 0.95em;
+  }
+
+  .pc-tick {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.45em;
+    height: 1.45em;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--blanc);
+  }
+
+  .pc-canvas .pc-tick svg {
+    width: 0.8em;
+    height: 0.8em;
+    stroke-width: 2.6;
   }
 
   /* Le navigateur et le site d'exemple */
@@ -186,7 +210,7 @@
     border-radius: 1em;
     overflow: clip;
     background: var(--blanc);
-    box-shadow: 0 1.4em 3em -1.2em rgb(0 0 0 / 0.7);
+    box-shadow: var(--pc-shadow);
   }
 
   .pc-bar {
@@ -236,7 +260,6 @@
     height: 0.6em;
     border-radius: 50%;
     background: var(--gestion);
-    box-shadow: 0 0 0 0.25em color-mix(in srgb, var(--gestion) 28%, transparent);
   }
 
   .pc-page {
@@ -276,7 +299,7 @@
     width: 1.1em;
     height: 1.1em;
     border-radius: 0.3em;
-    background: var(--web);
+    background: var(--accent);
   }
 
   .nv-links {
@@ -336,7 +359,7 @@
     display: inline-block;
     padding: 0.6em 1.1em;
     border-radius: 999px;
-    background: var(--web);
+    background: var(--accent);
     color: var(--blanc);
     font-size: 0.62em;
     font-weight: 600;
@@ -350,27 +373,18 @@
     min-height: 5em;
     border-radius: 0.6em;
     overflow: clip;
-    background: linear-gradient(#e9eeff, #cfdaff);
+    background: #e3e9ff;
   }
 
-  .nv-sun {
+  /* La photo remplit son cadre ; elle garde ses propres traits, à la différence des icônes. */
+  .pc-canvas .nv-room {
     position: absolute;
-    right: 20%;
-    top: 16%;
-    width: 2.2em;
-    height: 2.2em;
-    border-radius: 50%;
-    background: var(--or);
-  }
-
-  .nv-hill {
-    position: absolute;
-    left: -12%;
-    right: -12%;
-    bottom: -45%;
-    height: 85%;
-    border-radius: 50% 50% 0 0;
-    background: var(--web);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #000;
+    stroke: none;
+    stroke-width: 1;
   }
 
   .nv-cards {
@@ -394,7 +408,7 @@
     width: 1.6em;
     height: 1.6em;
     border-radius: 0.45em;
-    background: var(--k);
+    background: #9db1ff;
   }
 
   .nv-card i {
@@ -469,22 +483,19 @@
     border-radius: 0.6em;
   }
 
-  /* Concevoir : le tampon de validation */
-  .pc-stamp {
+  /* Concevoir : la maquette est validée */
+  .pc-valid {
     position: absolute;
-    right: 2.4em;
-    top: 5.6em;
+    right: 1.6em;
+    bottom: 2.4em;
     display: flex;
     align-items: center;
-    gap: 0.45em;
-    padding: 0.55em 1em;
-    border: 0.14em solid var(--gestion);
-    border-radius: 0.5em;
-    background: rgb(8 18 27 / 0.88);
-    color: var(--gestion);
-    font-size: 1.05em;
-    font-weight: 700;
-    rotate: -8deg;
+    gap: 0.6em;
+    padding: 0.65em 1.15em 0.65em 0.7em;
+    border-radius: 999px;
+    background: var(--blanc);
+    box-shadow: var(--pc-shadow);
+    font-weight: 650;
   }
 
   /* Réaliser : l'avancement et le retour du client */
@@ -498,7 +509,7 @@
     padding: 1em 1.1em;
     border-radius: 1em;
     background: var(--blanc);
-    box-shadow: 0 1.2em 2.4em -1em rgb(0 0 0 / 0.65);
+    box-shadow: var(--pc-shadow);
     font-size: 0.9em;
   }
 
@@ -523,8 +534,8 @@
     width: 1.3em;
     height: 1.3em;
     border-radius: 50%;
-    background: var(--gestion);
-    color: var(--nuit);
+    background: var(--accent);
+    color: var(--blanc);
     font-size: 0.95em;
   }
 
@@ -540,7 +551,7 @@
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--gestion);
+    background: var(--accent);
     transform-origin: 0 50%;
   }
 
@@ -560,7 +571,7 @@
     border-top-left-radius: 0.3em;
     background: var(--nuit);
     color: var(--blanc);
-    box-shadow: 0 1em 2em -1em rgb(0 0 0 / 0.6);
+    box-shadow: var(--pc-shadow);
     font-size: 0.9em;
   }
 
@@ -583,8 +594,8 @@
     width: 1.9em;
     height: 1.9em;
     border-radius: 50%;
-    background: var(--or);
-    color: var(--nuit);
+    background: var(--accent);
+    color: var(--blanc);
     font-size: 0.75em;
     font-weight: 700;
   }
@@ -597,7 +608,7 @@
     gap: 0.35em;
     padding: 0.25em 0.7em;
     border-radius: 999px;
-    background: var(--gestion);
+    background: var(--blanc);
     color: var(--nuit);
     font-size: 0.8em;
     font-weight: 700;
@@ -613,7 +624,7 @@
     padding: 0.45em;
     border-radius: 1.7em;
     background: var(--nuit);
-    box-shadow: 0 1.4em 3em -1em rgb(0 0 0 / 0.7);
+    box-shadow: var(--pc-shadow);
   }
 
   .pc-phone-screen {
@@ -656,7 +667,7 @@
     padding: 0.8em 1.2em 0.8em 0.8em;
     border-radius: 1em;
     background: var(--blanc);
-    box-shadow: 0 1.2em 2.4em -1em rgb(0 0 0 / 0.65);
+    box-shadow: var(--pc-shadow);
   }
 
   .pc-toast-icon {
@@ -665,8 +676,8 @@
     width: 2em;
     height: 2em;
     border-radius: 50%;
-    background: var(--gestion);
-    color: var(--nuit);
+    background: var(--accent);
+    color: var(--blanc);
   }
 
   .pc-toast-text {
@@ -686,7 +697,7 @@
   /* Sans animation, seul l'état final reste : le site en ligne. */
   .pc-brief,
   .nv-wire,
-  .pc-stamp,
+  .pc-valid,
   .pc-progress,
   .pc-comment,
   .pc-url-draft {
@@ -805,7 +816,7 @@
         display: grid;
       }
 
-      .pc-stamp,
+      .pc-valid,
       .pc-url-draft {
         display: flex;
       }

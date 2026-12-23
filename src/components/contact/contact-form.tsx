@@ -1,12 +1,10 @@
 "use client";
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
-import { ChatIcon, CloseIcon, SparkIcon } from "@/components/ui/icons";
+import { ChatIcon, CloseIcon, LayersIcon } from "@/components/ui/icons";
 import { UniverseIcon } from "@/components/ui/universe-icon";
 import { whatsappHref } from "@/config/site";
 import { services } from "@/content/services";
-import { universeVars } from "@/content/universes";
-import type { StyleWithVars } from "@/lib/css";
 import { sendContact } from "./contact-action";
 import {
   BUDGET_OPTIONS,
@@ -49,27 +47,18 @@ import { focusAnswer, focusField, useWizard } from "./use-wizard";
 
 const INITIAL: ContactState = { status: "idle" };
 
-const NEUTRAL: StyleWithVars = {
-  "--u": "var(--nuit)",
-  "--u-fg": "var(--blanc)",
-  "--u-ink": "var(--nuit)",
-  "--u-soft": "var(--givre)",
-};
-
 const SERVICE_CHOICES: Choice[] = [
   ...services.map((service) => ({
     value: service.title,
     detail: service.menu,
     media: <UniverseIcon universe={service.universe} />,
-    style: universeVars(service.universe),
   })),
   {
     value: SEVERAL_SERVICES,
     detail: "Un logiciel et son film, un site et son application…",
-    media: <SparkIcon />,
-    style: NEUTRAL,
+    media: <LayersIcon />,
   },
-  { value: UNSURE_SERVICE, detail: "Décrivez votre besoin, nous vous orientons.", media: <ChatIcon />, style: NEUTRAL },
+  { value: UNSURE_SERVICE, detail: "Décrivez votre besoin, nous vous orientons.", media: <ChatIcon /> },
 ];
 
 const asChoices = (values: readonly string[]): Choice[] => values.map((value) => ({ value }));
@@ -142,7 +131,8 @@ export function ContactForm({ initial, level = 3 }: ContactFormProps) {
     return (
       <FormDone
         title="Merci, votre demande est bien arrivée."
-        text="Nous la lisons et revenons vers vous très vite, par téléphone ou par e-mail, pour en parler."
+        // U+2060 : caractère invisible, « e-mail » ne se coupe pas en bout de ligne.
+        text={"Nous la lisons et revenons vers vous très vite, par téléphone ou par e-\u2060mail, pour en parler."}
         delivered={state.delivered}
         again="Écrire une autre demande"
         onAgain={() => {

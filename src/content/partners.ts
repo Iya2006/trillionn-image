@@ -2,7 +2,7 @@
  * Les partenaires qui utilisent déjà nos logiciels, et ce qu'ils en disent.
  * Chaque entrée est publiée avec l'accord du partenaire : son nom, son logo et son témoignage.
  * La partie « Ils l'utilisent » est toujours sur le site (accueil, Réalisations, page de chaque logiciel) :
- * un logiciel sans partenaire affiche « Premiers noms à venir », et le « Merci » annonce les témoignages
+ * un logiciel sans partenaire affiche « Premiers noms à venir », et le remerciement annonce les témoignages
  * tant qu'aucun n'est publié. Il suffit d'ajouter une entrée ici pour qu'elle prenne sa place.
  * Aperçu de la partie remplie, avec des exemples, en local seulement : /apercu/temoignages.
  */

@@ -6,22 +6,14 @@ export function ProjectProof({ project }: { project: Project }) {
     const host = new URL(project.url).host;
     return (
       <p className="rl-proof">
-        <span className="rl-proof-dot" aria-hidden="true" />
-        <span>
-          En ligne&#8239;:{" "}
-          <a href={project.url} target="_blank" rel="noopener">
-            {host}
-            <span className="sr-only"> (nouvel onglet)</span>
-          </a>
-        </span>
+        En ligne&#8239;:{" "}
+        <a href={project.url} target="_blank" rel="noopener">
+          {host}
+          <span className="sr-only"> (nouvel onglet)</span>
+        </a>
       </p>
     );
   }
   if (!project.client) return null;
-  return (
-    <p className="rl-proof">
-      <span className="rl-proof-dot" aria-hidden="true" />
-      <span>Utilisé par {project.client}</span>
-    </p>
-  );
+  return <p className="rl-proof">Utilisé par {project.client}</p>;
 }

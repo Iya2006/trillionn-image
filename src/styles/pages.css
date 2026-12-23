@@ -11,7 +11,7 @@
     margin-top: calc(-1 * var(--header-h));
     padding-block: calc(var(--header-h) + clamp(1.5rem, 0.75rem + 3vw, 3.5rem)) clamp(2.5rem, 1.5rem + 4vw, 5rem);
     background:
-      radial-gradient(60rem 28rem at 15% -8rem, rgb(47 91 255 / 0.08), transparent 70%),
+      radial-gradient(60rem 28rem at 15% -8rem, rgb(47 91 255 / 0.08), rgb(47 91 255 / 0) 70%),
       var(--porcelaine);
   }
 
@@ -113,14 +113,14 @@
     }
   }
 
-  /* Trois écrans en éventail, inclinés comme sur un bureau ; le premier projet de la galerie devant. */
+  /* Les écrans en cascade, bien droits, décalés d'un cran comme les fenêtres d'un ordinateur ;
+     le premier projet de la galerie est devant (--i : 0 au fond, 2 devant). */
   .ws {
     position: relative;
     display: none;
-    width: min(100%, 36rem);
+    width: min(100%, 38rem);
     aspect-ratio: 6 / 5;
     justify-self: center;
-    transform: perspective(1800px) rotateX(7deg) rotateY(-12deg);
   }
 
   @media (width >= 48rem) {
@@ -135,25 +135,37 @@
     }
   }
 
-  .ws::before {
-    content: "";
-    position: absolute;
-    inset: 12% 8%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(47 91 255 / 0.16), transparent);
-    filter: blur(12px);
-  }
-
   .ws-win {
     position: absolute;
-    width: 72%;
+    top: calc(var(--i) * 14%);
+    right: calc(var(--i) * 9%);
+    width: 82%;
     overflow: clip;
-    border-radius: 0.75rem;
+    border-radius: 0.8rem;
     background: var(--blanc);
     box-shadow:
       0 0 0 1px rgb(15 28 39 / 0.08),
-      0 34px 60px -28px rgb(15 28 39 / 0.55);
-    rotate: var(--r, 0deg);
+      0 30px 60px -30px rgb(15 28 39 / 0.45);
+  }
+
+  .ws-win .wk-screen-bar {
+    position: relative;
+    align-items: center;
+    min-height: 2.4rem;
+    padding-inline: 0.9rem;
+  }
+
+  /* Le nom du logiciel, au milieu de la barre de titre. */
+  .ws-name {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ardoise);
+    white-space: nowrap;
   }
 
   .ws-win img {
@@ -162,82 +174,18 @@
     height: auto;
   }
 
-  .ws-win--1 {
-    --r: 5deg;
-    top: 1%;
-    right: 0;
-  }
-
-  .ws-win--2 {
-    --r: -4deg;
-    top: 23%;
-    left: 0;
-  }
-
-  .ws-win--3 {
-    --r: 1.5deg;
-    right: 7%;
-    bottom: 3%;
-    width: 78%;
-  }
-
-  /* Le nom de chaque logiciel, sur une pastille à sa couleur, comme les métiers de l'accueil. */
-  .ws-tag {
-    position: absolute;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.45rem 0.9rem 0.45rem 0.6rem;
-    border-radius: 999px;
-    background: var(--blanc);
-    box-shadow:
-      0 0 0 1px rgb(15 28 39 / 0.06),
-      0 14px 30px -16px rgb(15 28 39 / 0.45);
-    font-size: 0.875rem;
-    font-weight: 650;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-
-  .ws-tag::before {
-    content: "";
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--p-accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--p-accent) 22%, transparent);
-  }
-
-  .ws-tag--1 {
-    top: -2%;
-    right: 10%;
-  }
-
-  .ws-tag--2 {
-    top: 19%;
-    left: -4%;
-  }
-
-  .ws-tag--3 {
-    bottom: -1%;
-    left: 4%;
-  }
-
-  /* Les écrans sont distribués un à un, puis leurs noms se posent. */
+  /* Les fenêtres s'ouvrent l'une après l'autre, du fond vers l'avant. */
   @media (prefers-reduced-motion: no-preference) {
-    .ws-win,
-    .ws-tag {
-      animation: ws-deal 1s var(--ease-out-expo) both;
-      animation-delay: calc(0.2s + var(--i) * 0.12s);
+    .ws-win {
+      animation: ws-open 1s var(--ease-out-expo) both;
+      animation-delay: calc(0.15s + var(--i) * 0.12s);
     }
   }
 
-  @keyframes ws-deal {
+  @keyframes ws-open {
     from {
       opacity: 0;
       translate: 0 2.5rem;
-      rotate: 0deg;
     }
   }
 
@@ -319,20 +267,23 @@
 
   .wk-card {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.4rem;
   }
 
-  /* Le plan aux couleurs du produit, son secteur, l'écran en perspective et le bouton du film. */
+  /* Le plan aux couleurs du produit : son secteur et sa vidéo en haut, son écran en dessous. */
   .wk-visual {
     position: relative;
     isolation: isolate;
     display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
+    place-items: start center;
+    aspect-ratio: 16 / 11;
+    /* L'écran dépasse exprès : sans ce zéro, il agrandirait la carte au lieu d'être coupé. */
+    min-height: 0;
     overflow: clip;
     border-radius: clamp(1.25rem, 0.9rem + 1vw, 1.75rem);
     background:
-      radial-gradient(40rem 26rem at 0% 0%, var(--p-glow), transparent 64%),
+      radial-gradient(40rem 26rem at 0% 0%, var(--p-glow), var(--p-bg) 64%),
       var(--p-bg);
     color: var(--p-text);
     box-shadow: 0 0 0 1px rgb(15 28 39 / 0.08);
@@ -343,37 +294,26 @@
     top: 1rem;
     left: 1rem;
     z-index: 2;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.95rem;
     border-radius: 999px;
     background: color-mix(in srgb, var(--p-accent) 20%, transparent);
     font-size: 0.875rem;
     font-weight: 600;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
   }
 
-  .wk-sector::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--p-accent);
-  }
-
-  /* L'écran du logiciel, incliné comme posé sur un bureau ; il se redresse quand on s'y intéresse. */
+  /* L'écran du logiciel, bien droit, coupé par le bas de la carte. */
   .wk-screen {
-    width: 80%;
+    width: 88%;
+    margin-top: 17%;
     overflow: clip;
-    border-radius: 0.8rem;
+    border-radius: 0.8rem 0.8rem 0 0;
     background: var(--blanc);
     box-shadow:
       0 0 0 1px rgb(15 28 39 / 0.1),
-      0 40px 70px -30px rgb(0 0 0 / 0.6);
-    transform: perspective(1400px) rotateX(9deg) rotateY(-15deg) rotateZ(2.5deg);
-    translate: 5% 9%;
+      0 24px 60px -20px rgb(0 0 0 / 0.5);
   }
 
   .wk-screen-bar {
@@ -397,11 +337,11 @@
     height: auto;
   }
 
-  /* Le bouton du film : la pastille « Voir le film » des cartes de l'accueil, en bas à gauche. */
+  /* La vidéo du produit : la même pastille de lecture que sur l'accueil, en haut à droite. */
   .wk-film {
     position: absolute;
-    left: 1rem;
-    bottom: 1rem;
+    top: 1rem;
+    right: 1rem;
     z-index: 2;
     padding: 0;
     border: 0;
@@ -424,14 +364,11 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .wk-screen {
-      transition:
-        transform 0.7s var(--ease-out-expo),
-        translate 0.7s var(--ease-out-expo);
+      transition: translate 0.7s var(--ease-out-expo);
     }
 
     .wk-card:hover .wk-screen {
-      transform: perspective(1400px) rotateX(4deg) rotateY(-6deg) rotateZ(1deg);
-      translate: 3% 6%;
+      translate: 0 -0.75rem;
     }
 
     .wk-film .rl-play {
@@ -500,8 +437,9 @@
   .wk-tags li {
     padding: 0.3rem 0.75rem;
     border-radius: 999px;
-    background: var(--u-soft);
-    color: var(--u-ink);
+    background: var(--blanc);
+    box-shadow: inset 0 0 0 1px var(--filet);
+    color: var(--ardoise);
     font-size: 0.8125rem;
     font-weight: 600;
   }
@@ -519,7 +457,7 @@
     }
 
     .wk-item--featured .wk-screen {
-      width: 74%;
+      margin-top: 13%;
     }
   }
 
@@ -543,9 +481,10 @@
     padding: clamp(2rem, 1rem + 4vw, 4.5rem);
     border-radius: var(--radius-panel);
     background:
-      radial-gradient(40rem 26rem at calc(100% - 5rem) 50%, rgb(245 180 67 / 0.14), transparent 60%),
-      var(--nuit);
+      radial-gradient(44rem 34rem at 82% 60%, rgb(112 142 255 / 0.62), rgb(112 142 255 / 0) 70%),
+      var(--accent);
     color: var(--blanc);
+    --focus: var(--blanc);
   }
 
   .cb-copy {
@@ -568,7 +507,7 @@
   }
 
   .cb-title > span + span {
-    color: var(--or);
+    color: var(--accent-clair);
   }
 
   .cb-text {
@@ -576,7 +515,7 @@
     margin-top: 1.25rem;
     font-size: var(--text-lead);
     line-height: 1.5;
-    color: var(--ardoise-clair);
+    color: rgb(255 255 255 / 0.88);
     text-wrap: pretty;
   }
 
@@ -627,7 +566,7 @@
   .cb-phones {
     margin-top: 1.25rem;
     line-height: 1.6;
-    color: var(--ardoise-clair);
+    color: rgb(255 255 255 / 0.88);
   }
 
   .cb-phones a {
@@ -635,79 +574,38 @@
     color: var(--blanc);
     white-space: nowrap;
     text-decoration-line: underline;
-    text-decoration-color: var(--or);
+    text-decoration-color: var(--accent-clair);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
   }
 
-  /* Les rubans des six métiers se rejoignent dans l'étincelle, à droite du texte.
-     L'étincelle reste entière dans le panneau. */
-  .cb-ribbons {
+  /* Le X du logo, très grand et ton sur ton, coupé par le bord droit du panneau. */
+  .cb-x {
     position: absolute;
     top: 50%;
-    right: clamp(1.25rem, 0.25rem + 3vw, 4rem);
-    width: min(44%, 34rem);
+    left: 46%;
+    z-index: -1;
+    width: max(58rem, 74%);
+    height: auto;
     translate: 0 -50%;
-    overflow: visible;
+    fill: rgb(255 255 255 / 0.08);
   }
 
-  .cb-ribbon {
-    fill: none;
-    stroke-width: 9;
-    stroke-linecap: round;
-  }
-
-  .cb-spark {
-    fill: var(--or);
-    filter: drop-shadow(0 0 0.55rem rgb(245 180 67 / 0.75));
-  }
-
-  /* Écran étroit : les rubans passent derrière le texte, très atténués. */
+  /* Écran étroit : le texte prend toute la largeur. La lumière passe dans le coin, au-dessus du titre,
+     et laisse le bleu plein derrière les mots. */
   @media (width < 56rem) {
-    .cb-ribbons {
+    .cb-panel {
+      background:
+        radial-gradient(20rem 13rem at 100% 0%, rgb(112 142 255 / 0.55), rgb(112 142 255 / 0) 72%),
+        var(--accent);
+    }
+
+    .cb-x {
       top: auto;
-      bottom: -4rem;
-      right: -6rem;
-      width: 80%;
-      translate: none;
-      opacity: 0.25;
-    }
-  }
-
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .cb-ribbon {
-        stroke-dasharray: 1;
-        animation: cb-draw linear both;
-        animation-timeline: view();
-        animation-range: entry 10% cover 45%;
-      }
-
-      .cb-spark {
-        transform-box: fill-box;
-        transform-origin: 50% 50%;
-        animation: cb-spark linear both;
-        animation-timeline: view();
-        animation-range: cover 35% cover 50%;
-      }
-    }
-  }
-
-  @keyframes cb-draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  @keyframes cb-spark {
-    from {
-      opacity: 0;
-      scale: 0;
-      rotate: -90deg;
+      bottom: 0;
+      left: 50%;
+      width: 60rem;
+      translate: -50% 45%;
     }
   }
 }

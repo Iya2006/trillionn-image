@@ -74,7 +74,6 @@ export type Choice = {
   detail?: string;
   /** Une icône ou une image, au début de la carte. */
   media?: ReactNode;
-  style?: StyleWithVars;
 };
 
 type ChoiceGroupProps = {
@@ -113,7 +112,7 @@ export function ChoiceGroup({
   const choices = (
     <div className={`wz-options wz-options--${variant}`}>
       {options.map((option) => (
-        <label key={option.value} className="wz-option" style={option.style}>
+        <label key={option.value} className="wz-option">
           <input
             type="radio"
             className="wz-radio"

@@ -1,36 +1,10 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { FooterPile, type PileCardContent } from "@/components/footer/footer-pile";
+import { FooterPile } from "@/components/footer/footer-pile";
 import { FooterWordmark } from "@/components/footer/footer-wordmark";
-import {
-  AppPrint,
-  AutoPrint,
-  GestionPrint,
-  MobilePrint,
-  MotionPrint,
-  NoteSheet,
-  StickerArt,
-  WebSketch,
-} from "@/components/footer/pile-faces";
 import { SocialLinks } from "@/components/social-links";
 import { contactHref, demoHref, mainNav, phoneHref, site, whatsappHref } from "@/config/site";
 import { services } from "@/content/services";
-import { universeVars } from "@/content/universes";
-
-/** La table du studio : un tirage ou un croquis par métier, et une note qui cache une enveloppe. */
-const PILE_CARDS: PileCardContent[] = [
-  { id: "app", label: "Applications web : un espace client en ligne", face: <AppPrint /> },
-  {
-    id: "auto",
-    label: "Automatisation et CRM : une commande arrive, les relances partent toutes seules",
-    face: <AutoPrint />,
-  },
-  { id: "mobile", label: "Applications mobiles : un écran d'application", face: <MobilePrint /> },
-  { id: "note", label: "Note : soulevez-moi, un mot vous attend juste en dessous", face: <NoteSheet /> },
-  { id: "web", label: "Sites web : le croquis d'une page d'accueil", face: <WebSketch /> },
-  { id: "gestion", label: "Logiciels de gestion : un tableau de bord et un ticket de caisse", face: <GestionPrint /> },
-  { id: "motion", label: "Motion design : une balle qui rebondit, image par image", face: <MotionPrint /> },
-];
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -40,18 +14,15 @@ export function SiteFooter() {
       <div className="ftr-top">
         <div className="wrap ftr-copy">
           <h2 className="ftr-title">
-            <span>Tout commence sur une table.</span> <span>Et finit sur vos écrans.</span>
+            <span>Tout se dessine,</span> <span>se code et s’anime ici.</span>
           </h2>
           <p className="ftr-intro">
-            Croquis, maquettes, premiers écrans : nos métiers laissent tous une trace ici. Soulevez une carte
-            pour la regarder de plus près. Sous la note dorée, un mot vous attend.
+            Site, application, logiciel, automatisation ou film : tout se prépare au même endroit, du premier croquis à
+            la mise en ligne.
           </p>
         </div>
 
-        <FooterPile
-          cards={PILE_CARDS}
-          sticker={{ href: `mailto:${site.email}`, label: `Nous écrire à ${site.email}`, art: <StickerArt /> }}
-        />
+        <FooterPile />
       </div>
 
       <div className="ftr-panel">
@@ -61,8 +32,7 @@ export function SiteFooter() {
               <Logo id="ftr-x" tone="light" />
             </Link>
             <p className="ftr-tagline">
-              <span>Tout se dessine,</span> <span>se code et s’anime ici.</span>{" "}
-              <span>Six métiers, un seul studio.</span>
+              <span>Six métiers,</span> <span>un seul studio.</span>
             </p>
             <SocialLinks className="ftr-social" />
           </div>
@@ -71,9 +41,8 @@ export function SiteFooter() {
             <p className="ftr-head">Services</p>
             <ul role="list">
               {services.map((service) => (
-                <li key={service.slug} style={universeVars(service.universe)}>
+                <li key={service.slug}>
                   <Link className="ftr-link" href={`/services/${service.slug}`}>
-                    <span className="ftr-dot" aria-hidden="true" />
                     <span className="ftr-label">{service.title}</span>
                   </Link>
                 </li>

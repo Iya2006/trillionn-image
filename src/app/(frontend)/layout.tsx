@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Gochi_Hand, Instrument_Sans } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
@@ -15,16 +15,6 @@ const instrumentSans = Instrument_Sans({
   display: "swap",
 });
 
-/** Écriture à la main : notes et légendes des cartes du pied de page. Pas de préchargement,
-    le navigateur la télécharge quand le pied de page approche. */
-const gochiHand = Gochi_Hand({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-hand",
-  display: "swap",
-  preload: false,
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -38,7 +28,8 @@ export const metadata: Metadata = {
     locale: site.locale,
     siteName: site.name,
     // Pas de « url » : chaque page partagée garde sa propre adresse (ici, toutes annonceraient l'accueil).
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "TrillionX. Faites décoller votre entreprise." }],
+    // « ?v= » : à augmenter quand l'image change, sinon WhatsApp et Facebook gardent l'ancienne en mémoire.
+    images: [{ url: "/og.png?v=4", width: 1200, height: 630, alt: "TrillionX. Faites décoller votre entreprise." }],
   },
   twitter: { card: "summary_large_image" },
   icons: {
@@ -55,7 +46,7 @@ export const viewport: Viewport = {
 export default function FrontendLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // data-scroll-behavior : défilement fluide pour les ancres, instantané lors d'un changement de page.
-    <html lang={site.lang} className={`${instrumentSans.variable} ${gochiHand.variable}`} data-scroll-behavior="smooth">
+    <html lang={site.lang} className={instrumentSans.variable} data-scroll-behavior="smooth">
       <body id="haut">
         <a className="skip-link" href="#contenu">
           Aller au contenu

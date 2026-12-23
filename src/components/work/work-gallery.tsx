@@ -8,7 +8,7 @@ import { FilmPlayer } from "@/components/projects/film-player";
 import { ProjectProof } from "@/components/projects/project-proof";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { projectCategories, projectThemeVars, projects, type Project, type ProjectCategory } from "@/content/projects";
-import { universeLabels, universeVars } from "@/content/universes";
+import { universeLabels } from "@/content/universes";
 
 type Filter = ProjectCategory | "all";
 
@@ -22,7 +22,7 @@ function count(n: number) {
   return `${n} réalisation${n > 1 ? "s" : ""} affichée${n > 1 ? "s" : ""}`;
 }
 
-/** Le logiciel à l'écran, en perspective sur un fond à ses couleurs. Sans capture, l'image de son film. */
+/** Le logiciel à l'écran, sur un fond à ses couleurs. Sans capture, l'image de sa vidéo. */
 function WorkScreen({ project, featured }: { project: Project; featured: boolean }) {
   const { shot, film } = project;
   const image = shot ?? { src: film.poster, width: film.width, height: film.height, alt: "" };
@@ -108,9 +108,7 @@ export function WorkGallery() {
                     <ProjectProof project={project} />
                     <ul className="wk-tags" role="list" aria-label="Métiers mobilisés">
                       {project.universes.map((universe) => (
-                        <li key={universe} style={universeVars(universe)}>
-                          {universeLabels[universe]}
-                        </li>
+                        <li key={universe}>{universeLabels[universe]}</li>
                       ))}
                     </ul>
                     <Link className="btn-link wk-more" href={`/realisations/${project.slug}`}>

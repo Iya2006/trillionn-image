@@ -3,21 +3,11 @@
 import { useRef } from "react";
 import { usePlayOnView, type BuildTimeline } from "../use-play-on-view";
 
-const KPIS = [
-  { width: 44, color: "var(--app)" },
-  { width: 34, color: "var(--gestion)" },
-  { width: 50, color: "var(--mobile)" },
-];
+const KPIS = [44, 34, 50];
 
-const BARS = [
-  { h: 24, color: "var(--app)" },
-  { h: 38, color: "var(--web)" },
-  { h: 30, color: "var(--app)" },
-  { h: 48, color: "var(--web)" },
-  { h: 40, color: "var(--app)" },
-  { h: 58, color: "var(--or)" },
-  { h: 46, color: "var(--web)" },
-];
+/** La plus haute est la plus foncée : le meilleur jour de la semaine. */
+const BARS = [24, 38, 30, 48, 40, 58, 46];
+const BEST = Math.max(...BARS);
 
 /** Applications web : un tableau de bord s'ouvre, les indicateurs se remplissent, la courbe se trace. */
 const build: BuildTimeline = (tl, q) => {
@@ -47,16 +37,16 @@ export function AppArt() {
       <rect className="a-window" x="24" y="20" width="352" height="268" rx="20" fill="#ffffff" />
       <g className="a-side">
         <path d="M44 20h44v268H44a20 20 0 0 1-20-20V40a20 20 0 0 1 20-20Z" fill="var(--nuit)" />
-        <rect className="a-icon" x="42" y="42" width="28" height="28" rx="8" fill="var(--or)" />
+        <rect className="a-icon" x="42" y="42" width="28" height="28" rx="8" fill="var(--app)" />
         <rect className="a-icon" x="46" y="90" width="20" height="20" rx="6" fill="#ffffff" fillOpacity="0.22" />
         <rect className="a-icon" x="46" y="126" width="20" height="20" rx="6" fill="#ffffff" fillOpacity="0.22" />
         <rect className="a-icon" x="46" y="162" width="20" height="20" rx="6" fill="#ffffff" fillOpacity="0.22" />
       </g>
-      {KPIS.map((kpi, k) => (
+      {KPIS.map((width, k) => (
         <g className="a-kpi" key={k}>
           <rect x={106 + k * 90} y="38" width="74" height="54" rx="12" fill="var(--givre)" />
           <rect x={118 + k * 90} y="52" width="30" height="6" rx="3" fill="var(--ardoise-clair)" />
-          <rect className="a-kpi-bar" x={118 + k * 90} y="66" width={kpi.width} height="12" rx="6" fill={kpi.color} />
+          <rect className="a-kpi-bar" x={118 + k * 90} y="66" width={width} height="12" rx="6" fill="var(--app)" />
         </g>
       ))}
       <rect className="a-chart" x="106" y="106" width="254" height="96" rx="12" fill="var(--givre)" />
@@ -70,16 +60,16 @@ export function AppArt() {
       />
       <circle className="a-ring" cx="348" cy="120" r="7" fill="none" stroke="var(--app)" strokeWidth="2.5" opacity="0" />
       <circle className="a-dot" cx="348" cy="120" r="7" fill="var(--app)" />
-      {BARS.map((bar, k) => (
+      {BARS.map((height, k) => (
         <rect
           className="a-bar"
           key={k}
           x={112 + k * 36}
-          y={272 - bar.h}
+          y={272 - height}
           width="22"
-          height={bar.h}
+          height={height}
           rx="6"
-          fill={bar.color}
+          fill={height === BEST ? "var(--app)" : "#cdbdff"}
         />
       ))}
     </svg>

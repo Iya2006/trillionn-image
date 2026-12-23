@@ -1,6 +1,6 @@
 /**
  * Questions fréquentes générales. Premier jet : réponses à valider par l'équipe TrillionX.
- * Les 5 premières apparaissent sur la page d'accueil.
+ * Aucune page ne les affiche pour l'instant ; chaque page de service a ses propres questions.
  */
 export const faq = [
   {

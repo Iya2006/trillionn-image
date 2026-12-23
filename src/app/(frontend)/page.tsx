@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { ContactBlock } from "@/components/contact/contact-block";
 import { ContactForm } from "@/components/contact/contact-form";
 import { StudioHero } from "@/components/hero/studio-hero";
@@ -40,6 +41,9 @@ const organization = {
   ...(sameAs.length > 0 && { sameAs }),
   knowsAbout: services.map((service) => service.title),
 };
+
+/** L'accueil s'ouvre sur le bleu de la marque : la barre du navigateur, sur téléphone, prend la même couleur. */
+export const viewport: Viewport = { themeColor: "#2448e0" };
 
 export default function HomePage() {
   return (

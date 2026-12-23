@@ -6,7 +6,6 @@ import { ProjectTiles } from "@/components/detail/project-tiles";
 import { ServiceLinks } from "@/components/detail/service-links";
 import { ServiceArt } from "@/components/services/service-art";
 import { ArrowUpRightIcon, CheckIcon } from "@/components/ui/icons";
-import { UniverseIcon } from "@/components/ui/universe-icon";
 import { contactHref } from "@/config/site";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
@@ -64,9 +63,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               </ol>
             </nav>
             <h1 id="pg-title" className="svc-title">
-              <span className="svc-ico" aria-hidden="true">
-                <UniverseIcon universe={service.universe} />
-              </span>
               {service.title}
             </h1>
             <p className="svc-tagline">{service.tagline}</p>

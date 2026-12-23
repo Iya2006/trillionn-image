@@ -47,7 +47,7 @@ export default function PrivacyPage() {
           <ul>
             <li>votre nom et votre numéro de téléphone&nbsp;;</li>
             <li>
-              si vous les donnez, votre e-mail, le nom de votre entreprise ou de votre structure, sa ville et sa
+              si vous les donnez, votre e-&#8288;mail, le nom de votre entreprise ou de votre structure, sa ville et sa
               taille&nbsp;;
             </li>
             <li>le métier ou le logiciel qui vous intéresse&nbsp;;</li>
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
             Où elles vont
           </h2>
           <p>
-            Votre demande passe par notre hébergeur, Vercel, puis nous arrive par e-mail, dans la messagerie de{" "}
+            Votre demande passe par notre hébergeur, Vercel, puis nous arrive par e-&#8288;mail, dans la messagerie de{" "}
             {legal.company} (service Gmail de Google). Si vous choisissez de nous écrire sur WhatsApp, l’échange passe
             par WhatsApp et suit ses propres règles.
           </p>

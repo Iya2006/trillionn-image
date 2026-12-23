@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { BrandIcon } from "@/components/ui/brand-icons";
 import { whatsappHref } from "@/config/site";
-import { sparkle } from "@/lib/shapes";
 
 /** Message déjà écrit quand la conversation s'ouvre. */
 const GREETING = "Bonjour TrillionX, j’ai un projet à vous présenter.";
@@ -54,9 +53,6 @@ export function WhatsAppFab() {
   return (
     <a ref={ref} className="wa-fab" href={href} target="_blank" rel="noopener noreferrer" data-off="">
       <BrandIcon name="whatsapp" />
-      <svg className="wa-fab-spark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-        <path d={sparkle(8, 8, 8)} />
-      </svg>
       <span className="sr-only">Écrire à TrillionX sur WhatsApp (nouvel onglet)</span>
     </a>
   );

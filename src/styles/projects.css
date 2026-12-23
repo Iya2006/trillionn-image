@@ -1,7 +1,7 @@
 /* ==========================================================================
    Réalisations : une carte par logiciel, aux couleurs du produit (relevées dans ses supports).
    Sur grand écran, les cartes s'empilent au défilement ; celles du dessous reculent d'un cran.
-   Le film de chaque produit s'ouvre dans une fenêtre modale, avec le son.
+   La vidéo de chaque produit s'ouvre dans une fenêtre modale, avec le son.
    ========================================================================== */
 
 @layer components {
@@ -28,7 +28,7 @@
     padding: var(--pad);
     border-radius: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
     background:
-      radial-gradient(56rem 34rem at 0% 0%, var(--p-glow), transparent 62%),
+      radial-gradient(56rem 34rem at 0% 0%, var(--p-glow), var(--p-bg) 62%),
       var(--p-bg);
     color: var(--p-text);
     box-shadow:
@@ -48,22 +48,12 @@
   /* ---------- Le texte ---------- */
 
   .rl-sector {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+    width: fit-content;
+    padding: 0.35rem 0.95rem;
     border-radius: 999px;
     background: color-mix(in srgb, var(--p-accent) 18%, transparent);
     font-size: 0.875rem;
     font-weight: 600;
-  }
-
-  .rl-sector::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--p-accent);
   }
 
   .rl-name {
@@ -108,9 +98,6 @@
 
   /* Où le logiciel sert déjà : le client qui l'utilise, ou son adresse. */
   .rl-proof {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
     margin-top: 1.1rem;
     font-size: 0.9375rem;
     font-weight: 600;
@@ -127,24 +114,14 @@
     text-decoration-thickness: 2px;
   }
 
-  /* Un voyant allumé : le logiciel est en service. */
-  .rl-proof-dot {
-    flex: none;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--p-accent, var(--gestion));
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--p-accent, var(--gestion)) 25%, transparent);
-  }
-
   /* ---------- Le visuel ---------- */
 
   .rl-visual {
     position: relative;
   }
 
-  /* Le film vertical déborde sous la capture : on lui garde sa place.
-     Le téléphone et le film paysage se règlent sur la largeur du visuel (cqi). */
+  /* La vidéo verticale déborde sous la capture : on lui garde sa place.
+     Le téléphone et la vidéo en paysage se règlent sur la largeur du visuel (cqi). */
   .rl-visual--shot {
     padding-bottom: clamp(3.5rem, 2rem + 4vw, 4.5rem);
     container-type: inline-size;
@@ -189,7 +166,7 @@
     height: auto;
   }
 
-  /* Le film vertical, posé sur le coin de la capture, un peu de travers. */
+  /* La vidéo verticale, posée sur le coin de la capture. */
   .rl-reel {
     position: absolute;
     right: 0;
@@ -202,7 +179,6 @@
     overflow: clip;
     background: var(--p-bg);
     color: var(--blanc);
-    rotate: 4deg;
     container-type: inline-size;
     box-shadow:
       0 0 0 1px rgb(255 255 255 / 0.16),
@@ -210,14 +186,13 @@
     cursor: pointer;
   }
 
-  /* Le film en paysage (SmartSchool) : plus large que haut, il garde son cadrage. */
+  /* La vidéo en paysage (SmartSchool) : plus large que haute, elle garde son cadrage. */
   .rl-reel--wide {
     width: clamp(9.5rem, 30cqi, 15rem);
     aspect-ratio: 16 / 9;
-    rotate: 3deg;
   }
 
-  /* La capture sur téléphone, posée sur le coin bas gauche de la capture, un peu de travers. */
+  /* La capture sur téléphone, posée sur le coin bas gauche de la capture. */
   .rl-phone {
     position: absolute;
     left: -0.5rem;
@@ -226,7 +201,6 @@
     padding: 0.3rem;
     border-radius: 1.15rem;
     background: #0b1424;
-    rotate: -4deg;
     box-shadow:
       0 0 0 1px rgb(255 255 255 / 0.14),
       0 26px 50px -18px rgb(0 0 0 / 0.7);
@@ -253,7 +227,7 @@
     object-fit: cover;
   }
 
-  /* Le film horizontal, quand il n'y a pas de capture : il tient lieu de visuel. */
+  /* La vidéo en paysage, quand il n'y a pas de capture : elle tient lieu de visuel. */
   .rl-screen {
     position: relative;
     display: block;
@@ -271,7 +245,7 @@
     cursor: pointer;
   }
 
-  /* La pastille « Voir le film », posée en bas de l'image d'aperçu. */
+  /* La pastille de la vidéo, posée en bas de l'image d'aperçu : un triangle et la durée. */
   .rl-film-label {
     position: absolute;
     left: 0.6rem;
@@ -279,10 +253,10 @@
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    max-width: calc(100% - 1.2rem);
-    padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+    padding: 0.25rem 0.85rem 0.25rem 0.25rem;
     border-radius: 999px;
     background: rgb(3 8 12 / 0.74);
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     font-size: 0.8125rem;
     font-weight: 600;
@@ -290,18 +264,9 @@
     text-align: left;
   }
 
-  .rl-film-text {
-    display: grid;
-  }
-
-  .rl-film-cta,
   .rl-film-time {
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
-  }
-
-  .rl-film-time {
-    font-weight: 500;
-    color: rgb(255 255 255 / 0.78);
   }
 
   /* La pastille de lecture, à la couleur du produit. */
@@ -309,8 +274,8 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 1.75rem;
+    height: 1.75rem;
     border-radius: 50%;
     background: var(--p-accent);
     color: var(--p-on-accent);
@@ -322,51 +287,19 @@
     margin-left: 8%;
   }
 
-  /* Film horizontal assez large : une pastille plus grande, le libellé sur une ligne. */
+  /* Vidéo en grand, sans capture : une pastille plus grande. */
   @container (width >= 30rem) {
     .rl-screen .rl-film-label {
       left: 1rem;
       bottom: 1rem;
       gap: 0.75rem;
-      padding: 0.4rem 1.25rem 0.4rem 0.4rem;
+      padding: 0.35rem 1.15rem 0.35rem 0.35rem;
       font-size: 1rem;
     }
 
-    .rl-screen .rl-film-text {
-      grid-auto-flow: column;
-      gap: 0.5rem;
-    }
-
     .rl-screen .rl-play {
-      width: 3rem;
-      height: 3rem;
-    }
-  }
-
-  /* Film vertical trop étroit pour le libellé : la pastille seule, le libellé reste lu. */
-  @container (width < 9.5rem) {
-    .rl-film-label {
-      gap: 0.4rem;
-      padding-right: 0.3rem;
-      font-size: 0.75rem;
-    }
-
-    .rl-play {
-      width: 1.9rem;
-      height: 1.9rem;
-    }
-
-    .rl-film-cta {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    .rl-film-time {
-      padding-right: 0.5rem;
+      width: 2.75rem;
+      height: 2.75rem;
     }
   }
 
@@ -378,21 +311,14 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .rl-reel,
-    .rl-screen,
     .rl-play {
       transition:
-        rotate 0.5s var(--ease-out),
-        scale 0.5s var(--ease-out),
-        box-shadow 0.5s var(--ease-out);
+        translate 0.5s var(--ease-out),
+        scale 0.5s var(--ease-out);
     }
 
     .rl-reel:hover {
-      rotate: 1deg;
-      scale: 1.04;
-    }
-
-    .rl-reel--wide:hover {
-      rotate: 0.5deg;
+      translate: 0 -0.5rem;
     }
 
     .rl-reel:hover .rl-play,
@@ -609,7 +535,7 @@
   }
 
   .rl-dialog-close:focus-visible {
-    outline: 3px solid var(--or);
+    outline: 3px solid var(--blanc);
     outline-offset: 2px;
   }
 

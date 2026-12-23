@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent } from "react";
 import { Logo } from "@/components/brand/logo";
-import { ArrowRightIcon, ArrowUpRightIcon, AutoIcon, ChevronDownIcon } from "@/components/ui/icons";
+import { X_POINTS } from "@/components/brand/x-mark";
+import { ArrowRightIcon, ArrowUpRightIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { UniverseIcon } from "@/components/ui/universe-icon";
 import { contactHref, mainNav } from "@/config/site";
 import { services } from "@/content/services";
-import { universeVars } from "@/content/universes";
 import { useMediaQuery } from "@/lib/use-media-query";
 
 /** Largeur à partir de laquelle la barre tient sur une ligne (doit suivre header.css). */
@@ -151,7 +151,7 @@ function ServicesItem({ label, wide, onNavigate }: { label: string; wide: boolea
         <div className="mega-in">
           <ul className="mega-list" role="list">
             {services.map((service) => (
-              <li key={service.slug} style={universeVars(service.universe)}>
+              <li key={service.slug}>
                 <Link
                   className="mega-link"
                   href={`/services/${service.slug}`}
@@ -171,13 +171,10 @@ function ServicesItem({ label, wide, onNavigate }: { label: string; wide: boolea
           </ul>
 
           <Link className="mega-feature" href="/services/automatisation" onClick={navigate}>
+            <svg className="mega-x" viewBox="0 0 208 174" aria-hidden="true" focusable="false">
+              <polygon points={X_POINTS} />
+            </svg>
             <span className="mega-new">Nouveau</span>
-            <span className="mega-flow" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <AutoIcon />
-            </span>
             <span className="mega-feature-title">
               <span>Vos tâches répétitives</span> <span>se font toutes seules.</span>
             </span>
@@ -207,7 +204,6 @@ function ServicesItem({ label, wide, onNavigate }: { label: string; wide: boolea
  * En-tête flottant : une barre arrondie posée au-dessus de la page, navigation au centre.
  * Sur écran étroit, la liste devient un popover ouvert par le bouton Menu : le navigateur l'ouvre et la
  * ferme (clic extérieur, Échap) sans attendre le JavaScript, utile quand la connexion est lente.
- * Un filet aux six couleurs, tout en haut de l'écran, suit la lecture de la page.
  */
 export function SiteHeader() {
   const wide = useMediaQuery(WIDE_NAV);
@@ -228,7 +224,6 @@ export function SiteHeader() {
 
   return (
     <header className="hdr">
-      <div className="read-progress" aria-hidden="true" />
       <div className="wrap hdr-bar">
         <Link href="/" className="hdr-logo" aria-label="TrillionX, accueil">
           <Logo id="hdr-x" eager />

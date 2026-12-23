@@ -1,13 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { usePlayOnView, type BuildTimeline } from "../use-play-on-view";
 
-const CARDS = [
-  { x: 44, color: "var(--gestion)" },
-  { x: 150, color: "var(--motion)" },
-  { x: 256, color: "var(--web)" },
-];
+const CARDS = [44, 150, 256];
 
 /** Sites web : une page se construit bloc par bloc, puis un visiteur clique sur le bouton de contact. */
 const build: BuildTimeline = (tl, q) => {
@@ -16,11 +12,8 @@ const build: BuildTimeline = (tl, q) => {
     .from(q(".w-hero"), { scaleX: 0, transformOrigin: "0% 50%", duration: 0.7, ease: "expo.inOut" }, "-=0.3")
     .from(q(".w-line"), { scaleX: 0, transformOrigin: "0% 50%", stagger: 0.08 }, "-=0.3")
     .from(q(".w-btn"), { scale: 0, transformOrigin: "50% 50%", ease: "back.out(2.6)" }, "-=0.35")
-    .from(
-      q(".w-shape"),
-      { scale: 0, rotation: -30, transformOrigin: "50% 50%", stagger: 0.08, ease: "back.out(2.2)" },
-      "-=0.45",
-    )
+    .from(q(".w-photo"), { scale: 0.9, autoAlpha: 0, transformOrigin: "50% 50%" }, "-=0.45")
+    .from(q(".w-relief"), { y: 24, autoAlpha: 0, stagger: 0.08 }, "<0.1")
     .from(q(".w-card"), { y: 22, autoAlpha: 0, stagger: 0.08 }, "-=0.4")
     .fromTo(
       q(".w-cursor"),
@@ -34,6 +27,7 @@ const build: BuildTimeline = (tl, q) => {
 
 export function WebArt() {
   const ref = useRef<SVGSVGElement>(null);
+  const photoId = `photo-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   usePlayOnView(ref, build);
 
   return (
@@ -41,9 +35,9 @@ export function WebArt() {
       <g className="w-window">
         <rect x="24" y="20" width="352" height="268" rx="20" fill="#ffffff" />
         <path d="M24 40a20 20 0 0 1 20-20h312a20 20 0 0 1 20 20v12H24Z" fill="var(--givre)" />
-        <circle cx="46" cy="36" r="5" fill="var(--mobile)" />
-        <circle cx="62" cy="36" r="5" fill="var(--or)" />
-        <circle cx="78" cy="36" r="5" fill="var(--gestion)" />
+        <circle cx="46" cy="36" r="4.5" fill="var(--ligne)" />
+        <circle cx="61" cy="36" r="4.5" fill="var(--ligne)" />
+        <circle cx="76" cy="36" r="4.5" fill="var(--ligne)" />
         <rect x="112" y="29" width="176" height="14" rx="7" fill="#ffffff" />
       </g>
       <g className="w-nav">
@@ -55,16 +49,22 @@ export function WebArt() {
       <rect className="w-hero" x="44" y="98" width="312" height="104" rx="14" fill="var(--web-soft)" />
       <rect className="w-line" x="64" y="120" width="148" height="14" rx="7" fill="var(--nuit)" />
       <rect className="w-line" x="64" y="142" width="108" height="9" rx="4.5" fill="var(--ardoise-clair)" />
-      <rect className="w-btn" x="64" y="164" width="76" height="22" rx="11" fill="var(--or)" />
-      <circle className="w-shape" cx="300" cy="146" r="32" fill="var(--mobile)" />
-      <rect className="w-shape" x="250" y="158" width="30" height="30" rx="8" fill="var(--app)" />
-      <path className="w-shape" d="M322 124l13-22 13 22Z" fill="var(--gestion)" />
-      {CARDS.map((card) => (
-        <g className="w-card" key={card.x}>
-          <rect x={card.x} y="216" width="100" height="52" rx="12" fill="var(--givre)" />
-          <rect x={card.x + 12} y="229" width="26" height="26" rx="7" fill={card.color} />
-          <rect x={card.x + 46} y="233" width="42" height="7" rx="3.5" fill="var(--ardoise-clair)" />
-          <rect x={card.x + 46} y="246" width="28" height="6" rx="3" fill="var(--ligne)" />
+      <rect className="w-btn" x="64" y="164" width="76" height="22" rx="11" fill="var(--web)" />
+      {/* La photo de la page : deux plans, sans soleil. */}
+      <clipPath id={photoId}>
+        <rect x="236" y="110" width="108" height="80" rx="11" />
+      </clipPath>
+      <g className="w-photo" clipPath={`url(#${photoId})`}>
+        <rect x="236" y="110" width="108" height="80" fill="#c3cfff" />
+        <path className="w-relief" d="M226 176l42-40 26 24 22-18 40 40v24H226Z" fill="#7d97ff" />
+        <path className="w-relief" d="M226 192c30-22 60-26 130-6v20H226Z" fill="var(--web)" />
+      </g>
+      {CARDS.map((x) => (
+        <g className="w-card" key={x}>
+          <rect x={x} y="216" width="100" height="52" rx="12" fill="var(--givre)" />
+          <rect x={x + 12} y="229" width="26" height="26" rx="7" fill="#b9c7ff" />
+          <rect x={x + 46} y="233" width="42" height="7" rx="3.5" fill="var(--ardoise-clair)" />
+          <rect x={x + 46} y="246" width="28" height="6" rx="3" fill="var(--ligne)" />
         </g>
       ))}
       <g className="w-cursor" transform="translate(330 268)">

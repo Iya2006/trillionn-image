@@ -1,3 +1,4 @@
+import { NovaRoom } from "@/components/illustrations/nova-room";
 import { CheckIcon } from "@/components/ui/icons";
 import { processSteps } from "@/content/process";
 import type { StyleWithVars } from "@/lib/css";
@@ -42,15 +43,9 @@ function stepMoment(index: number, count: number) {
   };
 }
 
-const NOTES = [
-  { text: "Photos des chantiers", color: "var(--or)", rotate: "-5deg" },
-  { text: "Devis en ligne", color: "var(--motion)", rotate: "3deg" },
-  { text: "Avis des clients", color: "var(--gestion)", rotate: "-2deg" },
-];
+const NEEDS = ["Photos des chantiers", "Devis en ligne", "Avis des clients"];
 
 const TASKS = ["Mise en page", "Formulaire de devis", "Tests sur téléphone"];
-
-const CARD_COLORS = ["var(--gestion)", "var(--motion)", "var(--web)"];
 
 /** La page d'accueil du site d'exemple, version finale. */
 function NovaPage() {
@@ -77,13 +72,12 @@ function NovaPage() {
           </span>
         </div>
         <span {...moment({ a: 52, b: 56, dy: "0", s: 0.9 }, "nv-photo")}>
-          <i className="nv-sun" />
-          <i className="nv-hill" />
+          <NovaRoom className="nv-room" />
         </span>
       </div>
       <div className="nv-cards">
-        {CARD_COLORS.map((color, k) => (
-          <span key={color} {...moment({ a: 58 + k, b: 61 + k }, "nv-card", { "--k": color })}>
+        {[0, 1, 2].map((k) => (
+          <span key={k} {...moment({ a: 58 + k, b: 61 + k }, "nv-card")}>
             <b />
             <i />
           </span>
@@ -132,7 +126,7 @@ function ProjectStory() {
   return (
     <div className="pc-visual" aria-hidden="true">
       <div className="pc-canvas">
-        {/* Écouter : la conversation et les premières notes */}
+        {/* Écouter : la conversation, puis ce qui compte pour le client */}
         <div {...moment({ c: 19, d: 24 }, "pc-brief")}>
           <p className="pc-bubble pc-bubble--client">
             <small>Atelier Nova</small>
@@ -142,19 +136,19 @@ function ProjectStory() {
             <small>TrillionX</small>
             Qui sont vos clients, et où vous cherchent-ils&#8239;?
           </p>
-          <ul className="pc-notes">
-            {NOTES.map((note, k) => (
-              <li
-                key={note.text}
-                {...moment({ a: 8 + k * 2.5, b: 12 + k * 2.5, s: 0.6 }, "pc-note", {
-                  "--note": note.color,
-                  "--r": note.rotate,
-                })}
-              >
-                {note.text}
-              </li>
-            ))}
-          </ul>
+          <div {...moment({ a: 6, b: 9 }, "pc-needs")}>
+            <b>Ce qui compte pour vous</b>
+            <ul>
+              {NEEDS.map((need, k) => (
+                <li key={need} {...moment({ a: 8 + k * 2.5, b: 12 + k * 2.5, dy: "0.5em" }, "pc-need")}>
+                  <span className="pc-tick">
+                    <CheckIcon />
+                  </span>
+                  {need}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Concevoir, réaliser, lancer : le site prend forme */}
@@ -178,8 +172,10 @@ function ProjectStory() {
           </div>
         </div>
 
-        <span {...moment({ a: 40, b: 43, s: 1.8, dy: "0", c: 50, d: 53 }, "pc-stamp")}>
-          <CheckIcon />
+        <span {...moment({ a: 40, b: 43, c: 50, d: 53 }, "pc-valid")}>
+          <span className="pc-tick">
+            <CheckIcon />
+          </span>
           Maquette validée
         </span>
 
@@ -219,8 +215,7 @@ function ProjectStory() {
               Atelier Nova
             </span>
             <span className="nv-photo">
-              <i className="nv-sun" />
-              <i className="nv-hill" />
+              <NovaRoom className="nv-room" />
             </span>
             <span className="pc-phone-title">Votre intérieur, rénové sans stress.</span>
             <span className="nv-cta-btn">Demander un devis</span>

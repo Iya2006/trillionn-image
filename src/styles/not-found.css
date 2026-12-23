@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Page introuvable (erreur 404) et page en panne : une nuit d'éclipse. L'étincelle
-   du logo passe derrière le X, qui ne se voit plus qu'à contre-jour.
+   Page introuvable (erreur 404) et page en panne : une nuit d'éclipse. La lumière est
+   passée derrière le X du logo, qui ne se voit plus qu'à contre-jour.
    ========================================================================== */
 
 @layer components {
   /* Comme l'en-tête des autres pages, la section remonte sous la barre flottante. */
   .nf {
-    --focus: var(--or);
+    --focus: var(--blanc);
     overflow: clip;
     margin-top: calc(-1 * var(--header-h));
     padding-block: calc(var(--header-h) + clamp(0.5rem, 3vw, 2rem)) clamp(3.5rem, 2rem + 5vw, 6rem);
@@ -67,7 +67,7 @@
   }
 
   .nf-title > span + span {
-    color: var(--or);
+    color: var(--accent-clair);
   }
 
   .nf-text {
@@ -83,7 +83,7 @@
   .nf-text a {
     white-space: nowrap;
     color: var(--blanc);
-    text-decoration-color: var(--or);
+    text-decoration-color: var(--accent-clair);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
   }
@@ -112,46 +112,18 @@
 
   /* ---------- L'éclipse ---------- */
 
-  .nf-eclipse :is(.nf-halo, .nf-star, .nf-spark) {
+  .nf-halo {
     transform-box: fill-box;
     transform-origin: center;
   }
 
-  /* L'étincelle a quitté le devant du X. */
-  .nf-spark {
-    opacity: 0;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .nf-spark {
-      animation: nf-slip 0.75s var(--ease-in-out) 0.45s backwards;
-    }
-
     .nf-halo {
-      animation: nf-dawn 1.8s var(--ease-out-expo) 1s backwards;
-    }
-
-    .nf-star {
-      animation: nf-burst 1.5s var(--ease-out-expo) 1s backwards;
+      animation: nf-dawn 1.8s var(--ease-out-expo) 0.3s backwards;
     }
 
     .nf-rim {
-      animation: nf-light 1.2s var(--ease-out) 1s backwards;
-    }
-  }
-
-  @keyframes nf-slip {
-    from {
-      opacity: 1;
-    }
-
-    70% {
-      opacity: 1;
-    }
-
-    to {
-      opacity: 0;
-      scale: 0;
+      animation: nf-light 1.2s var(--ease-out) 0.3s backwards;
     }
   }
 
@@ -159,13 +131,6 @@
     from {
       opacity: 0;
       scale: 0.3;
-    }
-  }
-
-  @keyframes nf-burst {
-    from {
-      rotate: -45deg;
-      scale: 0;
     }
   }
 

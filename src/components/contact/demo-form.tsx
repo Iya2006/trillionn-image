@@ -122,7 +122,7 @@ export function DemoForm({ products, initialProduct = "", level = 2 }: DemoFormP
         title="Merci, votre demande est bien arrivée."
         text={`Nous vous rappelons très vite pour fixer le rendez-vous et vous présenter ${name || "le logiciel"}.`}
         delivered={state.delivered}
-        again="Demander une autre démonstration"
+        again="Une autre démonstration"
         onAgain={() => {
           setDismissedId(state.id);
           setProduct(initialProduct);

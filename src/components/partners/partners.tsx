@@ -4,11 +4,11 @@ import { type Project, projects, projectThemeVars } from "@/content/projects";
 import type { StyleWithVars } from "@/lib/css";
 import { Thanks } from "./thanks";
 
-/** Sous le « Merci » : la place des témoignages, avant et après les premiers. */
+/** Sous le remerciement : la place des témoignages, avant et après les premiers. */
 const COMING = "Leurs témoignages arrivent : ce qui a changé dans leur travail, raconté avec leurs mots.";
 const SPEAKING = "Ils racontent ce qui a changé dans leur travail, avec leurs mots.";
 
-/** La couleur du logiciel, pour ses pastilles et ses guillemets ; le texte reste nuit et ardoise. */
+/** La couleur du logiciel, pour ses guillemets et son panneau ; le texte reste nuit et ardoise. */
 function accent(project: Project): StyleWithVars {
   return { "--p-accent": project.theme.accent };
 }
@@ -73,10 +73,7 @@ function Voices({ partners, withProduct }: { partners: readonly Partner[]; withP
               <span className="pa-author">{testimonial.author ?? partner.name}</span>
               {detail && <span className="pa-detail">{detail}</span>}
               {withProduct && project && (
-                <span className="pa-chip">
-                  <span className="pa-dot" aria-hidden="true" />
-                  {project.name}
-                </span>
+                <span className="pa-chip">{project.name}</span>
               )}
             </figcaption>
           </figure>
@@ -87,7 +84,7 @@ function Voices({ partners, withProduct }: { partners: readonly Partner[]; withP
 }
 
 /**
- * Accueil et page Réalisations : qui utilise chaque logiciel, notre « Merci », puis les témoignages.
+ * Accueil et page Réalisations : qui utilise chaque logiciel, notre remerciement, puis les témoignages.
  * La section est toujours présente : un nom ou un témoignage qui manque a déjà sa place, annoncée comme telle.
  */
 export function Partners({ list = published }: { list?: readonly Partner[] }) {
@@ -112,7 +109,6 @@ export function Partners({ list = published }: { list?: readonly Partner[] }) {
             {projects.map((project) => (
               <div key={project.slug} className="pa-group" style={accent(project)}>
                 <h3 className="pa-product">
-                  <span className="pa-dot" aria-hidden="true" />
                   {project.name}
                   <span className="pa-sector">
                     <span className="sr-only">, </span>
@@ -131,7 +127,7 @@ export function Partners({ list = published }: { list?: readonly Partner[] }) {
   );
 }
 
-/** Page d'un logiciel : ceux qui l'utilisent et notre « Merci » à ses couleurs, puis leurs témoignages. */
+/** Page d'un logiciel : ceux qui l'utilisent et notre remerciement à ses couleurs, puis leurs témoignages. */
 export function ProductPartners({ project, list = published }: { project: Project; list?: readonly Partner[] }) {
   const own = list.filter((partner) => partner.product === project.slug);
   const voices = own.filter((partner) => partner.testimonial);

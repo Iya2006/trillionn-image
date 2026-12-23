@@ -26,7 +26,7 @@ export const PERSON_MESSAGES = {
     invalid: "Vérifiez le numéro : au moins 8 chiffres, avec l’indicatif si vous êtes hors de Guinée.",
   },
   email: {
-    invalid: "Cette adresse e-mail n’est pas valide : vérifiez le @ et le nom de domaine.",
+    invalid: "Cette adresse e-\u2060mail n’est pas valide : vérifiez le @ et le nom de domaine.",
   },
   choice: "Choisissez une option de la liste.",
   messageLong: "Votre message dépasse 2 000 caractères : raccourcissez-le un peu.",

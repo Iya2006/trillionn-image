@@ -55,7 +55,7 @@ export async function deliverRequest(email: RequestEmail, payload: Payload, rece
       ok: false,
       message: whatsappHref()
         ? "Le formulaire n’est pas encore relié à notre messagerie : votre demande n’est pas partie. Envoyez-la-nous sur WhatsApp en un clic, ou appelez-nous : nos numéros sont sur cette page."
-        : "Le formulaire n’est pas encore relié à notre messagerie : votre demande n’est pas partie. Appelez-nous ou écrivez-nous par e-mail, les coordonnées sont sur cette page.",
+        : "Le formulaire n’est pas encore relié à notre messagerie : votre demande n’est pas partie. Appelez-nous ou écrivez-nous par e-\u2060mail, les coordonnées sont sur cette page.",
     };
   }
 
@@ -73,7 +73,7 @@ export async function deliverRequest(email: RequestEmail, payload: Payload, rece
     ok: false,
     message: whatsappHref()
       ? "Votre demande n’a pas pu partir. Envoyez-la-nous sur WhatsApp en un clic, ou réessayez dans un instant."
-      : "Votre demande n’a pas pu partir. Réessayez dans un instant, ou contactez-nous par téléphone ou par e-mail.",
+      : "Votre demande n’a pas pu partir. Réessayez dans un instant, ou contactez-nous par téléphone ou par e-\u2060mail.",
   };
 }
 

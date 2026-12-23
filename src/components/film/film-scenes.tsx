@@ -1,5 +1,5 @@
 import { X_POINTS } from "@/components/brand/x-mark";
-import { sparkle } from "@/lib/shapes";
+import { NovaRoom } from "@/components/illustrations/nova-room";
 import type { StyleWithVars } from "@/lib/css";
 import { MORPH_CIRCLE } from "./shapes";
 
@@ -18,22 +18,19 @@ const tone = (id: "web" | "app" | "mobile" | "gestion" | "motion"): StyleWithVar
 });
 
 function SceneCopy({
-  n,
   label,
   lines,
+  chips,
   className = "",
 }: {
-  n: string;
   label: string;
   lines: [string, string];
+  chips?: string[];
   className?: string;
 }) {
   return (
     <div className={`scn-copy ${className}`}>
-      <p className="scn-label">
-        <span className="scn-num">{n}</span>
-        {label}
-      </p>
+      <p className="scn-label">{label}</p>
       <p className="scn-title">
         <span className="scn-line">
           <span>{lines[0]}</span>
@@ -42,6 +39,13 @@ function SceneCopy({
           <span>{lines[1]}</span>
         </span>
       </p>
+      {chips && (
+        <ul className="scn-chips">
+          {chips.map((chip) => (
+            <li key={chip}>{chip}</li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -83,22 +87,20 @@ function IntroScene() {
             <stop offset="0.55" stopColor="#d9e2ea" />
             <stop offset="1" stopColor="#ffffff" />
           </linearGradient>
-          <radialGradient id="film-core">
-            <stop offset="0" stopColor="#fffaf0" />
-            <stop offset="0.2" stopColor="#ffe3a3" />
-            <stop offset="0.5" stopColor="#f5b443" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#f5b443" stopOpacity="0" />
+          <radialGradient id="film-light">
+            <stop offset="0" stopColor="#5b7cff" stopOpacity="0.75" />
+            <stop offset="0.35" stopColor="#2f5bff" stopOpacity="0.32" />
+            <stop offset="1" stopColor="#2f5bff" stopOpacity="0" />
           </radialGradient>
         </defs>
+        {/* La lumière bleue, derrière les rubans et le X. */}
+        <circle className="intro-light" cx="320" cy="320" r="300" fill="url(#film-light)" />
         <g className="intro-ribbons" fill="none" strokeLinecap="round" strokeWidth="13">
           {RIBBONS.map((ribbon) => (
             <path key={ribbon.key} className="intro-ribbon" d={ribbon.d} stroke={`var(--${ribbon.key})`} />
           ))}
         </g>
         <polygon className="intro-x" points={X_POINTS} transform="translate(226.4 241.7) scale(0.9)" fill="url(#film-x-fill)" />
-        <circle className="intro-glow" cx="320" cy="320" r="70" fill="url(#film-core)" />
-        <path className="intro-flare" d={sparkle(320, 320, 46)} fill="#fff3d3" />
-        <circle className="intro-core" cx="320" cy="320" r="5" fill="#fffaf0" />
       </svg>
       <p className="intro-tag">
         <span>Six métiers.</span> <span>Un seul studio.</span>
@@ -112,12 +114,11 @@ function IntroScene() {
 function WebScene() {
   return (
     <div className="scn scn-light scn-web" data-scene="web" style={tone("web")}>
-      <SceneCopy n="01" label="Sites web" lines={["Des sites qui", "attirent vos clients."]} />
-      <ul className="scn-chips">
-        <li>Rapides</li>
-        <li>Adaptés au mobile</li>
-        <li>Bien référencés</li>
-      </ul>
+      <SceneCopy
+        label="Sites web"
+        lines={["Des sites qui", "attirent vos clients."]}
+        chips={["Rapides", "Adaptés au mobile", "Bien référencés"]}
+      />
 
       <div className="web-stage">
         <div className="web-browser">
@@ -158,8 +159,7 @@ function WebScene() {
                 </span>
               </div>
               <div className="br-visual">
-                <span className="br-sun" />
-                <span className="br-hill" />
+                <NovaRoom className="br-room" />
                 <span className="br-badge">
                   <Check />
                   Devis sous 48 h
@@ -199,7 +199,7 @@ const CHART = "0,120 58,104 116,112 174,80 232,92 290,58 348,66 406,38 464,46 52
 function AppScene() {
   return (
     <div className="scn scn-dark scn-app" data-scene="app" style={tone("app")}>
-      <SceneCopy n="02" label="Applications web" lines={["Vos équipes,", "un seul outil en ligne."]} className="scn-copy--center" />
+      <SceneCopy label="Applications web" lines={["Vos équipes,", "un seul outil en ligne."]} className="scn-copy--center" />
 
       <div className="app-stage">
         <div className="app-win">
@@ -273,15 +273,36 @@ function AppScene() {
 function MobileScene() {
   return (
     <div className="scn scn-light scn-mobile" data-scene="mobile" style={tone("mobile")}>
-      <SceneCopy n="03" label="Applications mobiles" lines={["Votre service,", "dans leur poche."]} />
-      <ul className="scn-chips">
-        <li>Android</li>
-        <li>iOS</li>
-        <li>Même hors ligne</li>
-      </ul>
+      <SceneCopy
+        label="Applications mobiles"
+        lines={["Votre service,", "dans leur poche."]}
+        chips={["Android", "iOS", "Même hors ligne"]}
+      />
 
       <div className="mob-stage">
-        <div className="mob-phone mob-phone--back" />
+        <div className="mob-phone mob-phone--back">
+          <div className="mob-screen">
+            <p className="trk-title">Votre commande</p>
+            <svg className="trk-map" viewBox="0 0 250 230" aria-hidden="true">
+              <path
+                className="trk-streets"
+                d="M-6 60 256 26M-6 142 256 108M-6 214 256 180M52-6 80 236M148-6 176 236M98 56l72 128"
+              />
+              <path className="trk-route" d="M34 209 77 203 60 51 153 39 163 121" />
+              <circle className="trk-start" cx="34" cy="209" r="8" />
+              <circle className="trk-end" cx="163" cy="121" r="10" />
+            </svg>
+            <ul className="trk-steps">
+              {["Commande reçue", "En préparation", "Prête au comptoir"].map((step) => (
+                <li key={step}>
+                  <b />
+                  {step}
+                </li>
+              ))}
+            </ul>
+            <span className="trk-btn">Itinéraire</span>
+          </div>
+        </div>
         <div className="mob-phone">
           <div className="mob-screen">
             <div className="mob-status">
@@ -346,8 +367,8 @@ const SALES = [0.42, 0.6, 0.5, 0.78, 0.66, 0.92, 0.72];
 
 function GestionScene() {
   return (
-    <div className="scn scn-white scn-gestion" data-scene="gestion" style={tone("gestion")}>
-      <SceneCopy n="04" label="Logiciels de gestion" lines={["Fini les cahiers.", "Tout est suivi."]} className="scn-copy--right" />
+    <div className="scn scn-light scn-gestion" data-scene="gestion" style={tone("gestion")}>
+      <SceneCopy label="Logiciels de gestion" lines={["Fini les cahiers.", "Tout est suivi."]} className="scn-copy--right" />
 
       <div className="st-stage">
         <div className="st-win">
@@ -443,11 +464,10 @@ function MotionScene() {
         </div>
         <div className="ed-body">
           <div className="ed-canvas">
-            <SceneCopy n="05" label="Motion design" lines={["Votre idée,", "en mouvement."]} />
+            <SceneCopy label="Motion design" lines={["Votre idée,", "en mouvement."]} />
             <div className="ed-art">
               <svg viewBox="0 0 200 200" aria-hidden="true">
                 <path className="ed-shape" d={MORPH_CIRCLE} />
-                <path className="ed-spark" d={sparkle(100, 99.6, 14)} />
               </svg>
               <span className="ed-box">
                 <i />
@@ -502,15 +522,21 @@ const OUTRO_WORD = "Sur mesure.";
 
 function OutroScene() {
   return (
-    <div className="scn scn-light scn-outro" data-scene="outro">
-      <p className="out-word">
-        {Array.from(OUTRO_WORD).map((char, index) => (
-          <span key={index} className="out-char">
-            {char === " " ? " " : char}
-          </span>
-        ))}
-      </p>
-      <span className="out-line" />
+    <div className="scn scn-outro" data-scene="outro">
+      <svg className="out-x" viewBox="0 0 208 174" aria-hidden="true">
+        <polygon points={X_POINTS} />
+      </svg>
+      {/* « Sur mesure. », avec sa cote dessous, comme sur un plan. */}
+      <div className="out-measure">
+        <p className="out-word">
+          {Array.from(OUTRO_WORD).map((char, index) => (
+            <span key={index} className="out-char">
+              {char === " " ? "\u00a0" : char}
+            </span>
+          ))}
+        </p>
+        <span className="out-line" />
+      </div>
       <div className="out-end">
         <p className="out-title">
           <span className="scn-line">

@@ -161,7 +161,7 @@ export const boutikflow: ProjectDetails = {
                 1600,
                 1000,
                 "Écran de connexion de BoutikFlow en mode sombre : boutique, e-mail et mot de passe.",
-                "Connexion. Boutique, e-mail et mot de passe, ici en mode sombre.",
+                "Connexion. Boutique, e-\u2060mail et mot de passe, ici en mode sombre.",
               ),
             ],
           },
@@ -754,7 +754,7 @@ export const boutikflow: ProjectDetails = {
                 "Le patron ne peut jamais s’absenter l’esprit tranquille.",
               ],
               [
-                "Un compte par membre : nom, e-mail, téléphone et mot de passe personnels.",
+                "Un compte par membre : nom, e-\u2060mail, téléphone et mot de passe personnels.",
                 "Six rôles prêts à l’emploi, du propriétaire à l’employé.",
                 "Le menu s’adapte au rôle : chacun ne voit que ce qui le concerne.",
                 "Activer ou suspendre un accès en un clic ; changer le mot de passe d’un membre.",
@@ -786,7 +786,7 @@ export const boutikflow: ProjectDetails = {
                     1000,
                     1237,
                     "Fenêtre Inviter un membre : nom, e-mail, mot de passe, téléphone et rôle.",
-                    "Inviter un membre. Nom, e-mail, mot de passe, téléphone et rôle.",
+                    "Inviter un membre. Nom, e-\u2060mail, mot de passe, téléphone et rôle.",
                   ),
                 ],
                 table: {

@@ -9,7 +9,7 @@ const iconProps = {
   focusable: false,
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.8,
+  strokeWidth: 1.6,
   strokeLinecap: "round",
   strokeLinejoin: "round",
 } as const;
@@ -27,15 +27,6 @@ export function PlayIcon() {
   return (
     <svg {...iconProps} fill="currentColor" stroke="none">
       <path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" />
-    </svg>
-  );
-}
-
-export function PauseIcon() {
-  return (
-    <svg {...iconProps} fill="currentColor" stroke="none">
-      <rect x="3.5" y="3" width="3" height="10" rx="1" />
-      <rect x="9.5" y="3" width="3" height="10" rx="1" />
     </svg>
   );
 }
@@ -58,11 +49,11 @@ export function CloseIcon() {
   );
 }
 
-/** Étincelle à quatre branches, celle du cœur du X. */
-export function SparkIcon() {
+/** Trois couches l'une sur l'autre : « plusieurs métiers ». */
+export function LayersIcon() {
   return (
-    <svg {...iconProps} fill="currentColor" stroke="none">
-      <path d="M8 1C8.5 5.5 10.5 7.5 15 8C10.5 8.5 8.5 10.5 8 15C7.5 10.5 5.5 8.5 1 8C5.5 7.5 7.5 5.5 8 1Z" />
+    <svg {...iconProps}>
+      <path d="M8 1.9 14.2 5 8 8.1 1.8 5 8 1.9ZM1.8 8.2 8 11.3l6.2-3.1M1.8 11.2 8 14.3l6.2-3.1" />
     </svg>
   );
 }
@@ -135,11 +126,14 @@ export function GestionIcon() {
   );
 }
 
-/** Automatisation : l'éclair, le travail qui se fait tout seul. */
+/** Automatisation : une étape qui en déclenche deux autres. */
 export function AutoIcon() {
   return (
     <svg {...iconProps}>
-      <path d="M9.1 1.8 3.6 9.1h4.1l-.8 5.1 5.5-7.3H8.3l.8-5.1Z" />
+      <rect x="1.6" y="5.9" width="4.2" height="4.2" rx="1.2" />
+      <rect x="10.2" y="1.8" width="4.2" height="4.2" rx="1.2" />
+      <rect x="10.2" y="10" width="4.2" height="4.2" rx="1.2" />
+      <path d="M5.8 8H8M10.2 3.9h-.8A1.4 1.4 0 0 0 8 5.3v5.4a1.4 1.4 0 0 0 1.4 1.4h.8" />
     </svg>
   );
 }

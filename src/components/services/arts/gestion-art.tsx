@@ -21,7 +21,7 @@ const build: BuildTimeline = (tl, q) => {
     .from(q(".g-row"), { x: -16, autoAlpha: 0, stagger: 0.08, duration: 0.45 }, "-=0.3")
     .from(q(".g-check"), { drawSVG: "0%", stagger: 0.12, duration: 0.35, ease: "power2.out" }, "-=0.2")
     .from(q(".g-receipt"), { y: -196, duration: 1.4, ease: "steps(12)" }, "-=0.9")
-    .from(q(".g-total"), { scale: 0, transformOrigin: "50% 50%", ease: "back.out(3)" }, "-=0.1");
+    .from(q(".g-total"), { scale: 0, transformOrigin: "50% 50%", ease: "back.out(1.6)" }, "-=0.1");
 };
 
 export function GestionArt() {
@@ -33,7 +33,7 @@ export function GestionArt() {
     <svg ref={ref} viewBox="0 0 400 320" className="svc-art" aria-hidden="true" focusable="false">
       <defs>
         <clipPath id={clipId}>
-          <rect x="262" y="52" width="128" height="250" />
+          <rect x="262" y="50" width="128" height="220" />
         </clipPath>
       </defs>
       <g className="g-table">
@@ -63,22 +63,36 @@ export function GestionArt() {
           </g>
         );
       })}
-      <g clipPath={`url(#${clipId})`}>
-        <g className="g-receipt">
-          <path d={RECEIPT} fill="#ffffff" />
-          <rect x="288" y="72" width="60" height="6" rx="3" fill="var(--ardoise-clair)" />
-          <rect x="288" y="90" width="72" height="6" rx="3" fill="var(--ligne)" />
-          <rect x="288" y="108" width="48" height="6" rx="3" fill="var(--ligne)" />
-          <rect x="288" y="126" width="66" height="6" rx="3" fill="var(--ligne)" />
-          <path d="M288 146h76" stroke="var(--ligne)" strokeWidth="2" strokeDasharray="4 4" />
-          <rect x="288" y="160" width="44" height="10" rx="5" fill="var(--nuit)" />
-          <rect className="g-total" x="340" y="158" width="26" height="14" rx="5" fill="var(--or)" />
-          {[288, 294, 298, 306, 310, 316, 324, 328, 336, 342, 350, 356].map((x, k) => (
-            <rect key={x} x={x} y="190" width={k % 3 === 0 ? 3 : 2} height="24" fill="var(--nuit)" />
-          ))}
+      {/* Le ticket sort devant la fenêtre ; un liseré à la couleur du fond l'en détache. */}
+      <g transform="translate(-12 44)">
+        <g clipPath={`url(#${clipId})`}>
+          <g className="g-receipt">
+            <path d={RECEIPT} fill="#ffffff" stroke="var(--gestion-soft)" strokeWidth="8" paintOrder="stroke" />
+            <rect x="288" y="72" width="60" height="6" rx="3" fill="var(--ardoise-clair)" />
+            <rect x="288" y="90" width="72" height="6" rx="3" fill="var(--ligne)" />
+            <rect x="288" y="108" width="48" height="6" rx="3" fill="var(--ligne)" />
+            <rect x="288" y="126" width="66" height="6" rx="3" fill="var(--ligne)" />
+            <path d="M288 146h76" stroke="var(--ligne)" strokeWidth="2" strokeDasharray="4 4" />
+            <rect x="288" y="160" width="44" height="10" rx="5" fill="var(--nuit)" />
+            <rect className="g-total" x="340" y="158" width="26" height="14" rx="5" fill="var(--gestion)" />
+            {[288, 294, 298, 306, 310, 316, 324, 328, 336, 342, 350, 356].map((x, k) => (
+              <rect key={x} x={x} y="190" width={k % 3 === 0 ? 3 : 2} height="24" fill="var(--nuit)" />
+            ))}
+          </g>
         </g>
+        <rect
+          className="g-printer"
+          x="266"
+          y="42"
+          width="120"
+          height="16"
+          rx="8"
+          fill="var(--nuit)"
+          stroke="var(--gestion-soft)"
+          strokeWidth="8"
+          paintOrder="stroke"
+        />
       </g>
-      <rect className="g-printer" x="262" y="40" width="128" height="20" rx="10" fill="var(--nuit)" />
     </svg>
   );
 }

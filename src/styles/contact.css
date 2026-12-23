@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Contact : un panneau sombre posé sur le fond clair. À gauche le titre et les autres
-   moyens de nous joindre ; à droite le formulaire, sur une carte blanche bordée du
-   spectre des six métiers. Sur téléphone, le formulaire passe devant : titre, formulaire,
-   puis le reste. Aucun mouvement automatique : ici, tout répond au visiteur.
+   Contact : un panneau au bleu de la marque, posé sur le fond clair. À gauche le titre et
+   les autres moyens de nous joindre, devant le X du logo ; à droite le formulaire, sur une
+   carte blanche. Sur téléphone, le formulaire passe devant : titre, formulaire, puis le
+   reste. Aucun mouvement automatique : ici, tout répond au visiteur.
    ========================================================================== */
 
 @layer components {
@@ -17,7 +17,9 @@
   }
 
   .ct-panel {
-    --focus: var(--or);
+    --focus: var(--blanc);
+    /* Texte secondaire : 5,5:1 sur le bleu. */
+    --ct-muted: rgb(255 255 255 / 0.88);
     position: relative;
     isolation: isolate;
     display: grid;
@@ -27,22 +29,21 @@
     padding: clamp(1.25rem, 0.25rem + 4vw, 4rem);
     overflow: clip;
     border-radius: var(--radius-panel);
-    background:
-      radial-gradient(42rem 30rem at 78% 30%, rgb(245 180 67 / 0.16), transparent 65%),
-      radial-gradient(36rem 26rem at 0% 0%, rgb(47 91 255 / 0.2), transparent 70%),
-      var(--abysse);
+    background: var(--accent);
     color: var(--blanc);
   }
 
-  /* Trame de points : le plan de travail du studio, comme dans le film. */
-  .ct-panel::before {
-    content: "";
+  /* Le X du logo, très grand et ton sur ton : son centre est sur le bord gauche, ses bras
+     s'ouvrent derrière le texte. */
+  .ct-x {
     position: absolute;
-    inset: 0;
+    top: 50%;
+    left: 0;
     z-index: -1;
-    background-image: radial-gradient(circle, rgb(255 255 255 / 0.07) 0.08rem, transparent 0.1rem);
-    background-size: 1.4rem 1.4rem;
-    mask-image: linear-gradient(120deg, #000 10%, transparent 60%);
+    width: 104rem;
+    height: auto;
+    translate: -53% -50%;
+    fill: rgb(255 255 255 / 0.06);
     pointer-events: none;
   }
 
@@ -109,14 +110,14 @@
   }
 
   .ct-title > span + span {
-    color: var(--or);
+    color: var(--accent-clair);
   }
 
   .ct-lead {
     max-width: 32rem;
     font-size: var(--text-lead);
     line-height: 1.5;
-    color: var(--ardoise-clair);
+    color: var(--ct-muted);
     text-wrap: pretty;
   }
 
@@ -142,10 +143,8 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
-    background: rgb(255 255 255 / 0.08);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5);
     font-weight: 650;
-    color: var(--or);
   }
 
   .ct-step-title {
@@ -159,42 +158,37 @@
     margin-top: 0.2rem;
     font-size: 0.9375rem;
     line-height: 1.5;
-    color: var(--ardoise-clair);
+    color: var(--ct-muted);
   }
 
-  /* Les autres moyens de nous joindre. */
+  /* Les autres moyens de nous joindre : une liste simple, un filet entre deux lignes. */
   .ct-channels {
     display: grid;
-    gap: 0.6rem;
     margin: 0.5rem 0 0;
     padding: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.24);
     list-style: none;
   }
 
   .ct-channel {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
-    padding: 0.7rem 0.75rem;
-    border-radius: 1rem;
-    background: rgb(255 255 255 / 0.05);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    gap: 1rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid rgb(255 255 255 / 0.24);
   }
 
   .ct-channel-ico {
     display: grid;
     flex: none;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.75rem;
-    background: rgb(255 255 255 / 0.08);
-    color: var(--or);
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .ct-channel-ico svg {
-    width: 1.1rem;
-    height: 1.1rem;
+    width: 1.375rem;
+    height: 1.375rem;
   }
 
   .ct-channel-text {
@@ -204,8 +198,8 @@
   }
 
   .ct-channel-label {
-    font-size: 0.8125rem;
-    color: var(--ardoise-clair);
+    font-size: 0.875rem;
+    color: var(--ct-muted);
   }
 
   .ct-channel-value {
@@ -230,7 +224,11 @@
   }
 
   .ct-social {
-    margin-top: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .ct-social .social-head {
+    color: var(--ct-muted);
   }
 
   .ct-copy {
@@ -242,8 +240,8 @@
     padding: 0 0.85rem;
     border: 0;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.08);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+    background: none;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
     font: inherit;
     font-size: 0.8125rem;
     font-weight: 600;
@@ -255,8 +253,9 @@
   }
 
   .ct-copy:hover {
-    background: rgb(255 255 255 / 0.14);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+    background: var(--blanc);
+    box-shadow: inset 0 0 0 1px var(--blanc);
+    color: var(--accent);
   }
 
   .ct-copy svg {
@@ -272,7 +271,7 @@
 
   @container (width < 24rem) {
     .ct-channel {
-      gap: 0.6rem;
+      gap: 0.75rem;
     }
 
     .ct-copy {
@@ -298,7 +297,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* La carte du formulaire, bordée en haut du spectre des métiers. */
+  /* La carte du formulaire. */
   .ct-card {
     --focus: var(--web);
     position: relative;
@@ -306,18 +305,7 @@
     border-radius: 1.5rem;
     background: var(--blanc);
     color: var(--nuit);
-    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.7);
-  }
-
-  .ct-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 1.5rem;
-    right: 1.5rem;
-    height: 4px;
-    border-radius: 0 0 4px 4px;
-    background: var(--spectrum);
+    box-shadow: 0 40px 80px -40px rgb(8 18 76 / 0.75);
   }
 
   /* ---------- Le formulaire ---------- */
@@ -326,11 +314,6 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
-  }
-
-  .cf-note {
-    font-size: 0.875rem;
-    color: var(--ardoise);
   }
 
   .cf-grid {
@@ -417,16 +400,6 @@
       0 0 0 4px rgb(200 40 40 / 0.15);
   }
 
-  .cf-select {
-    appearance: none;
-    padding-right: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23586675' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
-    background-position: right 1rem center;
-    background-repeat: no-repeat;
-    background-size: 1rem;
-    cursor: pointer;
-  }
-
   .cf-textarea {
     min-height: 8.5rem;
     resize: vertical;
@@ -484,7 +457,7 @@
   .cf-privacy a {
     color: var(--nuit);
     text-decoration: underline;
-    text-decoration-color: var(--or);
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
   }

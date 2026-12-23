@@ -29,8 +29,8 @@ const ACTIONS = [
  */
 const build: BuildTimeline = (tl, q) => {
   tl.from(q(".au-trigger"), { x: -18, autoAlpha: 0, duration: 0.6 })
-    .from(q(".au-bolt"), { scale: 0, transformOrigin: "50% 50%", ease: "back.out(3)", duration: 0.45 }, "-=0.25")
-    .from(q(".au-new"), { scale: 0, transformOrigin: "50% 50%", ease: "back.out(4)", duration: 0.4 }, "-=0.2")
+    .from(q(".au-order"), { scale: 0.6, autoAlpha: 0, transformOrigin: "50% 50%", duration: 0.45 }, "-=0.25")
+    .from(q(".au-new"), { scale: 0, transformOrigin: "50% 50%", duration: 0.4 }, "-=0.2")
     .from(q(".au-link"), { drawSVG: "0%", stagger: 0.08, duration: 0.5, ease: "power2.inOut" }, "-=0.1")
     .fromTo(
       q(".au-flow"),
@@ -51,11 +51,18 @@ export function AutoArt() {
       {/* Le déclencheur : une nouvelle commande. */}
       <g className="au-trigger">
         <rect x="20" y="106" width="136" height="108" rx="18" fill="#ffffff" />
-        <g className="au-bolt">
+        <g className="au-order">
           <rect x="36" y="122" width="36" height="36" rx="11" fill="var(--auto)" />
-          <path d="M58 128L46 143H54L50 154L62 139H54L58 128Z" fill="var(--nuit)" />
+          <path
+            d="M46 134h4l2.6 11.5h9.6L65 137H51M54.5 150.5h.01M61 150.5h.01"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </g>
-        <circle className="au-new" cx="138" cy="126" r="7" fill="var(--or)" />
+        <circle className="au-new" cx="138" cy="126" r="6" fill="var(--auto)" />
         <rect x="36" y="172" width="88" height="8" rx="4" fill="var(--nuit)" fillOpacity="0.75" />
         <rect x="36" y="188" width="60" height="8" rx="4" fill="var(--ligne)" />
       </g>
