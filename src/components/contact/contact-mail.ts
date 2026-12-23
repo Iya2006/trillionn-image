@@ -4,8 +4,8 @@ import nodemailer from "nodemailer";
 import { site } from "@/config/site";
 
 /**
- * Envoi des demandes (projet et démonstration) par e-mail, via un serveur SMTP (la boîte Gmail de TrillionX).
- * Le contenu des deux e-mails est composé dans request-mail.ts.
+ * Envoi des demandes et des avis par e-mail, via un serveur SMTP (la boîte Gmail de TrillionX).
+ * Leur contenu est composé dans request-mail.ts (projet et démonstration) et ../reviews/review-mail.ts (avis).
  * Réglages lus dans les variables d'environnement du serveur (en local : le fichier .env.local) :
  *   SMTP_HOST   serveur d'envoi : smtp.gmail.com pour Gmail
  *   SMTP_PORT   465 (chiffré d'emblée, par défaut) ou 587 (chiffrement négocié)

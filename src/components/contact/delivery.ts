@@ -5,7 +5,7 @@ import { describeError, mailSettings, sendRequestEmail, type RequestEmail } from
 import { BOT_FIELDS } from "./form-rules";
 
 /**
- * La transmission d'une demande (projet ou démonstration) par les voies configurées
+ * La transmission d'une demande (projet ou démonstration) ou d'un avis par les voies configurées
  * (variables d'environnement du serveur, voir .env.example) :
  * - par e-mail, si SMTP_HOST, SMTP_USER et SMTP_PASS sont définis (la boîte Gmail de TrillionX) ;
  * - à un webhook, si CONTACT_WEBHOOK_URL est défini (Make, n8n, Google Sheets…), en JSON.
@@ -25,7 +25,7 @@ export function looksLikeBot(formData: FormData): boolean {
   const elapsed = formData.get(BOT_FIELDS.elapsed);
   const tooFast = elapsed !== null && Number(elapsed) < MIN_FILL_MS;
   if (!trapped && !tooFast) return false;
-  console.warn(`[contact] Demande ignorée, robot probable : ${trapped ? "champ invisible rempli" : `remplie en ${Number(elapsed)} ms`}.`);
+  console.warn(`[contact] Demande ignorée, robot probable : ${trapped ? "champ invisible rempli" : `remplie en ${Number(elapsed)} ms`}.`);
   return true;
 }
 
@@ -34,14 +34,33 @@ export type Delivery =
   /** Rien n'est parti : ce qu'on dit au visiteur (le formulaire lui propose aussi WhatsApp). */
   | { ok: false; message: string };
 
-type Payload = Record<string, unknown> & { type: "projet" | "demonstration" };
+type Payload = Record<string, unknown> & { type: "projet" | "demonstration" | "avis" };
+
+/** Ce qu'on dit au visiteur quand rien n'est parti : aucune voie configurée, ou toutes en échec. */
+type FailureMessages = { unconfigured: string; failed: string };
+
+/** Le formulaire propose WhatsApp dès que le numéro est connu ; sinon, il reste le téléphone et l'e-mail. */
+const REQUEST_FAILURE: FailureMessages = whatsappHref()
+  ? {
+      unconfigured: "Le formulaire n’est pas encore relié à notre messagerie : votre demande n’est pas partie. Envoyez-la-nous sur WhatsApp en un clic, ou appelez-nous : nos numéros sont sur cette page.",
+      failed: "Votre demande n’a pas pu partir. Envoyez-la-nous sur WhatsApp en un clic, ou réessayez dans un instant.",
+    }
+  : {
+      unconfigured: "Le formulaire n’est pas encore relié à notre messagerie : votre demande n’est pas partie. Appelez-nous ou écrivez-nous par e-\u2060mail, les coordonnées sont sur cette page.",
+      failed: "Votre demande n’a pas pu partir. Réessayez dans un instant, ou contactez-nous par téléphone ou par e-\u2060mail.",
+    };
 
 /**
  * Sans aucune voie configurée, rien n'est envoyé : en développement la demande est seulement notée
  * dans le terminal ; en production le visiteur est invité à utiliser WhatsApp, le téléphone ou l'e-mail,
  * plutôt que de croire sa demande partie.
  */
-export async function deliverRequest(email: RequestEmail, payload: Payload, receivedAt: Date): Promise<Delivery> {
+export async function deliverRequest(
+  email: RequestEmail,
+  payload: Payload,
+  receivedAt: Date,
+  failure: FailureMessages = REQUEST_FAILURE,
+): Promise<Delivery> {
   const mail = mailSettings();
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   if (!mail && !webhook) {
@@ -51,12 +70,7 @@ export async function deliverRequest(email: RequestEmail, payload: Payload, rece
       );
       return { ok: true, delivered: false };
     }
-    return {
-      ok: false,
-      message: whatsappHref()
-        ? "Le formulaire n’est pas encore relié à notre messagerie : votre demande n’est pas partie. Envoyez-la-nous sur WhatsApp en un clic, ou appelez-nous : nos numéros sont sur cette page."
-        : "Le formulaire n’est pas encore relié à notre messagerie : votre demande n’est pas partie. Appelez-nous ou écrivez-nous par e-\u2060mail, les coordonnées sont sur cette page.",
-    };
+    return { ok: false, message: failure.unconfigured };
   }
 
   const deliveries: Promise<void>[] = [];
@@ -69,12 +83,7 @@ export async function deliverRequest(email: RequestEmail, payload: Payload, rece
   }
   if (results.some((result) => result.status === "fulfilled")) return { ok: true, delivered: true };
 
-  return {
-    ok: false,
-    message: whatsappHref()
-      ? "Votre demande n’a pas pu partir. Envoyez-la-nous sur WhatsApp en un clic, ou réessayez dans un instant."
-      : "Votre demande n’a pas pu partir. Réessayez dans un instant, ou contactez-nous par téléphone ou par e-\u2060mail.",
-  };
+  return { ok: false, message: failure.failed };
 }
 
 async function postToWebhook(url: string, payload: Payload, receivedAt: Date): Promise<void> {
