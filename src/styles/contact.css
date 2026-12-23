@@ -380,6 +380,11 @@
     box-shadow: inset 0 0 0 1px var(--ardoise-clair);
   }
 
+  .cf-input::placeholder {
+    color: var(--ardoise);
+    opacity: 1;
+  }
+
   .cf-input:focus {
     outline: none;
   }

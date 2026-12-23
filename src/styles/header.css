@@ -125,6 +125,17 @@
     }
   }
 
+  /* Petit ordinateur, tablette couchée : les cinq liens se resserrent pour laisser sa place au logo. */
+  @media (62rem <= width < 72rem) {
+    .nav-list {
+      gap: 0;
+    }
+
+    .nav-link {
+      padding-inline: 0.7rem;
+    }
+  }
+
   .nav-toggle {
     display: none;
     align-items: center;

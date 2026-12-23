@@ -1,0 +1,164 @@
+import "server-only";
+
+import { createHash, randomBytes } from "node:crypto";
+import { unstable_cache } from "next/cache";
+import { Client, type QueryResultRow } from "pg";
+import { describeError } from "@/components/contact/contact-mail";
+import type { Review, ReviewRating, ReviewSubject } from "@/content/reviews";
+import type { CheckedReview } from "./review-rules";
+
+/**
+ * Les avis, gardés dans la base PostgreSQL du site (DATABASE_URL, voir .env.example).
+ * - Un avis arrive « en attente » : il ne paraît qu'une fois accepté, depuis le lien privé reçu par e-mail.
+ * - De ce lien, la base ne garde que l'empreinte : la lire ne permet pas de publier un avis.
+ * - La table est créée toute seule à la première utilisation, dans son propre schéma : l'administration
+ *   (Payload) aura le sien dans la même base, sans que l'un touche à l'autre.
+ * Sans DATABASE_URL, rien n'est gardé : le site n'affiche aucun avis, et ceux qu'on laisse partent par e-mail.
+ */
+
+/** Étiquette du cache : publier ou retirer un avis met à jour toutes les pages qui en montrent. */
+export const REVIEWS_TAG = "avis";
+
+/** Au-delà, un robot insiste : les suivants sont refusés, pour ne pas remplir la boîte de réception. */
+const MAX_WAITING_PER_HOUR = 20;
+
+const TIMEOUT_MS = 10_000;
+
+const SETUP = `
+begin;
+select pg_advisory_xact_lock(20261224);
+create schema if not exists vitrine;
+create table if not exists vitrine.avis (
+  id uuid primary key default gen_random_uuid(),
+  sujet text not null,
+  note smallint not null check (note between 1 and 5),
+  commentaire text not null,
+  nom text not null,
+  profession text not null,
+  cle text not null unique,
+  recu_le timestamptz not null default now(),
+  publie_le timestamptz
+);
+comment on column vitrine.avis.cle is 'Empreinte SHA-256 du lien privé qui permet de publier cet avis';
+comment on column vitrine.avis.publie_le is 'Vide tant que l''avis attend une relecture';
+commit;`;
+
+function databaseUrl(): string {
+  // Les hébergeurs donnent « sslmode=require ». pg vérifie déjà le certificat avec ce mode, mais prévient que cela
+  // changera : on demande donc la vérification complète en toutes lettres.
+  return (process.env.DATABASE_URL?.trim() ?? "").replace(/([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|$)/, "$1verify-full");
+}
+
+const fingerprint = (value: string) => createHash("sha256").update(value).digest("hex");
+
+/** Vrai quand la base est reliée : les avis sont gardés, relus, puis publiés. */
+export function keepsReviews(): boolean {
+  return databaseUrl() !== "";
+}
+
+/** Le schéma ou la table n'existe pas encore. */
+const isMissing = (error: unknown) => ["42P01", "3F000"].includes((error as { code?: string } | null)?.code ?? "");
+
+/** Une connexion courte par opération : le site en fait très peu, et l'hébergeur de la base les regroupe. */
+async function query<T extends QueryResultRow>(sql: string, values: unknown[] = []): Promise<T[]> {
+  const client = new Client({
+    connectionString: databaseUrl(),
+    connectionTimeoutMillis: TIMEOUT_MS,
+    query_timeout: TIMEOUT_MS,
+  });
+  // Une coupure entre deux requêtes : la suivante échouera d'elle-même. Sans écouteur, Node arrêterait le site.
+  client.on("error", () => {});
+  await client.connect();
+  try {
+    try {
+      return (await client.query<T>(sql, values)).rows;
+    } catch (error) {
+      if (!isMissing(error)) throw error;
+      await client.query(SETUP);
+      return (await client.query<T>(sql, values)).rows;
+    }
+  } finally {
+    await client.end().catch(() => {});
+  }
+}
+
+type StoredReview = {
+  id: string;
+  subject: ReviewSubject;
+  rating: ReviewRating;
+  comment: string;
+  name: string;
+  profession: string;
+  received: Date;
+  published: Date | null;
+};
+
+const COLUMNS =
+  "id, sujet as subject, note as rating, commentaire as comment, nom as name, profession, recu_le as received, publie_le as published";
+
+function toReview({ id, subject, rating, comment, name, profession, received }: StoredReview): Review {
+  return { id, subject, rating, comment, name, profession, receivedAt: received.toISOString() };
+}
+
+const readPublished = unstable_cache(
+  async (): Promise<Review[]> => {
+    const rows = await query<StoredReview>(
+      `select ${COLUMNS} from vitrine.avis where publie_le is not null order by recu_le desc limit 200`,
+    );
+    return rows.map(toReview);
+  },
+  // Avec l'empreinte de son adresse : une autre base ne montre jamais les avis de la précédente.
+  ["avis-publies", fingerprint(databaseUrl())],
+  // Une heure : si la base ne répondait pas, les pages se réparent seules sans attendre une nouvelle publication.
+  { tags: [REVIEWS_TAG], revalidate: 3600 },
+);
+
+/** Les avis publiés, du plus récent au plus ancien. Une base muette n'empêche jamais une page de s'afficher. */
+export async function publishedReviews(): Promise<Review[]> {
+  if (!keepsReviews()) return [];
+  try {
+    return await readPublished();
+  } catch (error) {
+    console.error("[avis] La lecture des avis a échoué.", describeError(error));
+    return [];
+  }
+}
+
+const TOKEN = /^[\w-]{32}$/;
+
+/** Garde un avis en attente. Renvoie la clé de son lien privé, ou null quand trop d'avis attendent déjà. */
+export async function saveReview(review: CheckedReview, receivedAt: Date): Promise<string | null> {
+  const token = randomBytes(24).toString("base64url");
+  const rows = await query(
+    `insert into vitrine.avis (sujet, note, commentaire, nom, profession, cle, recu_le)
+     select $1, $2::smallint, $3, $4, $5, $6, $7::timestamptz
+     where (select count(*) from vitrine.avis where publie_le is null and recu_le > now() - interval '1 hour') < ${MAX_WAITING_PER_HOUR}
+     returning id`,
+    [review.subject, review.rating, review.comment, review.name, review.profession, fingerprint(token), receivedAt.toISOString()],
+  );
+  return rows.length > 0 ? token : null;
+}
+
+/** L'avis d'un lien privé, publié ou non ; null si le lien est faux ou si l'avis a été effacé. */
+export async function reviewByToken(token: string): Promise<{ review: Review; published: boolean } | null> {
+  if (!keepsReviews() || !TOKEN.test(token)) return null;
+  const [row] = await query<StoredReview>(`select ${COLUMNS} from vitrine.avis where cle = $1`, [fingerprint(token)]);
+  return row ? { review: toReview(row), published: row.published !== null } : null;
+}
+
+/** Publie un avis ou le retire du site. Faux si le lien ne mène plus à aucun avis. */
+export async function setReviewPublished(token: string, published: boolean): Promise<boolean> {
+  if (!keepsReviews() || !TOKEN.test(token)) return false;
+  const rows = await query(
+    "update vitrine.avis set publie_le = case when $2::boolean then coalesce(publie_le, now()) end where cle = $1 returning id",
+    [fingerprint(token), published],
+  );
+  return rows.length > 0;
+}
+
+/** Efface un avis pour de bon. */
+export async function deleteReview(token: string): Promise<boolean> {
+  if (!keepsReviews() || !TOKEN.test(token)) return false;
+  const rows = await query("delete from vitrine.avis where cle = $1 returning id", [fingerprint(token)]);
+  return rows.length > 0;
+}

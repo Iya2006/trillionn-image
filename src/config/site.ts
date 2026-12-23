@@ -85,7 +85,7 @@ export const site = {
     /** Hébergeur du site, nom et adresse (d'après vercel.com/legal/privacy-notice, décembre 2026). Vide = « précisé à la mise en ligne ». */
     host: "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis",
     /** Dernière mise à jour des pages légales. */
-    updated: "22 décembre 2026",
+    updated: "24 décembre 2026",
   },
 };
 
@@ -95,11 +95,15 @@ export const contactHref = "/contact";
 /** Page de démonstration : /demonstration, ou /demonstration/boutikflow pour un logiciel choisi d'avance. */
 export const demoHref = "/demonstration";
 
+/** Page des avis : /avis, ou /avis/ordivex pour un logiciel choisi d'avance. */
+export const reviewsHref = "/avis";
+
 /** Navigation de l'en-tête. « Services » ouvre le menu des six métiers. */
 export const mainNav: NavItem[] = [
   { label: "Services", href: "/#services", menu: "services" },
   { label: "Réalisations", href: "/realisations" },
   { label: "Méthode", href: "/#methode" },
+  { label: "Avis", href: reviewsHref },
   { label: "Contact", href: contactHref },
 ];
 

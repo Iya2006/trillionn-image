@@ -10,6 +10,7 @@ import { ServiceLinks } from "@/components/detail/service-links";
 import { ProductPartners } from "@/components/partners/partners";
 import { ProjectProof } from "@/components/projects/project-proof";
 import { ProjectVisual } from "@/components/projects/projects";
+import { publishedReviews } from "@/components/reviews/review-store";
 import { ArrowUpRightIcon, CheckIcon } from "@/components/ui/icons";
 import { contactHref, demoHref } from "@/config/site";
 import { projectDetails } from "@/content/details";
@@ -51,6 +52,7 @@ export default async function ProjectPage({ params }: PageProps<"/realisations/[
   const project = findProject((await params).slug);
   if (!project) notFound();
 
+  const reviews = await publishedReviews();
   const mobilised = services.filter((service) => project.universes.includes(service.universe));
   const others = projects.filter((other) => other.slug !== project.slug);
   const theme = projectThemeVars(project.theme);
@@ -142,7 +144,7 @@ export default async function ProjectPage({ params }: PageProps<"/realisations/[
         </section>
       )}
 
-      <ProductPartners project={project} />
+      <ProductPartners project={project} reviews={reviews} />
 
       <section className="dt-sec" aria-labelledby="dt-metiers">
         <div className="wrap">

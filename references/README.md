@@ -18,6 +18,7 @@ Un sous-dossier par type d'élément : `footers/`, `heros/`, `menus/`, `sections
 
 ## Autres références, hors de ce dossier
 
-| Dossier | Contenu | Remarque |
+| Source | Contenu | Remarque |
 | --- | --- | --- |
+| 21st.dev, rubriques des témoignages et des notes en étoiles | 161 modèles de témoignages et 142 modèles d'étoiles, parcourus en images le 23/12/2026 pour la partie « Avis » | Inspiration seulement : la note et les cartes du site sont dessinées pour TrillionX (`src/components/reviews/`), sans code repris |
 | `reference-andromis/`, à la racine | Deux vidéos de navigation sur andromis.fr, le niveau de finition visé (analyse : `docs/analyse-andromis.md`, section 11). Les films et captures des réalisations TrillionX : BoutikFlow, OrdiveX, SmartSchool | Fichiers lourds (une vidéo de 122 Mo) : à exclure de git. Le site n'en lit aucun ; les films et images qu'il affiche sont des copies optimisées dans `public/realisations/` |

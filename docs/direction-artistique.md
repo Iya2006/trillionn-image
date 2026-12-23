@@ -1,8 +1,10 @@
 # Direction artistique TrillionX
 
-Version 5.0, 23 décembre 2026. Référence pour le site, pour les e-mails et pour tous les supports : vidéos, présentations, réseaux sociaux.
+Version 5.1, 24 décembre 2026. Référence pour le site, pour les e-mails et pour tous les supports : vidéos, présentations, réseaux sociaux.
 
-La version 5 donne à TrillionX sa propre palette, choisie parmi six propositions. Elle garde les règles de la version 4 : pas d'étoiles, pas de petits dessins qui ressemblent à des emojis, pas de fond jaune, rien de posé sur le film. Le site doit paraître haut de gamme, donc on retire plus qu'on n'ajoute. Le niveau de finition visé est celui d'andromis.fr. Ce site sert d'exemple de qualité, pas de modèle à copier (voir `docs/analyse-andromis.md`).
+La version 5 donne à TrillionX sa propre palette, choisie parmi six propositions. Elle garde les règles de la version 4 : pas d'étoiles pour décorer, pas de petits dessins qui ressemblent à des emojis, pas de fond jaune, rien de posé sur le film. Le site doit paraître haut de gamme, donc on retire plus qu'on n'ajoute. Le niveau de finition visé est celui d'andromis.fr. Ce site sert d'exemple de qualité, pas de modèle à copier (voir `docs/analyse-andromis.md`).
+
+La version 5.1 ajoute les avis des clients (section 5) et leur e-mail (section 7).
 
 ## 1. L'idée : un ciel, un X
 
@@ -12,7 +14,9 @@ Deux choses suffisent à reconnaître TrillionX : un ciel qui passe de la nuit �
 - **Le X est le seul décor.** Très grand, ton sur ton, coupé par les bords. Jamais en petit, jamais en motif répété.
 - **Le reste est calme** : fonds blancs ou porcelaine, texte minuit, beaucoup d'air. Ce sont les vrais écrans de nos logiciels et le film qui attirent l'œil.
 
-Ce qu'on ne met jamais : étoiles, étincelles, emojis, autocollants, traits dessinés à la main, fausse écriture manuscrite, trames de points, écrans penchés, points lumineux, arcs-en-ciel. L'or n'existe que dans le logo officiel.
+Ce qu'on ne met jamais : étoiles décoratives, étincelles, emojis, autocollants, traits dessinés à la main, fausse écriture manuscrite, trames de points, écrans penchés, points lumineux, arcs-en-ciel. L'or n'existe que dans le logo officiel.
+
+Une étoile n'a qu'un seul rôle : dire la note donnée par un client. Elle n'est jamais jaune ni dorée.
 
 ## 2. Couleurs
 
@@ -158,9 +162,18 @@ La section reste à l'écran pendant que le visiteur fait défiler. Les quatre �
 
 ### Les partenaires
 
-À gauche, qui utilise quel logiciel ; à droite, « Merci à ceux / qui nous font confiance. » sur le marine, avec le X en grand. Sur la page d'un logiciel, ce panneau prend les couleurs du produit. Les témoignages viennent en dessous, avec leurs guillemets et leur signature.
+À gauche, qui utilise quel logiciel ; à droite, l'invitation à donner son avis : « Et vous ? / Donnez votre note. », avec cinq étoiles sur la nuit. Elles s'allument une fois à l'arrivée, puis au passage de la souris, et en choisir une ouvre la page « Avis », la note déjà donnée. Sur la page d'un logiciel, ce panneau prend les couleurs du produit. En dessous viennent les mots des clients : les témoignages confiés par les partenaires et les avis laissés sur le site, sur les mêmes cartes.
 
-La partie est toujours présente. Un logiciel sans partenaire porte « Premiers noms à venir », et le panneau annonce les témoignages. Aucun nom ni témoignage n'est inventé pour remplir.
+La partie est toujours présente. Un logiciel sans partenaire porte « Premiers noms à venir ». Aucun nom ni témoignage n'est inventé pour remplir.
+
+### Les avis : la note fait lever le jour
+
+La page « Avis » s'ouvre sur la nuit. À chaque étoile, le ciel s'éclaircit ; à la cinquième, l'aube est là. Le mot change avec la note : Décevant, Moyen, Bien, Très bien, Excellent. Le formulaire est posé devant ce ciel, sur une carte blanche. Une fois l'avis envoyé, le ciel garde sa lumière et le client voit sa carte telle qu'elle paraîtra.
+
+- **L'étoile** a cinq branches, aux pointes à peine arrondies. Vide, c'est un contour. Pleine, elle va du bleu à l'aube devant le ciel ; sur une carte, elle prend l'accent de cette carte.
+- **La carte d'un client** porte les couleurs de ce dont il parle : BoutikFlow, OrdiveX, SmartSchool, le marine pour TrillionX, une aube très pâle pour un projet sur mesure. Plus ses mots sont courts, plus ils s'écrivent grand. Son nom, sa profession et le mois la signent.
+- **Un avis seul** prend toute la largeur. Deux ou trois se tiennent côte à côte. Au-delà, ils forment une rangée qui défile, sur l'accueil et les réalisations, ou un mur en colonnes sur la page « Avis ».
+- **La moyenne** ne s'affiche qu'à partir de trois avis : avant, elle ne veut rien dire.
 
 ### Le bandeau de fin de page et le bloc de contact
 
@@ -192,6 +205,8 @@ En bas, le mot TRILLIONX occupe toute la largeur. Ses lettres montent une à une
 | Écran d'une carte au survol | 0,7 s | Sortie exponentielle |
 | Cartes du pied de page, à l'entrée | 80 ms d'écart entre deux cartes | Sortie douce |
 | Lettres du grand mot | 1 s à l'entrée, avec 60 ms d'écart | Sortie exponentielle |
+| Étoiles d'une note | 0,3 s, 32 ms d'écart entre deux étoiles | Sortie douce |
+| Ciel de la page « Avis », quand la note change | 1,1 s pour la lumière, 1,5 s pour la lueur qui monte | Sortie douce, puis exponentielle |
 | Éclipse de la page introuvable | 1,8 s | Sortie exponentielle |
 | Bouton WhatsApp | 0,35 s pour apparaître, 0,3 s pour se retirer | Sortie douce |
 | Parcours de la méthode | Suit le défilement : environ 70 % de hauteur d'écran par étape | Linéaire |
@@ -206,9 +221,9 @@ Français simple, vouvoiement, phrases courtes. On dit ce que le client obtient,
 
 ## 7. Les e-mails
 
-L'équipe TrillionX reçoit deux sortes de demandes, donc deux e-mails. On les distingue avant de les ouvrir, par l'objet, puis au premier regard, par la lumière du bandeau et l'étiquette : bleue pour un projet, rose pour une démonstration.
+L'équipe TrillionX reçoit deux sortes de demandes et des avis, donc trois e-mails. On les distingue avant de les ouvrir, par l'objet, puis au premier regard, par la lumière du bandeau et l'étiquette : bleue pour un projet, rose pour une démonstration, lavande pour un avis.
 
-![Les deux e-mails reçus par l'équipe, en clair et en sombre](emails-recus.webp)
+![Les e-mails de projet et de démonstration, en clair et en sombre](emails-recus.webp)
 
 | | Demande de projet | Demande de démonstration |
 | --- | --- | --- |
@@ -217,15 +232,21 @@ L'équipe TrillionX reçoit deux sortes de demandes, donc deux e-mails. On les d
 | Ensuite | Son message | Sa pharmacie, sa boutique ou son école, puis sa question |
 | À la fin | Ses coordonnées | Ses coordonnées |
 
+L'e-mail d'un avis a pour objet « Nouvel avis : 5 étoiles pour OrdiveX, Awa Exemple ». Il montre le commentaire en entier, puis la note, le nom et la profession. Un seul bouton : « Lire et publier ».
+
 Les règles :
 
 - **Le titre dit qui demande quoi**, en une phrase.
-- **Répondre prend un geste** : « Appeler », « WhatsApp » et « E-mail » sont sous le titre. Les deux messages s'ouvrent avec une première phrase déjà écrite.
+- **Répondre à une demande prend un geste** : « Appeler », « WhatsApp » et « E-mail » sont sous le titre. Les deux messages s'ouvrent avec une première phrase déjà écrite.
 - **Les dates sont écrites en entier** : « Cette semaine, d'ici au dimanche 27 décembre ». L'e-mail reste clair quand on le relit huit jours après.
 - **Ce que le client n'a pas rempli** tient sur une ligne, « À préciser : le délai et le budget ». On sait quoi lui demander au téléphone.
 - **Tout reste lisible en mode sombre.** Le logo est dans une image, que les messageries n'inversent pas.
 
 ## 8. Ce qui a été retiré
+
+Version 5.1 :
+
+- **Le panneau « Merci à ceux / qui nous font confiance. »**, remplacé par l'invitation à donner son avis. Le merci est passé dans le texte d'introduction de la partie.
 
 Version 5 :
 

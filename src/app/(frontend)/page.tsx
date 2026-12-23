@@ -5,6 +5,7 @@ import { StudioHero } from "@/components/hero/studio-hero";
 import { Partners } from "@/components/partners/partners";
 import { Process } from "@/components/process/process";
 import { Projects } from "@/components/projects/projects";
+import { publishedReviews } from "@/components/reviews/review-store";
 import { Services } from "@/components/services/services";
 import { site } from "@/config/site";
 import { siteUrl } from "@/config/site-url";
@@ -45,7 +46,8 @@ const organization = {
 /** L'accueil s'ouvre sur un ciel de nuit : la barre du navigateur, sur téléphone, prend la même couleur. */
 export const viewport: Viewport = { themeColor: "#0e2030" };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const reviews = await publishedReviews();
   return (
     <>
       <script
@@ -56,7 +58,7 @@ export default function HomePage() {
       <StudioHero />
       <Services />
       <Projects />
-      <Partners />
+      <Partners reviews={reviews} />
       <Process />
       <ContactBlock
         id="contact"

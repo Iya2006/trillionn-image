@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalHero } from "@/components/legal/legal-hero";
-import { contactHref, demoHref, site } from "@/config/site";
+import { keepsReviews } from "@/components/reviews/review-store";
+import { contactHref, demoHref, reviewsHref, site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Confidentialité",
   description:
-    "Ce que le site TrillionX recueille quand vous nous écrivez, pourquoi, combien de temps nous le gardons et comment le faire corriger ou effacer.",
+    "Ce que le site TrillionX recueille quand vous nous écrivez ou laissez un avis, pourquoi, combien de temps nous le gardons et comment le faire corriger ou effacer.",
   alternates: { canonical: "/confidentialite" },
 };
 
@@ -22,7 +23,7 @@ export default function PrivacyPage() {
     <>
       <LegalHero
         title="Confidentialité"
-        lead="Ce que nous recueillons quand vous nous écrivez, pourquoi, et comment le faire corriger ou effacer."
+        lead="Ce que nous recueillons quand vous nous écrivez ou laissez un avis, pourquoi, et comment le faire corriger ou effacer."
       />
 
       <div className="wrap lg">
@@ -58,6 +59,10 @@ export default function PrivacyPage() {
             <li>votre message.</li>
           </ul>
           <p>
+            Quand vous laissez un <Link href={reviewsHref}>avis</Link>&nbsp;: votre note, votre commentaire, votre nom
+            et votre profession. Rien d’autre n’est demandé.
+          </p>
+          <p>
             Le site ne crée pas de compte, ne mesure pas l’audience et n’affiche pas de publicité. Il ne dépose aucun
             cookie.
           </p>
@@ -72,6 +77,10 @@ export default function PrivacyPage() {
             Nous le faisons avec votre accord, donné en cochant la case du formulaire. Vos informations ne sont jamais
             vendues ni utilisées pour de la publicité.
           </p>
+          <p>
+            Un avis, lui, est fait pour être lu&nbsp;: en l’envoyant, vous acceptez qu’il paraisse sur le site, après
+            relecture, avec votre nom et votre profession.
+          </p>
         </section>
 
         <section className="lg-section" aria-labelledby="lg-trajet">
@@ -79,10 +88,11 @@ export default function PrivacyPage() {
             Où elles vont
           </h2>
           <p>
-            Votre demande passe par notre hébergeur, Vercel, puis nous arrive par e-&#8288;mail, dans la messagerie de{" "}
-            {legal.company} (service Gmail de Google). Si vous choisissez de nous écrire sur WhatsApp, l’échange passe
-            par WhatsApp et suit ses propres règles.
+            Votre demande ou votre avis passe par notre hébergeur, Vercel, puis nous arrive par e-&#8288;mail, dans la
+            messagerie de {legal.company} (service Gmail de Google). Si vous choisissez de nous écrire sur WhatsApp,
+            l’échange passe par WhatsApp et suit ses propres règles.
           </p>
+          {keepsReviews() && <p>Les avis sont aussi gardés dans la base de données du site.</p>}
           <p>
             Comme tout hébergeur, Vercel enregistre aussi des données techniques de connexion, comme l’adresse IP, pour
             faire fonctionner le site et le protéger.
@@ -97,6 +107,7 @@ export default function PrivacyPage() {
             Le temps de vous répondre et de suivre votre projet, puis trois ans au plus après notre dernier échange.
             Ensuite, nous effaçons votre demande.
           </p>
+          <p>Un avis publié reste sur le site jusqu’à ce que vous nous demandiez de le retirer.</p>
         </section>
 
         <section className="lg-section" aria-labelledby="lg-droits">

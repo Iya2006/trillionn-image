@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { Partners } from "@/components/partners/partners";
+import { publishedReviews } from "@/components/reviews/review-store";
 import { WorkGallery } from "@/components/work/work-gallery";
 import { WorkStack } from "@/components/work/work-stack";
 import { demoHref } from "@/config/site";
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
 };
 
 /** Les réalisations : le fil d'Ariane, la promesse de la page et ses écrans, la galerie filtrable, puis le contact. */
-export default function RealisationsPage() {
+export default async function RealisationsPage() {
+  const reviews = await publishedReviews();
   return (
     <>
       <section className="pg-hero" aria-labelledby="pg-title" data-fab-hide>
@@ -44,7 +46,7 @@ export default function RealisationsPage() {
 
       <WorkGallery />
 
-      <Partners />
+      <Partners reviews={reviews} />
 
       <CtaBand
         title={["Votre activité mérite", "son propre logiciel."]}

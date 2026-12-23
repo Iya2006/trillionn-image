@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Partenaires et témoignages (src/components/partners/) : qui utilise nos logiciels, notre
-   remerciement, et ce qu'ils en disent. La couleur du logiciel (--p-accent) ne sert
-   qu'aux guillemets des témoignages ; le texte reste nuit et ardoise.
+   Partenaires (src/components/partners/) : qui utilise nos logiciels. L'invitation à donner son
+   avis, à côté des noms, et les cartes des clients, dessous, sont dans reviews.css.
    ========================================================================== */
 
 @layer components {
@@ -9,29 +8,29 @@
     background: var(--blanc);
   }
 
-  /* La liste à gauche, le remerciement à droite, à la même hauteur ; l'un sous l'autre sur un petit écran. */
+  /* La liste à gauche, l'invitation à droite, à la même hauteur ; l'une sous l'autre sur un petit écran. */
   .pa-duo {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(2rem, 1.25rem + 3vw, 4.5rem);
   }
 
-  /* Une longue liste de noms : le remerciement garde une hauteur d'affiche et reste en vue à côté. */
+  /* Une longue liste de noms : l'invitation garde une hauteur d'affiche et reste en vue à côté. */
   @media (width >= 60rem) {
     .pa-duo {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }
 
-    .pa-duo > .pa-thanks {
+    .pa-duo > .rv-invite {
       position: sticky;
       top: calc(var(--header-h) + 1.5rem);
-      max-height: 40rem;
+      max-height: 42rem;
     }
   }
 
   /* ---------- Les noms, par logiciel ---------- */
 
-  /* Une courte liste s'étire à la hauteur du remerciement ; une longue garde la hauteur de ses noms. */
+  /* Une courte liste s'étire à la hauteur de l'invitation ; une longue garde la hauteur de ses noms. */
   .pa-roll {
     display: grid;
     border-bottom: 1px solid var(--filet);
@@ -121,134 +120,10 @@
     color: var(--ardoise);
   }
 
-  /* Sur la page d'un logiciel, un seul groupe : le titre, puis les noms, à mi-hauteur du remerciement. */
+  /* Sur la page d'un logiciel, un seul groupe : le titre, puis les noms, à mi-hauteur de l'invitation. */
   .pa-users {
     display: grid;
     align-content: center;
     justify-items: start;
-  }
-
-  /* ---------- Le remerciement ----------
-     Couleurs du produit, ou marine TrillionX, avec le X du logo en grand, ton sur ton. */
-
-  .pa-thanks {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    align-content: space-between;
-    gap: clamp(3.5rem, 2rem + 5vw, 6.5rem);
-    padding: clamp(1.75rem, 1rem + 2.4vw, 3rem);
-    overflow: clip;
-    border-radius: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
-    background: var(--p-bg, var(--aplat));
-    color: var(--p-text, var(--blanc));
-  }
-
-  .pa-x {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    z-index: -1;
-    width: 46rem;
-    height: auto;
-    translate: 42% 40%;
-    fill: var(--p-text, var(--blanc));
-    opacity: 0.08;
-  }
-
-  .pa-thanks-title {
-    font-size: clamp(2rem, 1.4rem + 1.9vw, 3.125rem);
-    line-height: 1.04;
-    font-weight: 600;
-    letter-spacing: -0.045em;
-  }
-
-  .pa-thanks-title > span {
-    display: block;
-  }
-
-  .pa-thanks-title > span + span {
-    color: var(--p-accent, var(--accent-clair));
-  }
-
-  .pa-thanks-text {
-    max-width: 27rem;
-    line-height: 1.55;
-    color: var(--p-muted, rgb(255 255 255 / 0.88));
-  }
-
-  /* ---------- Les témoignages ---------- */
-
-  .pa-voices {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: clamp(1.25rem, 0.75rem + 1.5vw, 2rem);
-    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
-  }
-
-  .pa-voice {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    padding: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-    border-radius: 1.25rem;
-    background: var(--blanc);
-    box-shadow: inset 0 0 0 1px var(--filet);
-  }
-
-  /* Un seul témoignage : une largeur de lecture, pas toute la page. */
-  .pa-voice:only-child {
-    max-width: 48rem;
-  }
-
-  /* Le guillemet français, aux couleurs du logiciel. */
-  .pa-mark {
-    display: block;
-    flex: none;
-    width: 2.25rem;
-    height: auto;
-    color: var(--p-accent, var(--accent));
-  }
-
-  .pa-quote {
-    margin: 1rem 0 1.5rem;
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-    line-height: 1.55;
-    color: var(--nuit);
-    text-wrap: pretty;
-  }
-
-  .pa-quote p + p {
-    margin-top: 0.75em;
-  }
-
-  /* Qui parle : en bas de la carte, alignée d'une carte à l'autre. */
-  .pa-who {
-    display: grid;
-    justify-items: start;
-    gap: 0.15rem;
-    margin-top: auto;
-    padding-top: 1rem;
-    border-top: 1px solid var(--filet);
-  }
-
-  .pa-author {
-    font-weight: 650;
-    color: var(--nuit);
-  }
-
-  .pa-detail {
-    font-size: 0.9375rem;
-    color: var(--ardoise);
-  }
-
-  .pa-chip {
-    margin-top: 0.6rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    background: var(--givre);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--nuit);
   }
 }

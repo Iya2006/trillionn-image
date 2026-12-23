@@ -4,7 +4,7 @@ Site de TrillionX : sites web, applications web et mobiles, logiciels de gestion
 
 **Voir le site en ligne : https://trillionx-six.vercel.app**
 
-Les formulaires y sont actifs : chaque demande envoyée arrive vraiment dans la boîte e-mail de TrillionX.
+Les formulaires et la page « Avis » y sont actifs : chaque envoi arrive vraiment dans la boîte e-mail de TrillionX.
 
 Le site a été reconstruit avec Next.js pour devenir une plateforme dynamique. La version précédente, en Astro, reste intacte sur la branche `IYA`.
 
@@ -14,8 +14,8 @@ Le site a été reconstruit avec Next.js pour devenir une plateforme dynamique. 
 | --- | --- | --- |
 | 1 | Direction artistique et page d'accueil animée | Fait |
 | 2 | Base de données PostgreSQL et Payload CMS (administration sur `/admin`) | À venir |
-| 3 | Toutes les pages : accueil, services, réalisations, contact, démonstration, pages légales | Fait |
-| 4 | Formulaires, avis clients, commentaires | Formulaires et partie partenaires : fait. Commentaires : avec l'administration |
+| 3 | Toutes les pages : accueil, services, réalisations, avis, contact, démonstration, pages légales | Fait |
+| 4 | Formulaires, avis et commentaires des clients | Fait. Il reste à relier la base de données pour que les avis paraissent sur le site ([voir plus bas](#recevoir-et-publier-les-avis)) |
 | 5 | Tests, accessibilité, performance, sécurité | Fait pour le site, à refaire avec l'administration |
 | 6 | Mise en ligne (nom de domaine, HTTPS, sauvegardes) | En ligne sur Vercel, nom de domaine à relier |
 
@@ -42,6 +42,22 @@ Pour Gmail, `SMTP_PASS` est un mot de passe d'application Google (16 lettres), c
 
 Un message attendu n'arrive pas ? Le site écarte les demandes envoyées par des robots : un champ invisible rempli, ou trois étapes remplies en moins de 2,5 secondes. Chacune laisse une ligne « Demande ignorée, robot probable » dans les journaux du serveur (sur Vercel : onglet Logs), sans aucune donnée du visiteur.
 
+### Recevoir et publier les avis
+
+Sur la page « Avis » (`/avis`, ou `/avis/ordivex` pour un seul logiciel), un client donne une note de une à cinq étoiles, un commentaire de 300 caractères au plus, son nom et sa profession. Il n'a aucun compte à créer.
+
+1. L'avis arrive par e-mail dans la boîte de TrillionX, avec un bouton « Lire et publier ».
+2. Ce bouton ouvre une page privée, où l'avis se montre tel qu'il paraîtra. On le publie ou on l'efface. Un avis déjà publié se retire du site depuis la même page.
+3. Une fois publié, il paraît aussitôt sur la page « Avis », sur l'accueil, sur « Réalisations » et sur la page du logiciel concerné. La note moyenne s'affiche à partir de trois avis.
+
+Le lien de cet e-mail suffit pour publier un avis : ne le transférez à personne. Il remplace la connexion, en attendant l'administration.
+
+Les avis sont gardés dans une base PostgreSQL, dont l'adresse va dans `DATABASE_URL` : dans `.env.local` sur l'ordinateur, dans les variables d'environnement du projet sur Vercel. La table `vitrine.avis` se crée toute seule au premier avis ; l'administration aura ses propres tables dans la même base. **Après avoir relié ou changé la base, reconstruisez le site** (sur Vercel : republiez-le), car ses pages sont préparées à l'avance.
+
+Sans `DATABASE_URL`, l'avis arrive seulement par e-mail et le site n'en affiche aucun ; les textes de la page ne promettent alors aucune publication. En développement, sans e-mail configuré, le lien de la page privée s'écrit dans le terminal.
+
+Contre les abus : une adresse web dans un avis est refusée, les pièges à robots sont ceux des formulaires, et le site n'accepte pas plus de vingt avis en attente par heure.
+
 ### Montrer le site à l'équipe (Vercel)
 
 Le site peut être publié sur Vercel, à une adresse en `….vercel.app`. Cette adresse n'est pas référencée par les moteurs de recherche (`next.config.ts`) : seul le vrai domaine le sera. Les liens de partage utilisent l'adresse de Vercel, puis d'eux-mêmes le nom de domaine, dès qu'il est relié au projet (`src/config/site-url.ts`).
@@ -58,6 +74,7 @@ Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses
 - [Next.js 16](https://nextjs.org) (React 19, TypeScript)
 - [Tailwind CSS 4](https://tailwindcss.com)
 - [GSAP 3](https://gsap.com) pour les animations orchestrées, animations au défilement en CSS natif
+- PostgreSQL pour les avis, avec [node-postgres](https://node-postgres.com)
 - Police Instrument Sans, servie par le site lui-même
 
 ## Où modifier quoi
@@ -70,10 +87,12 @@ Le fichier [.vercelignore](.vercelignore) écarte de l'envoi `.env.local` et ses
 | Le détail d'une réalisation, d'après sa brochure (BoutikFlow, OrdiveX, SmartSchool) | `src/content/details/` (un fichier par logiciel), captures dans `public/realisations/<logiciel>/` |
 | La fiche PDF qu'on télécharge depuis la page d'un logiciel | dossier `public/fiches/` ; son nom et son poids affiché se règlent dans `brochure` du fichier de détail |
 | Les captures principales d'une réalisation (grande capture, téléphone, vidéo) | `src/content/projects.ts`, images dans `public/realisations/` |
-| Les partenaires qui utilisent nos logiciels, et leurs témoignages | `src/content/partners.ts`, logos dans `public/partenaires/`. La partie est toujours visible : un logiciel sans partenaire affiche « Premiers noms à venir », et les témoignages sont annoncés tant qu'aucun n'est publié. Aperçu de la partie remplie, avec des exemples, sur http://localhost:3000/apercu/temoignages (avec `npm run dev` seulement) |
+| Les partenaires qui utilisent nos logiciels, et leurs témoignages | `src/content/partners.ts`, logos dans `public/partenaires/`. La partie est toujours visible : un logiciel sans partenaire affiche « Premiers noms à venir ». Un témoignage ajouté ici se lit parmi les avis des clients. Aperçu de la partie remplie, avec des exemples, sur http://localhost:3000/apercu/temoignages (avec `npm run dev` seulement) |
+| La page « Avis » : sujets proposés, mot de chaque note, longueurs, messages d'erreur | `src/content/reviews.ts` et `src/components/reviews/review-rules.ts` |
 | Les questions du formulaire de projet | `src/components/contact/contact-schema.ts`, tranches de budget dans `src/config/site.ts` |
 | Les questions du formulaire de démonstration, logiciel par logiciel | `src/components/contact/demo-schema.ts` |
-| Le contenu et la présentation des e-mails reçus (projet, démonstration) | `src/components/contact/request-mail.ts`, images du bandeau dans `src/components/contact/mail-bands.ts` |
+| Le contenu des e-mails reçus | Projet et démonstration : `src/components/contact/request-mail.ts` ; avis : `src/components/reviews/review-mail.ts` |
+| La présentation commune des e-mails reçus | `src/components/contact/mail-layout.ts`, images du bandeau dans `src/components/contact/mail-bands.ts` |
 | Les étapes de la méthode | `src/content/process.ts` |
 | Les questions fréquentes | `src/content/faq.ts` |
 | Les outils sous le film de l'accueil | `src/content/tools.ts` |
