@@ -31,10 +31,13 @@ const LOCK = 20261224;
 const TIMEOUT_MS = 10_000;
 
 // « rollback » d'abord : la demande qui n'a pas trouvé la table a pu laisser une transaction ouverte.
+// La lecture du catalogue, juste après le verrou, compte aussi : une connexion déjà utilisée se souvient que le schéma
+// manquait. Sans elle, elle voudrait créer ce qu'une autre demande vient de créer, et échouerait.
 const SETUP = `
 rollback;
 begin;
 select pg_advisory_xact_lock(${LOCK});
+select 1 from pg_catalog.pg_namespace where false;
 create schema if not exists vitrine;
 create table if not exists vitrine.avis (
   id uuid primary key default gen_random_uuid(),

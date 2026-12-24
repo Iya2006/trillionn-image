@@ -94,9 +94,9 @@ export default function PrivacyPage() {
           </p>
           {keepsReviews() && (
             <p>
-              Les avis sont aussi gardés dans la base de données du site. Tant qu’un avis attend notre relecture, il est
-              accompagné d’une empreinte de votre adresse IP, illisible telle quelle&nbsp;: elle sert à écarter les
-              envois en rafale.
+              Les avis sont aussi gardés dans la base de données du site, chez notre prestataire Neon, aux États-Unis.
+              Tant qu’un avis attend notre relecture, il est accompagné d’une empreinte de votre adresse IP, illisible
+              telle quelle&nbsp;: elle sert à écarter les envois en rafale.
             </p>
           )}
           <p>
