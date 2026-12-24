@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import { unstable_cache } from "next/cache";
 import { Client, type QueryResultRow } from "pg";
 import { describeError } from "@/components/contact/contact-mail";
@@ -22,11 +22,19 @@ export const REVIEWS_TAG = "avis";
 /** Au-delà, un robot insiste : les suivants sont refusés, pour ne pas remplir la boîte de réception. */
 const MAX_WAITING_PER_HOUR = 20;
 
+/** La part d'une même connexion dans ce total : un seul visiteur ne peut pas fermer la porte aux autres. */
+const MAX_WAITING_PER_SENDER = 10;
+
+/** Le verrou qui fait passer un par un les envois d'avis, et la création de la table. */
+const LOCK = 20261224;
+
 const TIMEOUT_MS = 10_000;
 
+// « rollback » d'abord : la demande qui n'a pas trouvé la table a pu laisser une transaction ouverte.
 const SETUP = `
+rollback;
 begin;
-select pg_advisory_xact_lock(20261224);
+select pg_advisory_xact_lock(${LOCK});
 create schema if not exists vitrine;
 create table if not exists vitrine.avis (
   id uuid primary key default gen_random_uuid(),
@@ -36,10 +44,12 @@ create table if not exists vitrine.avis (
   nom text not null,
   profession text not null,
   cle text not null unique,
+  expediteur text,
   recu_le timestamptz not null default now(),
   publie_le timestamptz
 );
 comment on column vitrine.avis.cle is 'Empreinte SHA-256 du lien privé qui permet de publier cet avis';
+comment on column vitrine.avis.expediteur is 'Empreinte de l''adresse IP, contre les envois en rafale. Effacée dès la relecture';
 comment on column vitrine.avis.publie_le is 'Vide tant que l''avis attend une relecture';
 commit;`;
 
@@ -51,6 +61,9 @@ function databaseUrl(): string {
 
 const fingerprint = (value: string) => createHash("sha256").update(value).digest("hex");
 
+/** Celle d'une adresse IP, mêlée au secret de la base : sans lui, on la retrouverait en essayant toutes les adresses. */
+const senderPrint = (address: string) => createHmac("sha256", databaseUrl()).update(address).digest("hex");
+
 /** Vrai quand la base est reliée : les avis sont gardés, relus, puis publiés. */
 export function keepsReviews(): boolean {
   return databaseUrl() !== "";
@@ -59,8 +72,11 @@ export function keepsReviews(): boolean {
 /** Le schéma ou la table n'existe pas encore. */
 const isMissing = (error: unknown) => ["42P01", "3F000"].includes((error as { code?: string } | null)?.code ?? "");
 
-/** Une connexion courte par opération : le site en fait très peu, et l'hébergeur de la base les regroupe. */
-async function query<T extends QueryResultRow>(sql: string, values: unknown[] = []): Promise<T[]> {
+/**
+ * Une connexion courte par opération : le site en fait très peu, et l'hébergeur de la base les regroupe.
+ * La table manque la toute première fois : on la crée, puis on recommence.
+ */
+async function connected<T>(work: (client: Client) => Promise<T>): Promise<T> {
   const client = new Client({
     connectionString: databaseUrl(),
     connectionTimeoutMillis: TIMEOUT_MS,
@@ -70,17 +86,19 @@ async function query<T extends QueryResultRow>(sql: string, values: unknown[] = 
   client.on("error", () => {});
   await client.connect();
   try {
-    try {
-      return (await client.query<T>(sql, values)).rows;
-    } catch (error) {
-      if (!isMissing(error)) throw error;
-      await client.query(SETUP);
-      return (await client.query<T>(sql, values)).rows;
-    }
+    return await work(client);
+  } catch (error) {
+    if (!isMissing(error)) throw error;
+    await client.query(SETUP);
+    return await work(client);
   } finally {
+    // Fermer la connexion annule aussi une transaction restée en chemin.
     await client.end().catch(() => {});
   }
 }
+
+const query = <T extends QueryResultRow>(sql: string, values: unknown[] = []): Promise<T[]> =>
+  connected(async (client) => (await client.query<T>(sql, values)).rows);
 
 type StoredReview = {
   id: string;
@@ -126,17 +144,39 @@ export async function publishedReviews(): Promise<Review[]> {
 
 const TOKEN = /^[\w-]{32}$/;
 
-/** Garde un avis en attente. Renvoie la clé de son lien privé, ou null quand trop d'avis attendent déjà. */
-export async function saveReview(review: CheckedReview, receivedAt: Date): Promise<string | null> {
+/**
+ * Garde un avis en attente. Renvoie la clé de son lien privé, ou null quand trop d'avis attendent déjà,
+ * en tout ou de la même connexion (« sender », l'adresse IP quand l'hébergeur la garantit).
+ */
+export async function saveReview(review: CheckedReview, receivedAt: Date, sender: string | null): Promise<string | null> {
   const token = randomBytes(24).toString("base64url");
-  const rows = await query(
-    `insert into vitrine.avis (sujet, note, commentaire, nom, profession, cle, recu_le)
-     select $1, $2::smallint, $3, $4, $5, $6, $7::timestamptz
-     where (select count(*) from vitrine.avis where publie_le is null and recu_le > now() - interval '1 hour') < ${MAX_WAITING_PER_HOUR}
-     returning id`,
-    [review.subject, review.rating, review.comment, review.name, review.profession, fingerprint(token), receivedAt.toISOString()],
-  );
-  return rows.length > 0 ? token : null;
+  const saved = await connected(async (client) => {
+    await client.query("begin");
+    // Un envoi à la fois : sans ce verrou, plusieurs envois au même instant compteraient les mêmes avis et passeraient tous.
+    await client.query(`select pg_advisory_xact_lock(${LOCK})`);
+    await client.query(
+      "update vitrine.avis set expediteur = null where expediteur is not null and recu_le < now() - interval '1 hour'",
+    );
+    const { rowCount } = await client.query(
+      `insert into vitrine.avis (sujet, note, commentaire, nom, profession, cle, recu_le, expediteur)
+       select $1, $2::smallint, $3, $4, $5, $6, $7::timestamptz, $8
+       where (select count(*) from vitrine.avis where publie_le is null and recu_le > now() - interval '1 hour') < ${MAX_WAITING_PER_HOUR}
+         and (select count(*) from vitrine.avis where expediteur = $8) < ${MAX_WAITING_PER_SENDER}`,
+      [
+        review.subject,
+        review.rating,
+        review.comment,
+        review.name,
+        review.profession,
+        fingerprint(token),
+        receivedAt.toISOString(),
+        sender ? senderPrint(sender) : null,
+      ],
+    );
+    await client.query("commit");
+    return rowCount === 1;
+  });
+  return saved ? token : null;
 }
 
 /** L'avis d'un lien privé, publié ou non ; null si le lien est faux ou si l'avis a été effacé. */
@@ -150,7 +190,8 @@ export async function reviewByToken(token: string): Promise<{ review: Review; pu
 export async function setReviewPublished(token: string, published: boolean): Promise<boolean> {
   if (!keepsReviews() || !TOKEN.test(token)) return false;
   const rows = await query(
-    "update vitrine.avis set publie_le = case when $2::boolean then coalesce(publie_le, now()) end where cle = $1 returning id",
+    `update vitrine.avis set publie_le = case when $2::boolean then coalesce(publie_le, now()) end, expediteur = null
+     where cle = $1 returning id`,
     [fingerprint(token), published],
   );
   return rows.length > 0;

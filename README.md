@@ -56,7 +56,7 @@ Les avis sont gardés dans une base PostgreSQL, dont l'adresse va dans `DATABASE
 
 Sans `DATABASE_URL`, l'avis arrive seulement par e-mail et le site n'en affiche aucun ; les textes de la page ne promettent alors aucune publication. En développement, sans e-mail configuré, le lien de la page privée s'écrit dans le terminal.
 
-Contre les abus : une adresse web dans un avis est refusée, les pièges à robots sont ceux des formulaires, et le site n'accepte pas plus de vingt avis en attente par heure.
+Contre les abus : une adresse web dans un avis est refusée, les pièges à robots sont ceux des formulaires, et le site n'accepte pas plus de vingt avis en attente par heure, dont dix au plus de la même connexion.
 
 ### Montrer le site à l'équipe (Vercel)
 

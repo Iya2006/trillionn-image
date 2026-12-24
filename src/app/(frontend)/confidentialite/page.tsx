@@ -92,7 +92,13 @@ export default function PrivacyPage() {
             messagerie de {legal.company} (service Gmail de Google). Si vous choisissez de nous écrire sur WhatsApp,
             l’échange passe par WhatsApp et suit ses propres règles.
           </p>
-          {keepsReviews() && <p>Les avis sont aussi gardés dans la base de données du site.</p>}
+          {keepsReviews() && (
+            <p>
+              Les avis sont aussi gardés dans la base de données du site. Tant qu’un avis attend notre relecture, il est
+              accompagné d’une empreinte de votre adresse IP, illisible telle quelle&nbsp;: elle sert à écarter les
+              envois en rafale.
+            </p>
+          )}
           <p>
             Comme tout hébergeur, Vercel enregistre aussi des données techniques de connexion, comme l’adresse IP, pour
             faire fonctionner le site et le protéger.
