@@ -13,9 +13,9 @@ Le site a été reconstruit avec Next.js pour devenir une plateforme dynamique. 
 | Étape | Contenu | État |
 | --- | --- | --- |
 | 1 | Direction artistique et page d'accueil animée | Fait |
-| 2 | Base de données PostgreSQL et Payload CMS (administration sur `/admin`) | À venir |
+| 2 | Payload CMS : l'administration sur `/admin`, dans la même base de données que les avis | À venir |
 | 3 | Toutes les pages : accueil, services, réalisations, avis, contact, démonstration, pages légales | Fait |
-| 4 | Formulaires, avis et commentaires des clients | Fait. Il reste à relier la base de données pour que les avis paraissent sur le site ([voir plus bas](#recevoir-et-publier-les-avis)) |
+| 4 | Formulaires, avis et commentaires des clients | Fait ([publier un avis](#recevoir-et-publier-les-avis)) |
 | 5 | Tests, accessibilité, performance, sécurité | Fait pour le site, à refaire avec l'administration |
 | 6 | Mise en ligne (nom de domaine, HTTPS, sauvegardes) | En ligne sur Vercel, nom de domaine à relier |
 
@@ -52,9 +52,11 @@ Sur la page « Avis » (`/avis`, ou `/avis/ordivex` pour un seul logiciel), un c
 
 Le lien de cet e-mail suffit pour publier un avis : ne le transférez à personne. Il remplace la connexion, en attendant l'administration.
 
-Les avis sont gardés dans une base PostgreSQL, dont l'adresse va dans `DATABASE_URL` : dans `.env.local` sur l'ordinateur, dans les variables d'environnement du projet sur Vercel. La table `vitrine.avis` se crée toute seule au premier avis ; l'administration aura ses propres tables dans la même base. **Après avoir relié ou changé la base, reconstruisez le site** (sur Vercel : republiez-le), car ses pages sont préparées à l'avance.
+Les avis du site en ligne sont gardés dans une base PostgreSQL chez [Neon](https://neon.com), offre gratuite, aux États-Unis, dans la région où tourne le site. Elle a été créée depuis Vercel, où elle se retrouve dans l'onglet Storage, sous le nom `trillionx`. Vercel remplit lui-même `DATABASE_URL` : il n'y a rien à copier. La table `vitrine.avis` se crée toute seule. **Après avoir changé de base, republiez le site**, car ses pages sont préparées à l'avance.
 
-Sans `DATABASE_URL`, l'avis arrive seulement par e-mail et le site n'en affiche aucun ; les textes de la page ne promettent alors aucune publication. En développement, sans e-mail configuré, le lien de la page privée s'écrit dans le terminal.
+- **Revenir en arrière :** l'offre gratuite de Neon ne remonte que six heures. L'e-mail reçu pour chaque avis en est aussi une copie : gardez-le.
+- **Sur l'ordinateur :** `DATABASE_URL` reste vide. L'avis arrive alors seulement par e-mail, le site n'en affiche aucun et ses textes ne promettent aucune publication. Pour essayer avec une base, mettez dans `.env.local` l'adresse d'une base PostgreSQL locale, jamais celle du site en ligne. En développement, sans e-mail configuré, le lien de la page privée s'écrit dans le terminal.
+- **Pour l'administration :** elle aura son propre schéma dans la même base, autre que `public`, le seul que l'accès web de Neon (Data API) puisse montrer.
 
 Contre les abus : une adresse web dans un avis est refusée, les pièges à robots sont ceux des formulaires, et le site n'accepte pas plus de vingt avis en attente par heure, dont dix au plus de la même connexion.
 
