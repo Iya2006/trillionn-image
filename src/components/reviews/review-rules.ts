@@ -8,6 +8,7 @@ import {
   type ReviewRating,
   type ReviewSubject,
 } from "@/content/reviews";
+import { curlApostrophes, properName, upperFirst } from "@/lib/text";
 
 /**
  * Les règles d'un avis, partagées par le navigateur et le serveur : une note, un sujet, un commentaire,
@@ -115,6 +116,18 @@ export function checkedReview(values: ReviewValues): CheckedReview | null {
   const rating = Number(values.rating);
   if (!isReviewRating(rating) || !isReviewSubject(values.subject)) return null;
   return { ...values, rating, subject: values.subject };
+}
+
+/**
+ * L'avis tel qu'il se lit sur sa carte. Au téléphone, on écrit souvent sans majuscule et avec l'apostrophe droite :
+ * on les arrange. Les mots, eux, restent ceux du visiteur, et la base garde ce qu'il a écrit.
+ */
+export function asPrinted({ comment, name, profession }: Pick<ReviewValues, "comment" | "name" | "profession">) {
+  return {
+    quote: curlApostrophes(upperFirst(comment)),
+    name: curlApostrophes(properName(name)),
+    detail: curlApostrophes(upperFirst(profession)),
+  };
 }
 
 /** Le nom du sujet, tel qu'il se lit dans une phrase : « 5 étoiles pour OrdiveX ». */

@@ -15,6 +15,7 @@ import {
   EMPTY_REVIEW,
   REVIEW_LABELS,
   REVIEW_LIMITS,
+  asPrinted,
   reviewFields,
   reviewMessageFromValidity,
   reviewWhatsappDraft,
@@ -98,6 +99,7 @@ export function ReviewForm({ crumbs, title, lead, initialSubject, kept, looks }:
 
   if (sent) {
     const { review } = sent;
+    const printed = asPrinted(review);
     return (
       <section className="rv-night rv-sky" data-level={review.rating} aria-labelledby={`${uid}-title`} data-fab-hide>
         <SkyLight />
@@ -105,7 +107,7 @@ export function ReviewForm({ crumbs, title, lead, initialSubject, kept, looks }:
           <div className="rv-side">
             {crumbs}
             <h1 id={`${uid}-title`} ref={titleRef} className="rv-title" tabIndex={-1}>
-              <span>Merci, {review.name}.</span> <span>C’est bien reçu.</span>
+              <span>Merci, {printed.name}.</span> <span>C’est bien reçu.</span>
             </h1>
             <p className="rv-lead">
               {sent.kept
@@ -141,9 +143,7 @@ export function ReviewForm({ crumbs, title, lead, initialSubject, kept, looks }:
               voice={{
                 key: "envoye",
                 subject: review.subject,
-                quote: review.comment,
-                name: review.name,
-                detail: review.profession,
+                ...printed,
                 rating: review.rating,
                 date: monthOf(new Date(sent.id)),
               }}
@@ -216,6 +216,7 @@ export function ReviewForm({ crumbs, title, lead, initialSubject, kept, looks }:
                     className="cf-input"
                     type="text"
                     autoComplete="name"
+                    autoCapitalize="words"
                     enterKeyHint="next"
                     required
                     minLength={REVIEW_LIMITS.name.min}

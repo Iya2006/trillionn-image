@@ -3,6 +3,7 @@ import { projects, projectThemeVars } from "@/content/projects";
 import { REVIEW_SUBJECTS, type Review, type ReviewRating, type ReviewSubject } from "@/content/reviews";
 import type { StyleWithVars } from "@/lib/css";
 import { monthOf } from "@/lib/text";
+import { asPrinted } from "./review-rules";
 
 /**
  * Une voix : les mots d'un client, qu'il les ait laissés sur le site (avec sa note) ou confiés à TrillionX
@@ -31,8 +32,9 @@ export const voiceLooks = Object.fromEntries(
   }),
 ) as Record<ReviewSubject, VoiceLook>;
 
-export function reviewVoice({ id, subject, comment, name, profession, rating, receivedAt }: Review): Voice {
-  return { key: id, subject, quote: comment, name, detail: profession, rating, date: monthOf(new Date(receivedAt)) };
+export function reviewVoice(review: Review): Voice {
+  const { id, subject, rating, receivedAt } = review;
+  return { key: id, subject, ...asPrinted(review), rating, date: monthOf(new Date(receivedAt)) };
 }
 
 /** Les témoignages confiés par les partenaires (src/content/partners.ts), d'abord, puis les avis laissés sur le site. */
